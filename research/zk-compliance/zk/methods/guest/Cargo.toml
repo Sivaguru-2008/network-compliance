@@ -1,0 +1,25 @@
+[package]
+name = "zkaudit-guest"
+version = "0.1.0"
+edition = "2021"
+
+# Built separately for the zkVM target by risc0-build.
+[workspace]
+
+[dependencies]
+p256 = { version = "=0.13.2", default-features = false, features = ["ecdsa"] }
+# For sys_sha_buffer: SHA-256 on the accelerator without per-call allocation (src/main.rs).
+risc0-zkvm-platform = { version = "2.2", default-features = false }
+risc0-zkvm = { version = "3.0", default-features = false, features = ["std"] }
+zkaudit-core = { path = "../../core" }
+
+# RISC Zero's accelerated forks (https://dev.risczero.com/api/zkvm/precompiles):
+# ECDSA P-256 verification is the dominant cost of device binding without them.
+[patch.crates-io]
+p256 = { git = "https://github.com/risc0/RustCrypto-elliptic-curves", tag = "p256/v0.13.2-risczero.1" }
+sha2 = { git = "https://github.com/risc0/RustCrypto-hashes", tag = "sha2-v0.10.8-risczero.0" }
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3

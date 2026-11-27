@@ -1,0 +1,5 @@
+rule pack: CIS vCIS Juniper OS Benchmark (control intent; clause numbers not asserted) (13 rules)
+
+class            configs    configs agree     verdicts agree       fields agree line diffs   errors =/≠
+fuzz                2000      1969 (100.0%)     25597 (100.00%)     31504 (100.00%)          0     31/0
+TOTAL               2000      1969 (100.0%)     25597 (100.00%)     31504 (100.00%)          0     31/0

@@ -1,0 +1,1222 @@
+[
+  {
+    "file": "dataset\\external_benchmarks\\batfish\\cumulus_concatenated_s0.cfg",
+    "filename": "cumulus_concatenated_s0.cfg",
+    "size_bytes": 386,
+    "sha256": "7908bfc0b5a763485a85e7c4156677fbcde588abd471e1b36318e69abb31bf09",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Batfish Grammar Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\batfish\\cumulus_concatenated_s1.cfg",
+    "filename": "cumulus_concatenated_s1.cfg",
+    "size_bytes": 656,
+    "sha256": "44ac479cf0cdff3fe79605d63a2aed0a6467b85b086ed690dcdce8f3e5ce883b",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Batfish Grammar Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\batfish\\cumulus_concatenated_s2.cfg",
+    "filename": "cumulus_concatenated_s2.cfg",
+    "size_bytes": 589,
+    "sha256": "0f997378c0e3e4716866c90555d3ff859e06326cd140a797d0ea0f463357b9c0",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Batfish Grammar Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\batfish\\host_host1.cfg",
+    "filename": "host_host1.cfg",
+    "size_bytes": 130,
+    "sha256": "85e9913e51e28b439a23310fb94a171eb386d561da2e2f20b25e04ce683f655f",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Batfish Grammar Corpus",
+    "detected_platform": "arista_eos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\batfish\\routing_table_test_next_hop.txt",
+    "filename": "routing_table_test_next_hop.txt",
+    "size_bytes": 423,
+    "sha256": "5392918394ce6981074ad1b64982d4b29e330e1d8b1e33b51624c70d538118b8",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Batfish Grammar Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Amsterdam.cfg",
+    "filename": "scenarios_bics_bgp_configs_Amsterdam.cfg",
+    "size_bytes": 4299,
+    "sha256": "f81982bdd26d0b4166ec99bfabc44f410e0eb6aae1e2d761da558e7d31826591",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Athens.cfg",
+    "filename": "scenarios_bics_bgp_configs_Athens.cfg",
+    "size_bytes": 2384,
+    "sha256": "d9c31af502ebeb4a88310874e6caaa26cb15451086c2eacee391624c2733ad84",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Barcelona.cfg",
+    "filename": "scenarios_bics_bgp_configs_Barcelona.cfg",
+    "size_bytes": 3239,
+    "sha256": "a8e9b9d436430b91f5ada086cb5bbd7bc8f287d1b57c9ad2a795dd6ec7a02459",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Basel.cfg",
+    "filename": "scenarios_bics_bgp_configs_Basel.cfg",
+    "size_bytes": 4275,
+    "sha256": "64ff7156617cde9263885f12c95a89230df86f92fedd167ff1bc67946bbf6fde",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Bratislava.cfg",
+    "filename": "scenarios_bics_bgp_configs_Bratislava.cfg",
+    "size_bytes": 2849,
+    "sha256": "5c087e53ae87379957e48c9b72bac2a9694ef6231395b7ff051d37cf8e8aa3da",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Brussels.cfg",
+    "filename": "scenarios_bics_bgp_configs_Brussels.cfg",
+    "size_bytes": 8283,
+    "sha256": "a83548d75961ac8ea4fcacf7eb51deac9fc5c4458b13d1468a734c570ab302c5",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Bucharest.cfg",
+    "filename": "scenarios_bics_bgp_configs_Bucharest.cfg",
+    "size_bytes": 3300,
+    "sha256": "7912a390e9aa309de2bc808262b09c52260467e177c77f5048f8ff386b8d4e18",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Budapest.cfg",
+    "filename": "scenarios_bics_bgp_configs_Budapest.cfg",
+    "size_bytes": 3907,
+    "sha256": "eb7b0baece0a999f20a6808d70fb9122ca155e140e2b23cd82f6a0a0501c7fc1",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Dublin.cfg",
+    "filename": "scenarios_bics_bgp_configs_Dublin.cfg",
+    "size_bytes": 1252,
+    "sha256": "9c3c605c19904168423e10a52f726e114620ca7d69200bb183704bbfe77bebb9",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Frankfurt.cfg",
+    "filename": "scenarios_bics_bgp_configs_Frankfurt.cfg",
+    "size_bytes": 7602,
+    "sha256": "307a2e0166095ea5ae564784d73a72ce45b47c73a7d756d5b54a23b6adc1bc2a",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Geneva.cfg",
+    "filename": "scenarios_bics_bgp_configs_Geneva.cfg",
+    "size_bytes": 5650,
+    "sha256": "16b0b2f7dd6427b30bbb45d26f05056508f8a7b776e4e7dd6617198cd12c32f3",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Istanbul.cfg",
+    "filename": "scenarios_bics_bgp_configs_Istanbul.cfg",
+    "size_bytes": 2537,
+    "sha256": "9d70b0a0239e702982d6c96fc3e3295850837ddf69bcd66bce7070bb3ef6493c",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Kiev.cfg",
+    "filename": "scenarios_bics_bgp_configs_Kiev.cfg",
+    "size_bytes": 2455,
+    "sha256": "6719630652184dcaaa9e2b869eef0404601dedf7aa4a1980e9e75fd905b7b824",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Lisbon.cfg",
+    "filename": "scenarios_bics_bgp_configs_Lisbon.cfg",
+    "size_bytes": 1260,
+    "sha256": "f185d1d41d79ea8eebfe28858295c76cea6082f0bd549b7f1eee2b5a1d5f6480",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Ljubjana.cfg",
+    "filename": "scenarios_bics_bgp_configs_Ljubjana.cfg",
+    "size_bytes": 1261,
+    "sha256": "fcbeb268135bc3b591a84eee4e22a85b2690a04f4a6fb22d6e75039024490fee",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_London.cfg",
+    "filename": "scenarios_bics_bgp_configs_London.cfg",
+    "size_bytes": 4551,
+    "sha256": "38d5a8fe6f5e619cd310d8ab1b22e8edaed8a8db88bc22397f86b449957805dc",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Luxembourg.cfg",
+    "filename": "scenarios_bics_bgp_configs_Luxembourg.cfg",
+    "size_bytes": 2398,
+    "sha256": "62b11b88d3d21c8f4430185a503f5c598901fbdc7ec118c544a5311404c36d72",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Lyon.cfg",
+    "filename": "scenarios_bics_bgp_configs_Lyon.cfg",
+    "size_bytes": 3396,
+    "sha256": "7ea35b7efa10b16b151cca370de7459f7f71df7183d13b026caf97e93280a056",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Madrid.cfg",
+    "filename": "scenarios_bics_bgp_configs_Madrid.cfg",
+    "size_bytes": 2622,
+    "sha256": "cbe9ae1a9fa2cb7b745ebddbdb510f22762933e9b2bf449e6efcbe89d3a41717",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Marseille.cfg",
+    "filename": "scenarios_bics_bgp_configs_Marseille.cfg",
+    "size_bytes": 4617,
+    "sha256": "b655a4e39d9a253e1c609672de7e4e15121e09765913b72298a0ae5f093c2bdf",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Milan.cfg",
+    "filename": "scenarios_bics_bgp_configs_Milan.cfg",
+    "size_bytes": 4655,
+    "sha256": "1fa15d46828f74dc82673d0db1af193c644fe779b8c9e186f6269a3094808f06",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Paris.cfg",
+    "filename": "scenarios_bics_bgp_configs_Paris.cfg",
+    "size_bytes": 5679,
+    "sha256": "fd550f67c7f2f21c707dca503905ba23ba13c04bdc24093f171303d617d09d75",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerAmsterdam_0.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerAmsterdam_0.cfg",
+    "size_bytes": 1453,
+    "sha256": "4f15505bce84734757403a70d31b45d9f1fe6147e1f4a619425a7eaf4f58f174",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerBarcelona_1.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerBarcelona_1.cfg",
+    "size_bytes": 1453,
+    "sha256": "704c9b4c471f3e160fabd00b13ba0defb76d6a9972a152df77b262d71d9f88a2",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerBasel_2.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerBasel_2.cfg",
+    "size_bytes": 1425,
+    "sha256": "ee06754aaba37a43f4e60f692458495121b641d37ed3e474962c0d87368571fb",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerBasel_3.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerBasel_3.cfg",
+    "size_bytes": 1425,
+    "sha256": "8746531e39a3bf1d63151a33403ae045b0cc7a102f6e5c5976d07ab8c09f4241",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerBrussels_4.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerBrussels_4.cfg",
+    "size_bytes": 1446,
+    "sha256": "e2480dd23a57f59278b76a04404908b7fbd9700d37e7f417d8830e0ca3e2719e",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerBrussels_5.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerBrussels_5.cfg",
+    "size_bytes": 1446,
+    "sha256": "2d48e3a9ea0e80b4f4cb285216790060150c3495a2018df88fe0100a251e27c2",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerBrussels_6.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerBrussels_6.cfg",
+    "size_bytes": 1446,
+    "sha256": "d6ca9625cee782741cd4d10d6dde94c6d1802e19501f4706eced917d6bcc5996",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerFrankfurt_7.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerFrankfurt_7.cfg",
+    "size_bytes": 1461,
+    "sha256": "b9007d181bfed132e1b3f6dc15e33ead2469222a36c52d613dcf752beb9eeb96",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerGeneva_8.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerGeneva_8.cfg",
+    "size_bytes": 1433,
+    "sha256": "637dcead8f59101b8a07ac3dbc16be82cffc292a19613acdfba5156fba67b579",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerGeneva_9.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerGeneva_9.cfg",
+    "size_bytes": 1433,
+    "sha256": "8bddee3bcf95caabfcb204202771bb582e692313c6c969abd4b14de1370a4c93",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerIstanbul_10.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerIstanbul_10.cfg",
+    "size_bytes": 1455,
+    "sha256": "afe7bcf94e1598e7b25be87643822f7f9e9e2b150df2c361e0bfefaf6a519ea7",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerKiev_11.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerKiev_11.cfg",
+    "size_bytes": 1420,
+    "sha256": "2145e16c3d31db9e8f5148d6711c2f32c3befedba5f1e3280cdf8991abfb2489",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerMarseille_12.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerMarseille_12.cfg",
+    "size_bytes": 1462,
+    "sha256": "4042d383aedb7238fab81963c8b205403c41025f4ca2454feb18ad637f05a343",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerMarseille_13.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerMarseille_13.cfg",
+    "size_bytes": 1462,
+    "sha256": "8ecf02a14eedf8226ef7baebf4092e79f6d2711e193623c514411bbacfc2e551",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerMilan_14.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerMilan_14.cfg",
+    "size_bytes": 1434,
+    "sha256": "4edac3d06503fafb715990bebd81f64c7d79516902912155af52056ee7f67ba9",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_PeerStrasbourg_15.cfg",
+    "filename": "scenarios_bics_bgp_configs_PeerStrasbourg_15.cfg",
+    "size_bytes": 1469,
+    "sha256": "4d9fa0b4442dfd3eb1feccacc9101a0b38d93631b23b6332a7ab312cecc938f9",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Praha.cfg",
+    "filename": "scenarios_bics_bgp_configs_Praha.cfg",
+    "size_bytes": 3051,
+    "sha256": "67577e9b6e5a7b4d8ea8c09940c96344961a1d2089f60565817e29c85d220159",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Roma.cfg",
+    "filename": "scenarios_bics_bgp_configs_Roma.cfg",
+    "size_bytes": 2475,
+    "sha256": "42a9971b27d9b844a2a491405eca9d8d5c4cf5edae01348a7398598c219f9278",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Rotterdam.cfg",
+    "filename": "scenarios_bics_bgp_configs_Rotterdam.cfg",
+    "size_bytes": 2378,
+    "sha256": "e0f1af6335a028f2b1759de60f2777478fd2789cd1a997f45a1083fa719286c4",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Sofia.cfg",
+    "filename": "scenarios_bics_bgp_configs_Sofia.cfg",
+    "size_bytes": 2080,
+    "sha256": "64d6045736d05df1e1464fb21187abb3f4e4215f346bd2bc3d6ad29265a49492",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Stockholm.cfg",
+    "filename": "scenarios_bics_bgp_configs_Stockholm.cfg",
+    "size_bytes": 1287,
+    "sha256": "6965f570ef71c83188c287cd55e301724ba72107e263057f6b2386780c768b0f",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Strasbourg.cfg",
+    "filename": "scenarios_bics_bgp_configs_Strasbourg.cfg",
+    "size_bytes": 4380,
+    "sha256": "1e6108d6f3aa390b4d3cbba5cea677b9a6ce56d1dd984b16bcf549836b57506d",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Vaduz.cfg",
+    "filename": "scenarios_bics_bgp_configs_Vaduz.cfg",
+    "size_bytes": 1249,
+    "sha256": "84cbd83fbb09e55268429a1965778e3ab7208fc096bdeab808a2f010a63df49a",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Vienna.cfg",
+    "filename": "scenarios_bics_bgp_configs_Vienna.cfg",
+    "size_bytes": 2298,
+    "sha256": "51355785c9dd927a2fa327f80d589f5c2638fd8e2a0284758de0093c227d11dc",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Warsaw.cfg",
+    "filename": "scenarios_bics_bgp_configs_Warsaw.cfg",
+    "size_bytes": 3407,
+    "sha256": "c4e651b3880037ee27fc8c99e3f18446339bc5463d37af70069f359f90f7840a",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Zagreb.cfg",
+    "filename": "scenarios_bics_bgp_configs_Zagreb.cfg",
+    "size_bytes": 1780,
+    "sha256": "52efe940028ff67ff45c67a63f0d076dacaa57e6194a2cd07de6c36d3cde4e26",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_bgp_configs_Zurich.cfg",
+    "filename": "scenarios_bics_bgp_configs_Zurich.cfg",
+    "size_bytes": 4741,
+    "sha256": "f931ea5ef8ad0e2ee4908b9dbaa57c7744873501d61a2b9a6fddbccdb03926af",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Amsterdam.cfg",
+    "filename": "scenarios_bics_ospf_configs_Amsterdam.cfg",
+    "size_bytes": 1218,
+    "sha256": "1723c9cb796b5e2707c7d9ca63c25f920e523ebc0dcd78ab126959ab57106dc6",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Athens.cfg",
+    "filename": "scenarios_bics_ospf_configs_Athens.cfg",
+    "size_bytes": 922,
+    "sha256": "408e857709ebac7078c60143bd3e0cdad73d707bdfaa3c62dabaa0ae4102fe86",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Barcelona.cfg",
+    "filename": "scenarios_bics_ospf_configs_Barcelona.cfg",
+    "size_bytes": 929,
+    "sha256": "8d7b3f2364a51b80983ea78f70f2cd65b5d12ddde49bc42d817b359d7bc7c323",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Basel.cfg",
+    "filename": "scenarios_bics_ospf_configs_Basel.cfg",
+    "size_bytes": 924,
+    "sha256": "d64ee9a5c66672f5bcde3c998b407f5c3b9af6a896c3a1d553999614e5c21fcf",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Bratislava.cfg",
+    "filename": "scenarios_bics_ospf_configs_Bratislava.cfg",
+    "size_bytes": 1070,
+    "sha256": "a1d1a4a98c7d3f16026ed9b08da85136adc7470418c00ce7419935544ab5b0da",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Brussels.cfg",
+    "filename": "scenarios_bics_ospf_configs_Brussels.cfg",
+    "size_bytes": 1505,
+    "sha256": "fd7336277a4d323dce8877343d1e3098d39ed50feab48e9d3b12082222639dd8",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Bucharest.cfg",
+    "filename": "scenarios_bics_ospf_configs_Bucharest.cfg",
+    "size_bytes": 1069,
+    "sha256": "11f22a8bc25b127f5957a8eec6abba453d21a89978d14d0bd22e317e1acc4abf",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Budapest.cfg",
+    "filename": "scenarios_bics_ospf_configs_Budapest.cfg",
+    "size_bytes": 1215,
+    "sha256": "baf63fef5ae4478ba8ae39a818f7880de8d0ba638baa1a1843da98396496c1f6",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Dublin.cfg",
+    "filename": "scenarios_bics_ospf_configs_Dublin.cfg",
+    "size_bytes": 781,
+    "sha256": "603c6f1d303c669aa4e06837d580d7d3b724259836c2c8a0ed40988d584ccad8",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Frankfurt.cfg",
+    "filename": "scenarios_bics_ospf_configs_Frankfurt.cfg",
+    "size_bytes": 1789,
+    "sha256": "4ef2dd263d795dfba8ca75609080a059f414687189acdbacebf76d276aca3fb9",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\config2spec\\scenarios_bics_ospf_configs_Geneva.cfg",
+    "filename": "scenarios_bics_ospf_configs_Geneva.cfg",
+    "size_bytes": 1202,
+    "sha256": "091d6bca638c79f5bff095f34f9d70cb5d23ea114ec607ce0f2e68019c69c0f4",
+    "provenance": "SYNTHETIC",
+    "dataset": "Config2Spec WAN Zoo",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\Evaluation_coverage.py",
+    "filename": "Evaluation_coverage.py",
+    "size_bytes": 4343,
+    "sha256": "3cf1706b94cf05745d93de1236c0474fcf9c3286103aba47e4043e4cd491baf6",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\Evaluation_eval_metrics.py",
+    "filename": "Evaluation_eval_metrics.py",
+    "size_bytes": 7124,
+    "sha256": "9a3ebc138ddf48ae96bee0eccd9bbc6d2ab1fa0a91043188b1dc4ed887f61ded",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline_equivalence_classes.py",
+    "filename": "Evaluation_RandomBaseline_equivalence_classes.py",
+    "size_bytes": 6910,
+    "sha256": "3fa213c4301a74ed0273e234cc3ec9eadd3d3dafa5de36559fa001d583a1da94",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline_network_representation.py",
+    "filename": "Evaluation_RandomBaseline_network_representation.py",
+    "size_bytes": 7873,
+    "sha256": "e113720d31f838199333e5eb10ce4d045245dbbdb411b9ed370abff4ae759661",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline_random_feature_args.py",
+    "filename": "Evaluation_RandomBaseline_random_feature_args.py",
+    "size_bytes": 10344,
+    "sha256": "d50efb9491d86e4c264152ad4572a0d9df792b32db24b01582789afdbb23f5c2",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline_random_generator.py",
+    "filename": "Evaluation_RandomBaseline_random_generator.py",
+    "size_bytes": 3191,
+    "sha256": "daebe12a42a82e8d92fd97616fedd07adf0450c1c95446e5d15596e30d57a92e",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+    "filename": "Evaluation_RandomBaseline___init__.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+    "filename": "Evaluation___init__.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers_cisco_ios.py",
+    "filename": "GNS3_ConfigParsers_cisco_ios.py",
+    "size_bytes": 2301,
+    "sha256": "1da3ff038bfba632dd74b5b97248d1e6e9df1b8f8c846ea63185a05e30b0ec86",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers_juniper_junos.py",
+    "filename": "GNS3_ConfigParsers_juniper_junos.py",
+    "size_bytes": 2143,
+    "sha256": "3733117b289e9373fcc6f0a69e08f515bdb990b8c1de4d1237d472840deed6af",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+    "filename": "GNS3_ConfigParsers___init__.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_gns3_interface.py",
+    "filename": "GNS3_gns3_interface.py",
+    "size_bytes": 10689,
+    "sha256": "d9b6f79ef82a337aa630e27c17290f06ef239472af4443ff9c8d82420368f55e",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_gns3_parser.py",
+    "filename": "GNS3_gns3_parser.py",
+    "size_bytes": 4688,
+    "sha256": "b576204129c040d049140fca3eb21e56891106ac9e55547a27ac48007cde9443",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_Nodes_base_node.py",
+    "filename": "GNS3_Nodes_base_node.py",
+    "size_bytes": 1521,
+    "sha256": "1bd20e5d944367a6e30ccb8c1085edcfc03a598141195e1fc0231beaae5c67f2",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_Nodes_cisco7200_node.py",
+    "filename": "GNS3_Nodes_cisco7200_node.py",
+    "size_bytes": 1121,
+    "sha256": "ea3a6a81dd6a174f817eb273eff3fd80009987c270f07d5ad18af8cf305e1a8d",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_Nodes_junipervmx_node.py",
+    "filename": "GNS3_Nodes_junipervmx_node.py",
+    "size_bytes": 1519,
+    "sha256": "6f7accf2f2739a39acc8ae3594a9ac2b7aee389165fd46dcf5069441f624f6e8",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_Nodes_netmiko_node.py",
+    "filename": "GNS3_Nodes_netmiko_node.py",
+    "size_bytes": 4191,
+    "sha256": "28822835f0fccf925a81ac20a3c8b6f1f23cf33ae0d7ec13122452ef6d261b2c",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_Nodes_pyez_node.py",
+    "filename": "GNS3_Nodes_pyez_node.py",
+    "size_bytes": 3281,
+    "sha256": "13015d16d04ba522b27ba4ddb7bd18b23c634b02c937b42e8ca0d4d13ef93b39",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+    "filename": "GNS3_Nodes___init__.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_router_types.py",
+    "filename": "GNS3_router_types.py",
+    "size_bytes": 280,
+    "sha256": "7738caf43f012f1ceba5dcbe3f31b7f2ac2b7f90a9d820a994826ba523d2b97b",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3_router_types_config.py",
+    "filename": "GNS3_router_types_config.py",
+    "size_bytes": 1441,
+    "sha256": "9dcc0a563e92fa249cb44e677d6615a96234774bb1970d6d9c5a2fc7e15d1012",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\GNS3___init__.py",
+    "filename": "GNS3___init__.py",
+    "size_bytes": 902,
+    "sha256": "648865bc41d060ab6c929998319650539ea87cfcaeefda49cdcdce1c02d5743b",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\NetworkRepresentation_Cisco7200.py",
+    "filename": "NetworkRepresentation_Cisco7200.py",
+    "size_bytes": 3621,
+    "sha256": "33c81320eee510f4b4697e9746820a7cbc7d901f05a0f505ee2a5007d1ca627f",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\NetworkRepresentation_JuniperVMX.py",
+    "filename": "NetworkRepresentation_JuniperVMX.py",
+    "size_bytes": 3028,
+    "sha256": "0588a57609bf7529310de3f8677a05900666e5a09d3dd524dcab3c8cbf1601c1",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\NetworkRepresentation_networks.py",
+    "filename": "NetworkRepresentation_networks.py",
+    "size_bytes": 2165,
+    "sha256": "9ddb36d29aca3315bc89bd8ba40b4ec8b47717c3d408ab8cc9b75938396f0c59",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\NetworkRepresentation_routers.py",
+    "filename": "NetworkRepresentation_routers.py",
+    "size_bytes": 10033,
+    "sha256": "5a0abd8109e7691b43e67977d71bde4ec7f53351b973174be8efd60747e3d8f1",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\NetworkRepresentation_topology.py",
+    "filename": "NetworkRepresentation_topology.py",
+    "size_bytes": 7576,
+    "sha256": "078021b150f02f9784cc4a75298b65303ae55913364cb2b6bfd2a69f127421d4",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+    "filename": "NetworkRepresentation___init__.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco_cisco_config_features.py",
+    "filename": "RouterConfiguration_Cisco_cisco_config_features.py",
+    "size_bytes": 9918,
+    "sha256": "795cfad615b98993d9a8ec22857e4e0d5be3d44f3e15eb541d6d43472c697953",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco_cisco_config_printer.py",
+    "filename": "RouterConfiguration_Cisco_cisco_config_printer.py",
+    "size_bytes": 20114,
+    "sha256": "a77c041ad6363b74c379aaaf7481b8b34deb33bf1d865d5922dd94ece1cd71bc",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco_cisco_feature_selector.py",
+    "filename": "RouterConfiguration_Cisco_cisco_feature_selector.py",
+    "size_bytes": 20833,
+    "sha256": "4837165ec6986bb8d54f4071640545b2e1370e2afc0b1c31c8ef7cfb41565221",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+    "filename": "RouterConfiguration_Cisco___init__.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "SYNTHETIC",
+    "dataset": "Metha Differential Testing",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_1_run_all.sh",
+    "filename": "artifact_1_run_all.sh",
+    "size_bytes": 8409,
+    "sha256": "0e1fe761cb2c0d437cc011cf275f0508390592b72f62a4523aed96f912cfd488",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_2_plot_all.sh",
+    "filename": "artifact_2_plot_all.sh",
+    "size_bytes": 2386,
+    "sha256": "b34171ebf1735ceb983a684defe4d5e1f6cbba74104cd43d05223f3aada24880",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_plot_step_1_plot_formal_spec_conflict_detection.py",
+    "filename": "artifact_plot_step_1_plot_formal_spec_conflict_detection.py",
+    "size_bytes": 4485,
+    "sha256": "d56c7bc86585ac4980385e8b0a6ab01b933b488fcddf2c216c8b29f5df81821a",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_plot_step_1_plot_formal_spec_conflict_heatmap.py",
+    "filename": "artifact_plot_step_1_plot_formal_spec_conflict_heatmap.py",
+    "size_bytes": 2183,
+    "sha256": "75396e4167a266564cb04816a1a06bed10bda31491c2ffc096be4d8f4cc7cc26",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_plot_step_1_plot_formal_spec_translation.py",
+    "filename": "artifact_plot_step_1_plot_formal_spec_translation.py",
+    "size_bytes": 7404,
+    "sha256": "45f65bec3fe50c8d50def2452a4b9b2f21921c9736021b7578547fac76438133",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_plot_step_1_plot_function_call_adhoc.py",
+    "filename": "artifact_plot_step_1_plot_function_call_adhoc.py",
+    "size_bytes": 4304,
+    "sha256": "56390cbb4206ad223a04befe8ceff43bb6f91f427defade0877fa86190514bba",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_plot_step_1_plot_function_call_native.py",
+    "filename": "artifact_plot_step_1_plot_function_call_native.py",
+    "size_bytes": 6745,
+    "sha256": "f316f7b92598da4eeb9cfb98406ade36b562a53868550f5e1e7b444a257a6bb2",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_plot_step_2_plot_code_gen.py",
+    "filename": "artifact_plot_step_2_plot_code_gen.py",
+    "size_bytes": 5267,
+    "sha256": "22c3b1ccaddd4594f975415381125a71f728e88f86033763e612253c2f436ff7",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\artifact_plot_step_3_plot_low_level.py",
+    "filename": "artifact_plot_step_3_plot_low_level.py",
+    "size_bytes": 4851,
+    "sha256": "a7a43164b2f490b8a5d192ac440156577234e154b07b0ae8650d08cd4b24b400",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+    "filename": "assets_step_2_code_base_computing_path_empty.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_reachability.py",
+    "filename": "assets_step_2_code_base_computing_path_reachability.py",
+    "size_bytes": 1548,
+    "sha256": "21c9ec6eedf7e28a1dc5049c7c6f172d3ddd63fbf19ee2bfc6eaa6289715cfc0",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_shortest_path.py",
+    "filename": "assets_step_2_code_base_computing_path_shortest_path.py",
+    "size_bytes": 1358,
+    "sha256": "046fb07a951815d86e38f483e1360256aa70c9605fa2e6de4595a9657f075b0a",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_waypoint.py",
+    "filename": "assets_step_2_code_base_computing_path_waypoint.py",
+    "size_bytes": 1790,
+    "sha256": "9ee764ec6025884539a213242fd38e111bd3858d0cbeca3534de2c2f1511c623",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_loadbalancing_tests_4_loadbalancing_test.py",
+    "filename": "assets_step_2_tests_loadbalancing_tests_4_loadbalancing_test.py",
+    "size_bytes": 971,
+    "sha256": "167e68882454f7a65d75195002624fed525c467c04f0715af7b13c0c8d43268e",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_loadbalancing_tests_5_loadbalancing_test.py",
+    "filename": "assets_step_2_tests_loadbalancing_tests_5_loadbalancing_test.py",
+    "size_bytes": 1025,
+    "sha256": "d8577ce7110849254503e0db3c396e3bef31f5ef9f5242e90d98d7c1930081d2",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_loadbalancing_tests_6_loadbalancing_test.py",
+    "filename": "assets_step_2_tests_loadbalancing_tests_6_loadbalancing_test.py",
+    "size_bytes": 1049,
+    "sha256": "21d59840b657f7b31c4ab90c7c6736974f32ffde4832bdf69300d8f72295a9b4",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_loadbalancing_tests_7_loadbalancing_test.py",
+    "filename": "assets_step_2_tests_loadbalancing_tests_7_loadbalancing_test.py",
+    "size_bytes": 1380,
+    "sha256": "ff787d312896fc84b122eb79625d3480517df1e87759039990920285eb06218e",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_path_tests_1_format_test.py",
+    "filename": "assets_step_2_tests_path_tests_1_format_test.py",
+    "size_bytes": 1282,
+    "sha256": "d3fdf6be9aab5e3c9e50ea193e07b86d55186583dc4911dc1da4d899d6eb8fdc",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_path_tests_2_path_test.py",
+    "filename": "assets_step_2_tests_path_tests_2_path_test.py",
+    "size_bytes": 785,
+    "sha256": "2ffb69f45b67fab4601f5076e6b0a8206e0d224236c786314fa26af5e0b77a75",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_path_tests_3_path_test.py",
+    "filename": "assets_step_2_tests_path_tests_3_path_test.py",
+    "size_bytes": 774,
+    "sha256": "cb3e8d8c2158d5f80c5ae0b11fd0c808bca996cc70d67c87d786893dc1a7a220",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_reachability_tests_4_reachability_test.py",
+    "filename": "assets_step_2_tests_reachability_tests_4_reachability_test.py",
+    "size_bytes": 1038,
+    "sha256": "6c339f7019bd7bd0f47fe406a603943b8b32e54490c88fb3d2f5f36d79c830d2",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_reachability_tests_5_reachability_test.py",
+    "filename": "assets_step_2_tests_reachability_tests_5_reachability_test.py",
+    "size_bytes": 1058,
+    "sha256": "165489c4160eecda17b07f1e95c56fc05f93b84386efc0f206c219627e2e7d72",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_reachability_tests_6_reachability_test.py",
+    "filename": "assets_step_2_tests_reachability_tests_6_reachability_test.py",
+    "size_bytes": 1060,
+    "sha256": "6b9cd6db531fec07d2107ad153b22eb630632c5c865e071c9bb27dcc0d84081f",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_reachability_tests_7_reachability_test.py",
+    "filename": "assets_step_2_tests_reachability_tests_7_reachability_test.py",
+    "size_bytes": 1092,
+    "sha256": "bc809c7c3e1b30455307907b65466a7a37e570243b80fca95ba97cf00d821589",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_tests_waypoint_tests_1_waypoint_test.py",
+    "filename": "assets_step_2_tests_waypoint_tests_1_waypoint_test.py",
+    "size_bytes": 1237,
+    "sha256": "e89b521a4b8959532d99119e9e9939a72330511075ee8a997b66f75adef81cad",
+    "provenance": "SYNTHETIC",
+    "dataset": "NetConfEval",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  }
+]

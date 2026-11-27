@@ -1,0 +1,7 @@
+rule pack: STIG vDISA STIG control intent for IOS management planes (clause numbers not asserted; authored for this artifact) (14 rules)
+
+class            configs    configs agree     verdicts agree       fields agree line diffs   errors =/≠
+fragment             790       790 (100.0%)     11060 (100.00%)     11850 (100.00%)          0      0/0
+full_config           21        21 (100.0%)       294 (100.00%)       315 (100.00%)          0      0/0
+real_production       16        16 (100.0%)       224 (100.00%)       240 (100.00%)          0      0/0
+TOTAL                827       827 (100.0%)     11578 (100.00%)     12405 (100.00%)          0      0/0

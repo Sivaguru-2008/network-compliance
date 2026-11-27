@@ -1,0 +1,3642 @@
+[
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "2124",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "98,98",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "PASS",
+    "evidence_lines": "99",
+    "evidence_field": "ssh_version",
+    "evidence_val": "2",
+    "note": ""
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "71",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "156",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9', '198.32.10.252', '198.32.10.254']",
+    "note": "4 NTP time source(s) configured."
+  },
+  {
+    "config_id": "atla.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "108,108,118",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "No 'protocol-version' under 'system services ssh'; the enforced version is a release default (v1 was still accepted before Junos 15.1) and cannot be determined from the configuration text."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "2061",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "57,57",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "33",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "92",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9']",
+    "note": "2 NTP time source(s) configured."
+  },
+  {
+    "config_id": "chic.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "63,63,68",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "855",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "57,57",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "PASS",
+    "evidence_lines": "59",
+    "evidence_field": "ssh_version",
+    "evidence_val": "2",
+    "note": ""
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "33",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "115",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9', '198.32.10.252', '198.32.10.254']",
+    "note": "4 NTP time source(s) configured."
+  },
+  {
+    "config_id": "clev.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "69,69,79",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "1626",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "93,93",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "PASS",
+    "evidence_lines": "94",
+    "evidence_field": "ssh_version",
+    "evidence_val": "2",
+    "note": ""
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "71",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "147",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9', '198.32.10.252', '198.32.10.254']",
+    "note": "4 NTP time source(s) configured."
+  },
+  {
+    "config_id": "hous.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "103,103,113",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "1134",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "94,94",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "PASS",
+    "evidence_lines": "96",
+    "evidence_field": "ssh_version",
+    "evidence_val": "2",
+    "note": ""
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "72",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "154",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9', '192.12.206.254']",
+    "note": "3 NTP time source(s) configured."
+  },
+  {
+    "config_id": "kans.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "106,106,116",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "1453",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "96,96",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "PASS",
+    "evidence_lines": "97",
+    "evidence_field": "ssh_version",
+    "evidence_val": "2",
+    "note": ""
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "72",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "156",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9']",
+    "note": "2 NTP time source(s) configured."
+  },
+  {
+    "config_id": "losa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "106,106,116",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "No 'protocol-version' under 'system services ssh'; the enforced version is a release default (v1 was still accepted before Junos 15.1) and cannot be determined from the configuration text."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "1513",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "60,60",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "33",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "118",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9', '198.32.10.252', '198.32.10.254']",
+    "note": "4 NTP time source(s) configured."
+  },
+  {
+    "config_id": "newy32aoa.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "70,70,80",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "905",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "93,93",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "PASS",
+    "evidence_lines": "94",
+    "evidence_field": "ssh_version",
+    "evidence_val": "2",
+    "note": ""
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "72",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "153",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9']",
+    "note": "2 NTP time source(s) configured."
+  },
+  {
+    "config_id": "salt.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "105,105,115",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "1024",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "98,98",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "PASS",
+    "evidence_lines": "99",
+    "evidence_field": "ssh_version",
+    "evidence_val": "2",
+    "note": ""
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "74",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "153",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '134.68.1.9']",
+    "note": "2 NTP time source(s) configured."
+  },
+  {
+    "config_id": "seat.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "108,108,118",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "No 'protocol-version' under 'system services ssh'; the enforced version is a release default (v1 was still accepted before Junos 15.1) and cannot be determined from the configuration text."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "PASS",
+    "evidence_lines": "2064",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "True",
+    "note": "An input firewall filter is applied to lo0, restricting access to the routing engine."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "95,95",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No cleartext management service is enabled under 'system services'."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "PASS",
+    "evidence_lines": "71",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "True",
+    "note": "Authentication order names a centralised method."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "156",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['129.79.5.100', '130.126.24.24', '134.68.1.9', '140.182.45.75']",
+    "note": "4 NTP time source(s) configured."
+  },
+  {
+    "config_id": "wash.conf",
+    "category": "Internet2",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "104,104,114",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "31",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "44",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "3600",
+    "note": "Longest idle timeout configured across login classes."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "PASS",
+    "evidence_lines": "49",
+    "evidence_field": "password_min_length",
+    "evidence_val": "8",
+    "note": ""
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "PASS",
+    "evidence_lines": "46",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "True",
+    "note": ""
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "23",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['10.0.0.1', '10.0.0.10', '10.0.0.11', '10.0.0.2', '2001:db8::10']",
+    "note": "5 NTP time source(s) configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "[]",
+    "note": "No 'system ntp server' statement present. Junos writes NTP configuration into the configuration file, so absence means the clock is not synchronised."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "False",
+    "note": "No 'system syslog' configuration present. Junos writes syslog configuration into the configuration file, so absence means nothing is being logged."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "False",
+    "note": "No 'system login message' or 'system login announcement' statement present, so no banner is shown to anyone connecting."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "SSH is not enabled, so no protocol version is enforced."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "False",
+    "note": "No management services are configured under 'system services'. Junos offers no remote-access service that is not configured, so none is reachable."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "False",
+    "note": "No 'system services web-management http' statement present. J-Web is not served unless configured."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-MGMT-FILTER",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "management_acl_applied",
+    "evidence_val": "False",
+    "note": "No input firewall filter is applied to lo0. Junos writes interface filters into the configuration, so their absence means traffic to the routing engine is unrestricted by source address."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-CLEARTEXT-SERVICES",
+    "verdict": "FAIL",
+    "evidence_lines": "33,33",
+    "evidence_field": "telnet_enabled",
+    "evidence_val": "True",
+    "note": "Cleartext management service(s) enabled: telnet."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-ROOT-AUTH-HASHED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "enable_secret_set",
+    "evidence_val": "False",
+    "note": "No 'system root-authentication encrypted-password' statement present. Junos writes the hashed root credential into the configuration, so its absence means no hashed root password is set."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-AAA-CENTRALISED",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "aaa_enabled",
+    "evidence_val": "False",
+    "note": "No 'system authentication-order' naming radius/tacplus and no radius-server or tacplus-server statement present. Junos writes these when configured, so their absence means authentication is local only."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-IDLE-TIMEOUT",
+    "verdict": "FAIL",
+    "evidence_lines": "",
+    "evidence_field": "vty_exec_timeout_seconds",
+    "evidence_val": "0",
+    "note": "No 'idle-timeout' is configured under 'system login' or any login class. Junos does not time out an idle session unless a timeout is configured, so sessions remain open indefinitely."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NO-JWEB-HTTP",
+    "verdict": "FAIL",
+    "evidence_lines": "35",
+    "evidence_field": "http_server_enabled",
+    "evidence_val": "True",
+    "note": ""
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SSH-V2",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "ssh_version",
+    "evidence_val": "None",
+    "note": "No 'protocol-version' under 'system services ssh'; the enforced version is a release default (v1 was still accepted before Junos 15.1) and cannot be determined from the configuration text."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-PASSWORD-MIN-LENGTH",
+    "verdict": "NEEDS_REVIEW",
+    "evidence_lines": "",
+    "evidence_field": "password_min_length",
+    "evidence_val": "None",
+    "note": "No 'system login password minimum-length' statement present. Junos applies a release-dependent default minimum (six characters in current releases) rather than none, so the enforced length cannot be read from the configuration."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-DEFAULT-COMMUNITY",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SNMP-NO-WRITE",
+    "verdict": "PASS",
+    "evidence_lines": "",
+    "evidence_field": "snmp_communities",
+    "evidence_val": "[]",
+    "note": "No 'snmp' configuration present. Junos writes SNMP configuration into the configuration file, so absence means no community strings are defined."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-NTP-CONFIGURED",
+    "verdict": "PASS",
+    "evidence_lines": "52",
+    "evidence_field": "ntp_servers",
+    "evidence_val": "['172.16.8.3']",
+    "note": "1 NTP time source(s) configured."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-SYSLOG-DESTINATION",
+    "verdict": "PASS",
+    "evidence_lines": "42,42",
+    "evidence_field": "logging_enabled",
+    "evidence_val": "True",
+    "note": "At least one syslog destination is configured."
+  },
+  {
+    "config_id": "mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos",
+    "category": "Fixture",
+    "control_id": "CIS-JUNOS-LOGIN-BANNER",
+    "verdict": "PASS",
+    "evidence_lines": "19",
+    "evidence_field": "login_banner_present",
+    "evidence_val": "True",
+    "note": ""
+  }
+]

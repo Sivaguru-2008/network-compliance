@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use ConfigIQ or zkNetAudit in academic research or technical evaluations, please cite it as below."
+authors:
+  - family-names: "R.M."
+    given-names: "Sivaguru"
+    orcid: "https://orcid.org/0009-0000-0000-0000"
+title: "zkNetAudit: Compliance Without Disclosure: Zero-Knowledge Attestation of Network Device Configuration"
+version: 2.2.0
+date-released: 2026-09-30
+url: "https://github.com/Sivaguru-RM/sih2026-configiq"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "R.M."
+      given-names: "Sivaguru"
+  journal: "IEEE Transactions on Dependable and Secure Computing (TDSC)"
+  title: "Compliance Without Disclosure: Zero-Knowledge Attestation of Network Device Configuration"
+  year: 2026
+  note: "Under Review"

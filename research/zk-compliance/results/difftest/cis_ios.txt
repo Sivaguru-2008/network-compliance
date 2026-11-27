@@ -1,0 +1,7 @@
+rule pack: CIS vCIS Cisco IOS Benchmark (v4.x control numbering) (13 rules)
+
+class            configs    configs agree     verdicts agree       fields agree line diffs   errors =/≠
+fragment             790       790 (100.0%)     10270 (100.00%)     12640 (100.00%)          0      0/0
+full_config           21        21 (100.0%)       273 (100.00%)       336 (100.00%)          0      0/0
+real_production       16        16 (100.0%)       208 (100.00%)       256 (100.00%)          0      0/0
+TOTAL                827       827 (100.0%)     10751 (100.00%)     13232 (100.00%)          0      0/0

@@ -1,0 +1,46 @@
+% Figure 1: what is quoted, what is proven, what is disclosed.
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=9mm},
+  small/.style={draw, fill=black!4, align=center, inner sep=3pt, font=\scriptsize, minimum height=6mm},
+  arr/.style={-latex, thick},
+  lbl/.style={font=\scriptsize, align=center}
+]
+
+\node[box, minimum width=21mm] (device) at (0,0) {Device\\[1pt]\scriptsize TPM AK, measured exporter};
+\node[box, minimum width=21mm] (verifier) at (14.2,0) {Verifier\\[1pt]\scriptsize pins $H(R), H(\mathcal{P}_{\text{golden}}), D, N, \rho, pk_{\text{AK}}$};
+
+\node[small] (parse)  at (5.1,0) {parse $\mathcal{P}_v(C)$};
+\node[small] (eval)   at (7.3,0) {evaluate $\mathcal{E}(R,\cdot)$};
+\node[small] (discl)  at (9.5,0) {disclose $D(\cdot)$};
+\draw[arr] (parse) -- (eval);
+\draw[arr] (eval) -- (discl);
+
+\node[draw, dashed, inner xsep=4mm, inner ysep=4mm, fit=(parse)(discl)] (guest) {};
+\node[lbl, anchor=north] at (guest.south) {zkVM guest, published image id};
+
+\draw[arr] (device.east) -- node[lbl, above] {$C, s$} (guest.west);
+\draw[arr] (guest.east) -- node[lbl, above] {receipt $\pi$} (verifier.west);
+
+\draw[arr] (verifier.north) -- ++(0,1.2) -| (device.north);
+\node[lbl, anchor=south] at (7.1,1.25) {challenge nonce $N$, window $W$, policy $D$, rule pack $R$ (all public)};
+
+% TPM quote and IMA log into zkVM guest witness
+\draw[arr, dashed] (device.south) -- ++(0,-0.8) -| node[lbl, near start, below] {TPM quote ($q = \mathrm{H}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$) \& IMA log (witness)} (guest.south);
+
+\node[lbl, anchor=north, text width=3.6cm] (siglbl) at (2.6,-2.0)
+  {exporter computes $\mathit{com}, q$;\\ TPM AK quotes PCR 10 with $q$};
+\node[lbl, anchor=north, text width=5.0cm] (jrnlbl) at (12.0,-2.0)
+  {journal: $H(R), H(\mathcal{P}_{\text{golden}}),$\\ $\mathit{com}, pk_{\text{AK}}, N, t, D, \mathit{out}$};
+\draw[dotted] (2.6,-0.15) -- (siglbl.north);
+\draw[dotted] (12.0,-0.15) -- (jrnlbl.north);
+
+\end{tikzpicture}%
+}
+\caption{\textsc{zkNetAudit} protocol with in-proof ZK-appraised attestation. The device's measured, MAC-confined exporter reads its running configuration $C$, draws $s$ from the TPM, and has the AK quote PCR~10 with qualifying data $q$ binding $\mathit{com}$ (precluding offline $H(C)$ leakage); there is no separate device signature. The zkVM guest parses vendor CLI, evaluates rules under Kleene logic, verifies the TPM quote, and replays and appraises the IMA log in-proof against pinned $H(\mathcal{P}_{\text{golden}})$, keeping device software inventory and patch level private. C1 is proven; C2 is bounded by load-time measurement and the MAC lock-down.}
+\label{fig:arch}
+\end{figure}
+

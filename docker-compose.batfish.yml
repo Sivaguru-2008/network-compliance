@@ -1,0 +1,16 @@
+version: '3.8'
+
+# Pinned Batfish Setup for zkNetAudit Independent Oracle
+# Batfish Image: batfish/allinone:latest (Digest: sha256:54cb0ed94fd9a3c1ca0985f73e5be479e955cee9b9f6a6799b66be3364fd8e5c)
+# Batfish Engine Version: 2026.08.27.3685
+# Python Client: pybatfish==2026.9.17.3748
+
+services:
+  batfish:
+    image: batfish/allinone@sha256:54cb0ed94fd9a3c1ca0985f73e5be479e955cee9b9f6a6799b66be3364fd8e5c
+    container_name: batfish
+    ports:
+      - "8888:8888" # Jupyter notebook interface
+      - "9996:9996" # Batfish work service / REST v2 API
+      - "9997:9997" # Batfish coordinator service
+    restart: unless-stopped

@@ -1,0 +1,12 @@
+{
+  "total_configs": 37,
+  "total_verdicts": 481,
+  "agreements": 472,
+  "agreement_rate": 0.9813,
+  "conservative_differences": 8,
+  "conservative_rate": 0.0166,
+  "discrepancies": 1,
+  "false_passes": 0,
+  "independent_oracle": "CiscoConfParse2 AST queries over CIS Cisco IOS 15 v4.1.0 (Batfish not used)",
+  "logging_query_written": "2026-09-27, after the logging false-PASS bug was known (2026-09-25): contaminated"
+}

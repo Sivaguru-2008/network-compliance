@@ -1,0 +1,21 @@
+% Architectural comparison table across compliance paradigms
+\begin{table}[t]
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{2.0cm}p{2.5cm}p{2.3cm}@{}}
+\toprule
+Dimension & Native Execution & Hardware TEE & \textsc{zkNetAudit} (zkVM) \\
+\midrule
+Config Privacy & None (cleartext) & Enclave memory isolated & Cryptographic zero knowledge \\
+Trust Root & Host OS, kernel, admin & Silicon vendor, microcode, PKI & L0: open math; L1: TPM PKI, kernel IMA, policy authority, NOS vendor (MAC) \\
+Verify Latency & Microseconds & Milliseconds (attest quote) & Milliseconds (verify proof) \\
+Prover Latency & Microseconds & Microseconds & Minutes (compute proof) \\
+Evidence Archive & Ephemeral & Degrades with PKI certs & L0: archival pure math; L1: inherits TPM PKI lifetime \\
+C2 Semantic Gap & Present & Present & Present (explicitly bounded) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Architectural comparison across compliance attestation paradigms.}
+\label{tab:tee-concept}
+\end{table}

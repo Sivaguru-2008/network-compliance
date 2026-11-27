@@ -1,0 +1,93 @@
+=== 2026-09-21T16:03:45+00:00 prove bbrb_rtr.cfg policy=full kind=composite po2=20
+=== 2026-09-21T16:15:47+00:00 prove bbrb_rtr.cfg policy=full kind=composite po2=19
+Error: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+PROVE FAILED (exit 1)
+peak RSS          0 MiB
+receipt file      /home/sivaguru_rm/zk-receipts/bbrb_rtr.cfg.full.composite.po2-19.bin
+=== 2026-09-21T16:18:20+00:00 prove bbrb_rtr.cfg policy=full kind=composite po2=19
+config            /mnt/d/sih/dataset/real_world/cisco_ios/bbrb_rtr.cfg (8397 bytes)
+segments          7 (po2 19)
+cycles            total 3407872  user 2900622  paging 207302
+prove time        968.19 s
+verify time       124.4 ms
+seal size         1862936 bytes; receipt 1866230 bytes
+--- journal (all the verifier learns) ---
+rule pack sha256  598e797708dd103e6d6c3f1ae2d61bb603b5a78a34a067bcea64ace6e3736b00
+config commitment 73fc38e9686995bbc7b87462b19d57747397f35f6a04b066c779665e2b6ff999
+device key        026af7792150c7d9fb607f6ef9bb07c36419125223f4bc3aa43b05537466b9e244
+nonce             c22d9762abc62c997941ccf59e1d270f5585cd0ab22ccdf13df862ff6877c1fc
+exported at       1790007313 (unix)
+policy            Full
+  CIS-IOS-1.1.1                    FAIL
+  CIS-IOS-1.2.2                    NEEDS_REVIEW
+  CIS-IOS-1.2.9                    NEEDS_REVIEW
+  CIS-IOS-1.4.1-1.4.2              FAIL
+  CIS-IOS-1.5.2-1.5.3              PASS
+  CIS-IOS-2.1-HTTP-SERVER          NEEDS_REVIEW
+  CIS-IOS-2.1.1.6                  NEEDS_REVIEW
+  CIS-IOS-2.2.2-2.2.4              FAIL
+  CIS-IOS-1.2-VTY-ACCESS-CLASS     NEEDS_REVIEW
+  CIS-IOS-1.6-LOGIN-BANNER         FAIL
+  CIS-IOS-1.1-PASSWORD-MIN-LENGTH  FAIL
+  CIS-IOS-2.3-NTP-CONFIGURED       FAIL
+  CIS-IOS-1.5-SNMP-NO-WRITE        PASS
+peak RSS          4728 MiB
+receipt file      /home/sivaguru_rm/zk-receipts/bbrb_rtr.cfg.full.composite.po2-19.bin
+=== 2026-09-21T16:44:48+00:00 prove bbrb_rtr.cfg policy=full kind=composite po2=19
+config            /mnt/d/sih/dataset/real_world/cisco_ios/bbrb_rtr.cfg (8397 bytes)
+segments          3 (po2 19)
+cycles            total 1179648  user 915992  paging 190472
+prove time        412.71 s
+verify time       59.4 ms
+seal size         779704 bytes; receipt 782254 bytes
+--- journal (all the verifier learns) ---
+rule pack sha256  598e797708dd103e6d6c3f1ae2d61bb603b5a78a34a067bcea64ace6e3736b00
+config commitment c2672906061b13002447429f11611921478f4aadbdd7f5ea1fc7d18ee82cefe8
+device key        026af7792150c7d9fb607f6ef9bb07c36419125223f4bc3aa43b05537466b9e244
+nonce             c22d9762abc62c997941ccf59e1d270f5585cd0ab22ccdf13df862ff6877c1fc
+exported at       1790007313 (unix)
+policy            Full
+  CIS-IOS-1.1.1                    FAIL
+  CIS-IOS-1.2.2                    NEEDS_REVIEW
+  CIS-IOS-1.2.9                    NEEDS_REVIEW
+  CIS-IOS-1.4.1-1.4.2              FAIL
+  CIS-IOS-1.5.2-1.5.3              PASS
+  CIS-IOS-2.1-HTTP-SERVER          NEEDS_REVIEW
+  CIS-IOS-2.1.1.6                  NEEDS_REVIEW
+  CIS-IOS-2.2.2-2.2.4              FAIL
+  CIS-IOS-1.2-VTY-ACCESS-CLASS     NEEDS_REVIEW
+  CIS-IOS-1.6-LOGIN-BANNER         FAIL
+  CIS-IOS-1.1-PASSWORD-MIN-LENGTH  FAIL
+  CIS-IOS-2.3-NTP-CONFIGURED       FAIL
+  CIS-IOS-1.5-SNMP-NO-WRITE        PASS
+peak RSS          4731 MiB
+receipt file      /home/sivaguru_rm/zk-receipts/bbrb_rtr.cfg.full.composite.po2-19.bin
+=== 2026-09-22T12:51:23+00:00 prove bbrb_rtr.cfg policy=full kind=composite po2=20
+config            /mnt/d/sih/dataset/real_world/cisco_ios/bbrb_rtr.cfg (8397 bytes)
+segments          1 (po2 20)
+cycles            total 1048576  user 724066  paging 95382
+prove time        156.06 s
+verify time       24.0 ms
+seal size         281128 bytes; receipt 283306 bytes
+--- journal (all the verifier learns) ---
+rule pack sha256  9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9
+config commitment 244e0edbd67297f30592c3b224714bb21fa2975aff21431818c2a2140353f028
+device key        026af7792150c7d9fb607f6ef9bb07c36419125223f4bc3aa43b05537466b9e244
+nonce             c22d9762abc62c997941ccf59e1d270f5585cd0ab22ccdf13df862ff6877c1fc
+exported at       1790007313 (unix)
+policy            Full
+  CIS-IOS-1.1.1                    FAIL
+  CIS-IOS-1.2.2                    NEEDS_REVIEW
+  CIS-IOS-1.2.9                    NEEDS_REVIEW
+  CIS-IOS-1.4.1-1.4.2              FAIL
+  CIS-IOS-1.5.2-1.5.3              PASS
+  CIS-IOS-2.1-HTTP-SERVER          NEEDS_REVIEW
+  CIS-IOS-2.1.1.6                  NEEDS_REVIEW
+  CIS-IOS-2.2.2-2.2.4              FAIL
+  CIS-IOS-1.2-VTY-ACCESS-CLASS     NEEDS_REVIEW
+  CIS-IOS-1.6-LOGIN-BANNER         FAIL
+  CIS-IOS-1.1-PASSWORD-MIN-LENGTH  FAIL
+  CIS-IOS-2.3-NTP-CONFIGURED       FAIL
+  CIS-IOS-1.5-SNMP-NO-WRITE        PASS
+peak RSS          9371 MiB
+receipt file      /home/sivaguru_rm/zk-receipts/bbrb_rtr.cfg.full.composite.po2-20.bin

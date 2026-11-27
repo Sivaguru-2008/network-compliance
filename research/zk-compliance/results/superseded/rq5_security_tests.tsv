@@ -1,0 +1,8 @@
+threat	case	expected	observed	result
+-	honest receipt, all expectations correct	ACCEPT	ACCEPT	PASS
+T1	receipt bytes tampered	REJECT	REJECT	PASS
+T2	config swapped after device signed it	REJECT	REJECT	PASS
+T3	replay: nonce not the one issued	REJECT	REJECT	PASS
+T3	stale: export older than window	REJECT	REJECT	PASS
+T4	device not in verifier inventory	REJECT	REJECT	PASS
+T5	weaker rule pack (VTY timeout 600->6000)	REJECT	REJECT	PASS

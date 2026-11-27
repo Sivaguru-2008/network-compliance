@@ -1,0 +1,148 @@
+{
+  "controls": 13,
+  "configs_in_empirical_prior": 37,
+  "distinct_vectors_observed": 12,
+  "exploitable_controls": [
+    "CIS-IOS-1.2-VTY-ACCESS-CLASS",
+    "CIS-IOS-1.2.2",
+    "CIS-IOS-1.5-SNMP-NO-WRITE",
+    "CIS-IOS-1.5.2-1.5.3",
+    "CIS-IOS-2.1-HTTP-SERVER"
+  ],
+  "priors": {
+    "empirical": {
+      "H_V_bits": 2.777,
+      "vectors_with_nonzero_probability": 12,
+      "policies": {
+        "full": {
+          "outputs": 12,
+          "shannon_leakage_bits": 2.777,
+          "hidden_bits": 0.0,
+          "min_entropy_leakage_bits": 1.209,
+          "attack_leakage_bits": 1.122,
+          "attack_guess_before": 0.4595,
+          "attack_guess_after": 1.0
+        },
+        "counts": {
+          "outputs": 11,
+          "shannon_leakage_bits": 2.561,
+          "hidden_bits": 0.216,
+          "min_entropy_leakage_bits": 1.044,
+          "attack_leakage_bits": 1.122,
+          "attack_guess_before": 0.4595,
+          "attack_guess_after": 1.0
+        },
+        "threshold:100": {
+          "outputs": 1,
+          "shannon_leakage_bits": -0.0,
+          "hidden_bits": 2.777,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.4595,
+          "attack_guess_after": 0.4595
+        },
+        "threshold:80": {
+          "outputs": 1,
+          "shannon_leakage_bits": -0.0,
+          "hidden_bits": 2.777,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.4595,
+          "attack_guess_after": 0.4595
+        }
+      }
+    },
+    "independent": {
+      "H_V_bits": 10.635,
+      "vectors_with_nonzero_probability": 1594323,
+      "policies": {
+        "full": {
+          "outputs": 1594323,
+          "shannon_leakage_bits": 10.635,
+          "hidden_bits": 0.0,
+          "min_entropy_leakage_bits": 5.24,
+          "attack_leakage_bits": 1.618,
+          "attack_guess_before": 0.3258,
+          "attack_guess_after": 1.0
+        },
+        "counts": {
+          "outputs": 105,
+          "shannon_leakage_bits": 4.302,
+          "hidden_bits": 6.334,
+          "min_entropy_leakage_bits": 2.712,
+          "attack_leakage_bits": 0.622,
+          "attack_guess_before": 0.3258,
+          "attack_guess_after": 0.5013
+        },
+        "threshold:100": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "hidden_bits": 10.635,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.3258,
+          "attack_guess_after": 0.3258
+        },
+        "threshold:80": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "hidden_bits": 10.635,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.3258,
+          "attack_guess_after": 0.3258
+        },
+        "non_regression_pair": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.695
+        }
+      }
+    },
+    "uniform": {
+      "H_V_bits": 20.605,
+      "vectors_with_nonzero_probability": 1594323,
+      "policies": {
+        "full": {
+          "outputs": 1594323,
+          "shannon_leakage_bits": 20.605,
+          "hidden_bits": 0.0,
+          "min_entropy_leakage_bits": 20.605,
+          "attack_leakage_bits": 2.925,
+          "attack_guess_before": 0.1317,
+          "attack_guess_after": 1.0
+        },
+        "counts": {
+          "outputs": 105,
+          "shannon_leakage_bits": 5.392,
+          "hidden_bits": 15.212,
+          "min_entropy_leakage_bits": 6.714,
+          "attack_leakage_bits": 0.111,
+          "attack_guess_before": 0.1317,
+          "attack_guess_after": 0.1422
+        },
+        "threshold:100": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "hidden_bits": 20.604,
+          "min_entropy_leakage_bits": 1.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.1317,
+          "attack_guess_after": 0.1317
+        },
+        "threshold:80": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.001,
+          "hidden_bits": 20.604,
+          "min_entropy_leakage_bits": 1.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.1317,
+          "attack_guess_after": 0.1317
+        },
+        "non_regression_pair": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.234
+        }
+      }
+    }
+  }
+}

@@ -90,15 +90,25 @@ PLAINTEXT_SERVICES = ("telnet", "ftp", "finger", "xnm-clear-text")
 MANAGEMENT_SERVICES = PLAINTEXT_SERVICES + ("ssh",)
 
 _JUNOS_MARKERS: Sequence[Tuple[str, float]] = (
+    (r"(?im)^\s*##.*(?:juniper|junos|display set)", 0.50),
+    (r"(?im)^\s*set version \d", 0.40),
+    (r"(?im)^\s*version \d+(?:\.\d+)?(?:[a-z]\d+)?\s*;", 0.40),
     (r"(?im)^\s*set system host-name\b", 0.35),
-    (r"(?im)^\s*(set\s+)?system\s*\{?\s*$", 0.15),
-    (r"(?im)^\s*set system services\b", 0.20),
-    (r"(?im)^\s*set interfaces \S+ unit \d+", 0.20),
-    (r"(?im)^\s*set (?:routing-options|security|protocols|policy-options)\b", 0.15),
-    (r"(?im)^\s*set version \d", 0.10),
     (r"(?im)^\s*host-name \S+;", 0.25),
+    (r"(?im)^\s*set system root-authentication\b", 0.35),
+    (r"(?im)^\s*root-authentication\s*\{", 0.30),
+    (r"(?im)^\s*set system services\b", 0.20),
     (r"(?im)^\s*services\s*\{", 0.20),
-    (r"(?im)^\s*root-authentication\s*\{", 0.20),
+    (r"(?im)^\s*set system login\b", 0.20),
+    (r"(?im)^\s*set system syslog (?:host|file)\b", 0.25),
+    (r"(?im)^\s*syslog\s*\{", 0.15),
+    (r"(?im)^\s*set interfaces \S+ unit \d+", 0.25),
+    (r"(?im)^\s*set interfaces \S+ family\b", 0.25),
+    (r"(?im)^\s*family\s+(?:inet|inet6|ethernet-switching|iso|mpls)\b", 0.25),
+    (r"(?im)^\s*set (?:routing-options|security|protocols|policy-options|firewall|chassis)\b", 0.25),
+    (r"(?im)^\s*(?:routing-options|security|protocols|policy-options|firewall|chassis)\s*\{", 0.25),
+    (r"(?im)^\s*apply-groups\b", 0.20),
+    (r"(?im)^\s*(set\s+)?system\s*\{?\s*$", 0.15),
     (r"(?im)^\s*unit \d+\s*\{", 0.10),
 )
 
@@ -110,6 +120,12 @@ _NON_JUNOS_MARKERS: Sequence[Tuple[str, float]] = (
     (r"(?im)^\s*sysname \S+", 0.90),             # Huawei VRP / H3C
     (r"(?im)^\s*ASA Version\b", 0.90),           # Cisco ASA
     (r"(?im)^\s*<\?xml", 0.90),                  # NETCONF / XML dumps
+    (r"(?im)/\*\s*VersaOS", 0.90),               # VersaOS header comment
+    (r"(?im)^\s*set system password-policy\b", 0.90),      # VersaOS
+    (r"(?im)^\s*password-policy\s*\{", 0.90),              # VersaOS
+    (r"(?im)^\s*set system syslog server\b", 0.90),        # VersaOS
+    (r"(?im)^\s*set system services access-list\b", 0.90), # VersaOS
+    (r"(?im)^\s*set system services \S+ (?:enable|disable)\b", 0.90), # VersaOS
 )
 
 

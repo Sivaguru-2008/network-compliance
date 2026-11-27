@@ -1,0 +1,805 @@
+% Venue version: two columns, 10pt, body within a 13-page limit, proofs and
+% supporting detail in an appendix. Conforms to USENIX Security specification.
+% See VENUE_FORMATTING.md for ACM CCS, IEEE S&P, and NDSS options.
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{fit,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*, topsep=1pt}
+
+% Every measured number in this paper is a macro generated from results/ by
+% scripts/make_tables.py (a missing result renders as a bold "??").
+\input{tables/macros}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Set \anontrue for double-blind submission; set \anonfalse for camera-ready / unblinded.
+\newif\ifanon
+\anontrue
+
+\title{\vspace{-2em}Compliance Without Disclosure:\\
+Zero-Knowledge Attestation of Network Device Configuration}
+\author{Anonymous Author(s)\\(authors and affiliations omitted for double-blind review)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Enterprises, carriers, and critical infrastructure operators must repeatedly prove to regulators,
+cyber-insurers, and clients that their network devices adhere to hardening baselines. Today,
+compliance auditing presents an impossible dilemma: an operator must either disclose raw device
+configurations---revealing cryptographic credential hashes, internal topologies, access control
+lists, and management planes to external parties---or rely on unverifiable self-attestations.
+Furthermore, traditional compliance reports act as prioritized attack maps by enumerating failing controls.
+
+This paper presents \textsc{zkNetAudit}, a system establishing a verifiable cryptographic trust boundary for network
+compliance evidence without configuration disclosure. Instead of disclosing configurations or trusting unverified assertions,
+an in-proof zero-knowledge virtual machine (zkVM) parses raw vendor CLI text, normalizes security observations into an evidence
+model, evaluates rule packs under Kleene three-valued semantics, and emits a cryptographic receipt disclosing only an authorized
+compliance verdict. Because network configurations are unstructured, vendor-specific text where omitted directives carry platform-dependent
+meaning (secure default vs.\ missing defense vs.\ unmodeled stanza), \textsc{zkNetAudit} embeds the parser, normalization grammar, and
+three-valued evaluation directly inside the proven zkVM relation. Under the specified semantics, missing or ambiguous evidence evaluates to
+\textsc{Needs\_Review} and cannot be converted into a \textsc{Pass} verdict within the proven computation.
+
+Putting an auditor inside a zkVM, however, introduces a critical dilemma: \emph{if the verifier cannot see the input configuration, how can it trust that the parser interpreted the text correctly?} During development, differential testing across \FidelityVerdicts{} verdicts showed \FidelityAgreement\% agreement between our Python reference auditor and the Rust zkVM guest---yet both harbored an identical specification misconception (\texttt{logging event link-status} misclassified as remote syslog), issuing a false \textsc{Pass} on devices without syslog servers. This demonstrates that differential testing measures port fidelity, not semantic correctness.
+
+To bridge this gap---reducing, but not eliminating, shared-author circularity---we validate \textsc{zkNetAudit} across four defense-in-depth layers, explicitly separating what is cryptographically proven (\textbf{Auditor Fidelity, C1}) from what is operationally assumed (\textbf{Device Semantic Fidelity, C2}). Across \MutantsTotal{} targeted mutants in \MutantClasses{} control classes, the auditor detects \MutantsDetectedPct\% of the evaluated mutation corpus with \MutantsFalsePass{} false passes. On a running FRRouting daemon, \ProbeRows{} behavioral probes yield \ProbeAgree{} agreements, \ProbeConservative{} conservative disagreements and \ProbeFalseAssurance{} false assurances, and expose an empirical export-omission failure. To eliminate configuration substitution without disclosing device patch levels or software inventories, we introduce \textbf{ZK-appraised remote attestation}: inside the proven relation, the zkVM verifies a TPM~2.0 quote over PCR~10 and replays and appraises the device's Linux IMA log against a pinned golden measurement policy, while an SELinux policy confines TPM access to the measured exporter. We validate against an \textbf{independent AST oracle} (CiscoConfParse2 on CIS baselines), achieving \OracleDecidedRate\% agreement on decided verdicts (\OracleDecidedAgree/\OracleDecided) across \OracleVerdicts{} total verdicts on \OracleConfigs{} configurations with \OracleFalsePass{} false passes (and \OracleJointReview{} joint review abstentions). On a device testbed with a software TPM, a \EtoEConfigBytes-byte FRRouting configuration and a \EtoEImaEntries-entry post-boot IMA log, attested proving takes \EtoEProveTime~s (\EtoEPaddedCycles{} padded cycles) and verification \EtoEVerifyEndToEnd~ms end to end; with attestation, production backbone configurations take \CostMinProveAtt~s to \CostMaxProveAtt~s to prove. Applying quantitative information flow, we show that a single binary threshold evaluation leaks at most 1.0 bit of min-entropy under \emph{any} prior distribution.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Network configuration is where critical infrastructure fails. Configuration errors have driven major
+outages for decades~\cite{mahajan2002bgp,yin2011empirical}, leading the security community to treat
+misconfigurations as systemic design challenges rather than isolated operator
+mistakes~\cite{xu2013blame}. In response, regulatory standards (e.g., CIS Benchmarks, DISA STIGs,
+PCI-DSS) mandate recurring audits demonstrating that routers, switches, and firewalls satisfy strict
+hardening policies. However, the evidence pipeline supporting this mandate is caught in a fundamental
+conflict: \emph{the evidence required to verify compliance is simultaneously the network's most
+sensitive operational secret}.
+
+To prove that cleartext transport is disabled or that administrative access is restricted, an operator
+must produce the device's configuration text. Yet that text discloses password hashes, SNMP community
+strings, internal IP addressing plans, firewall rules, and the topology of the management network.
+Exposing this file to third-party auditors, external repositories, and cloud scanners creates the very
+security vulnerability that compliance mandates exist to prevent. Furthermore, the resulting
+compliance report is itself a prioritized attack map: an enumeration of failing controls tells an
+adversary exactly where to strike.
+
+Existing approaches to compliance verification merely relocate the trust boundary rather than
+eliminating disclosure. Centralized auditing requires complete disclosure of configurations to external
+auditors. Self-attestation eliminates disclosure by having the operator run local scanners and report
+verdicts, but the resulting claims are unverifiable: nothing binds the reported verdicts to the
+configuration running on a physical device, to the benchmark intended by the verifier, or to a current
+point in time. Trusted execution environments (TEEs) isolate computation within hardware enclaves, but
+tie trust to specific hardware vendors, proprietary microcode, and centralized remote-attestation
+services, creating significant friction for cross-jurisdictional verification and long-term evidence
+archival.
+
+This state of affairs leaves open a fundamental research question:
+\begin{quote}
+\emph{Can network compliance be independently attested without revealing the configuration that
+contains the evidence being audited?}
+\end{quote}
+Existing verification systems do not answer this question because they uniformly assume that
+configuration data is already exposed in the clear, structured, or trusted outside the verification
+boundary~\cite{fogel2015batfish,beckett2017minesweeper}. While zero-knowledge (ZK) compliance systems
+have emerged for software bills of materials (SBOMs)~\cite{castiglione2026verisbom,sorger2026zksbom},
+machine-learning pipelines~\cite{scaramuzza2025zkmlops}, and telemetry~\cite{ramanan2025zkstar}, they
+operate on structured or pre-normalized representations (e.g., JSON schemas, tensors, relational records).
+
+The core technical challenge in network compliance is that configurations are
+\emph{unstructured, heterogeneous, vendor-specific text}. Meaning depends entirely on grammatical
+interpretation: a missing directive may denote a secure default on one operating system and an open
+vulnerability on another. Consequently, compliance verification cannot simply evaluate a boolean
+predicate over clean inputs; \emph{the parser, normalization logic, and dialect handling must live inside
+the proven zero-knowledge statement}.
+
+We present \textsc{zkNetAudit}, a system establishing a verifiable cryptographic trust boundary for network
+compliance. In \textsc{zkNetAudit}, an in-proof zero-knowledge virtual machine (zkVM) parses raw vendor CLI
+text, normalizes security observations into an evidence model, evaluates rule packs under Kleene three-valued
+semantics, and emits a cryptographic receipt disclosing only an authorized compliance verdict. The verifier
+validates the proof against the pinned rule-pack digest, enrolled device identity, freshness challenge, and
+authorized disclosure policy in milliseconds, without learning the underlying configuration text.
+
+\paragraph{The Correctness Challenge: Port Fidelity \texorpdfstring{$\neq$}{!=} Correctness.}
+Putting an auditor inside a zkVM creates an epistemological trap: if the auditor's input is private, how can a
+verifier trust the auditor's interpretation? During our initial implementation, we ported an existing compliance
+auditor to Rust and ran differential tests over \FidelityVerdicts{} verdicts across \FidelityConfigs{} configurations. The two codebases
+achieved \FidelityAgreement\% agreement. Yet subsequent runtime testing revealed that an interface-level command
+(\texttt{logging event link-status}) was misclassified as an active remote syslog collector, causing both implementations
+to issue a false \textsc{Pass} on routers lacking syslog collectors entirely. Because both implementations were
+authored from the same mental model, differential testing was completely blind to the specification bug.
+\emph{Agreement between two implementations by the same authors measures port fidelity, not semantic correctness.}
+
+To reduce, though not eliminate, this shared-author circularity, \textsc{zkNetAudit} combines in-proof Kleene three-valued logic
+(ensuring unmodeled evidence yields \textsc{Needs\_Review} rather than false compliance) with validation against
+\textbf{an independent AST oracle (CiscoConfParse2 on CIS v4.1.0)}, compliance-sensitive mutation, and live behavioral
+probing of a running network operating system (FRRouting). Furthermore, we explicitly separate what is cryptographically
+proven (\textbf{Auditor Fidelity, C1}) from what is operationally assumed (\textbf{Device Semantic Fidelity, C2}).
+
+This paper makes four contributions:
+\begin{enumerate}
+\item \textbf{In-Proof Configuration Semantics across Dialects:} We design and implement vendor CLI parsers (natively covering Cisco IOS and Juniper Junos), evidence normalization, and three-valued Kleene evaluation directly inside the proven zkVM relation, ensuring that unconfigured or ambiguous directives evaluate to \textsc{Needs\_Review} rather than laundering into false compliance.
+\item \textbf{Attested Provenance via ZK-Appraised Remote Attestation:} We develop an attestation protocol binding compliance receipts to a TPM~2.0 attestation key, freshness challenges, pinned rule packs, pinned golden software policies, and Merkle fleet inventories. To defeat configuration substitution by privileged operators without leaking device software inventories or patch levels, we introduce \textbf{ZK-appraised remote attestation}: the TPM quote is verified and the Linux IMA log replayed and appraised directly inside the zkVM relation, and we show by executed attacks (\S\ref{sec:eval-attacks}) that a root operator on a MAC-locked device cannot obtain a quote over a forged commitment.
+\item \textbf{Four-Layer Auditor Validation with Independent Oracle:} Motivated by our logging false-pass discovery, we establish a validation methodology combining differential port fidelity, metamorphic fuzzing, targeted semantic mutation, independent oracle validation via CiscoConfParse2 on CIS baselines (\OracleDecidedRate\% agreement on decided verdicts, \OracleFalsePass{} false passes across \OracleVerdicts{} verdicts; \OracleJointReview{} joint reviews), and live behavioral probing on FRRouting (\ProbeRows{} probes, \ProbeFalseAssurance{} false assurances).
+\item \textbf{Information-Theoretic Disclosure Analysis:} We establish a quantitative information-flow framework analyzing disclosure policies under min-entropy leakage ($\le 1.0$ bit under any prior for single binary threshold policies via the deterministic channel capacity theorem) and characterizing empirical leakage under correlated priors and multi-epoch attestation schedules.
+\end{enumerate}
+
+\section{Problem and Threat Model}
+\label{sec:problem}
+
+\subsection{Actors and System Model}
+\label{sec:actors}
+
+We model compliance auditing with five entities:
+(1)~\textbf{Device:} a switch, router, or firewall with a TPM~2.0 holding an enrolled attestation key $(sk_{\text{AK}}, pk_{\text{AK}})$, running a measured exporter that reads its running configuration $C$, commits to it, and has the AK quote the commitment together with freshness nonce $N$ and timestamp $t$;
+(2)~\textbf{Prover (Operator):} the network administrator holding private $C$, running the zkVM guest to produce proof $\pi$;
+(3)~\textbf{Verifier:} an external auditor or customer checking compliance without inspecting $C$;
+(4)~\textbf{Rule Publisher:} an authoritative body (e.g., CIS) publishing rule pack $R$ with pinned digest $H(R)$; and
+(5)~\textbf{Golden-Policy Authority:} the party (typically the NOS vendor) publishing the approved software measurements $\mathcal{P}_{\text{golden}}$ whose digest $H(\mathcal{P}_{\text{golden}})$ the verifier pins.
+
+\paragraph{Data Secrecy Model:} To establish unambiguous privacy boundaries, we partition all inputs:
+\begin{itemize}
+\item \textbf{Secret Inputs (held privately by Prover/Device):} Raw device configuration text $C$, salt $s$ (drawn from the TPM's RNG by the exporter), the TPM quote $\text{quote}_{\text{AK}}$ with its metadata, the IMA measurement log $\mathcal{L}_{\text{IMA}}$, and the golden policy $\mathcal{P}_{\text{golden}}$ itself. The AK private key never leaves the TPM.
+\item \textbf{Public Inputs (accessible to Verifier):} Rule-pack digest $H(R)$, golden-policy digest $H(\mathcal{P}_{\text{golden}})$, attestation key $pk_{\text{AK}}$, freshness nonce $N$, timestamp $t \in W$, disclosure policy $D$, commitment $\mathit{com}$, fleet inventory root $\rho$, zero-knowledge proof $\pi$, and policy output $\mathit{out}$.
+\end{itemize}
+
+Six requirements govern the system: \textbf{R1 (Confidentiality):} verifier learns only the authorized verdict. \textbf{R2 (Provenance):} proofs bind to device-authenticated configurations. \textbf{R3 (Freshness):} verifications reflect current state. \textbf{R4 (Standard Integrity):} rule pack and policy are verifier-pinned. \textbf{R5 (Evidential Soundness):} inconclusive evidence cannot produce false compliance. \textbf{R6 (Coverage):} fleet attestations cover all enrolled devices.
+
+\subsection{The C1/C2 Trust Boundary}
+\label{sec:boundary}
+
+Crucially, zero-knowledge proofs operate over mathematical relations. Proving that an input text $C$
+yields verdict \textsc{Pass} under program $\mathcal{A}$ establishes \textbf{Auditor Fidelity (C1)}. It
+does \emph{not} inherently prove that the physical router forwarding packets conforms to those
+verdicts (\textbf{Device Semantic Fidelity, C2}).
+
+The evidence pipeline spans five distinct stages:
+\begin{center}
+\small
+\fbox{$\text{Device runtime state}$} $\longrightarrow$ \fbox{$\text{export mechanism}$} $\longrightarrow$ \fbox{$\text{authenticated bytes}$} $\longrightarrow$ \fbox{$\text{proven parser/evaluator}$} $\longrightarrow$ \fbox{$\text{verdict}$}
+\end{center}
+\textsc{zkNetAudit}'s cryptographic proof begins strictly at the \emph{authenticated bytes}. The zero-knowledge proof does \emph{not} independently establish the first arrow ($\text{Device runtime state} \to \text{export mechanism}$).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lp{1.8cm}p{2.3cm}p{1.9cm}@{}}
+\toprule
+Property & Proven (C1) & Operationally Assumed & Outside Scope (C2) \\
+\midrule
+Configuration text & $\mathit{com}$ bound by AK quote over appraised PCR~10 & Active state uncorrupted out-of-band (A6) & Volatile uncommitted CLI buffer \\
+Control evaluation & Sound under Kleene 3-valued rules & Parser faithfully reflects intent (A4) & Runtime ASIC forwarding tables \\
+Benchmark integrity & Verified against pinned $H(R)$ & Standards body published benign pack & Completeness of regulatory standard \\
+Freshness & Nonce $N$, timestamp $t \in W$ & System clocks synchronized within $W$ & Future configuration changes \\
+Fleet completeness & Merkle root $\rho$ covers all keys & Enrolled inventory matches physical fleet & Physical devices not in inventory \\
+Disclosure & $\mathit{out} = D(\mathit{verdicts})$ & Zero-knowledge soundness of zkVM (A1) & Side channels / repeated churn leakage \\
+\bottomrule
+\end{tabular}
+\caption{System trust boundary: properties proven by \textsc{zkNetAudit}, operationally assumed, and outside the formal verification scope.}
+\label{tab:scope}
+\end{table}
+
+Closing C2 completely is an unsolved challenge across the networking literature. In practice, ten
+operational discrepancies separate exported configuration text from runtime behavior:
+(1)~\textbf{Running vs.\ Startup:} unsaved volatile state diverges until explicitly committed;
+(2)~\textbf{Exported Text vs.\ Forwarding State:} control plane differs from compiled FIB/TCAM tables;
+(3)~\textbf{Implicit Defaults:} unexported platform defaults instantiate silently;
+(4)~\textbf{Dynamically Derived State:} routing peers, interface states, and session keys negotiate dynamically;
+(5)~\textbf{Export Omission (A5):} export mechanisms may omit active directives or daemons;
+(6)~\textbf{Privilege-Dependent Views:} non-root exports frequently mask security directives;
+(7)~\textbf{Syntax Dialects:} CLI text differs semantically from programmatic models;
+(8)~\textbf{Stale Replay:} exports may predate runtime modifications;
+(9)~\textbf{Compromised Exporter:} compromised control planes may emit sanitized text; and
+(10)~\textbf{Key Custody:} software keys lack physical bus-probing resistance.
+\textsc{zkNetAudit} cryptographically proves C1 and binds C2 to the authenticated export; we test the remaining C2 gap empirically via behavioral probing (\S\ref{sec:eval-device}).
+
+\subsection{Threat Model}
+\label{sec:threat}
+
+We consider an untrusted prover (the network operator) that may attempt to claim compliance falsely, substitute sanitized
+configurations, replay old audits, or omit non-compliant devices. Crucially, because the operator administers the device
+and holds administrative privileges, a naive on-box signing key creates a fundamental vulnerability: nothing would prevent
+an operator from feeding a sanitized configuration file directly to \texttt{tpm2\_sign}. A signature from a key the adversary
+controls proves nothing about what the device is actively running.
+
+To address configuration substitution by a privileged operator, \textsc{zkNetAudit} grounds provenance in a \textbf{measured, MAC-confined exporter}. The device runs Linux Integrity Measurement Architecture (IMA), which extends TPM Platform Configuration Register~10 (PCR~10) with every executed file, executable mapping, kernel module, and SELinux policy-state change. When the verifier issues $N$, the exporter itself reads the running configuration $C$, draws salt $s$ from the TPM's RNG, computes $\mathit{com} = \mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C))$ and $q = \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$, and requests a TPM Quote over PCR~10 with qualifying data $q$. The operator never supplies $\mathit{com}$. Binding the salted $\mathit{com}$ rather than raw $\mathrm{SHA\text{-}256}(C)$ precludes offline dictionary confirmation of templated configurations (Theorem~\ref{thm:conf}).
+
+A root operator could still compute $\mathit{com}'$ over a sanitized configuration $C'$ and call \texttt{tpm2\_quote} directly. Provenance therefore rests on three interlocking controls, none of which bans shells:
+(1)~\emph{Key authorization:} the AK is a restricted signing key whose authPolicy is PolicyPCR over the boot PCRs~0--7 (optionally under PolicyAuthorize), so it signs only in the measured boot state. PCR~10 is deliberately \emph{not} in the policy: it changes on every measured execution and cannot be predicted;
+(2)~\emph{MAC lock-down:} an SELinux policy gives the TPM device nodes a type that only the exporter's domain may open, runs the operator's root login in a confined domain, and is locked after boot (\texttt{secure\_mode\_policyload}), after which no policy load, boolean change, or enforcing change is possible until reboot. The kernel measures the locked policy state into PCR~10;
+(3)~\emph{In-proof appraisal:} $\mathrm{IMA.Appraise}$ requires every measured digest to be in $\mathcal{P}_{\text{golden}}$, the locked MAC policy state to be the approved one, the approved exporter to have run after it, and no policy-state change after it (\S\ref{sec:statement}).
+Because root must be unable to reload the MAC policy, \textbf{the NOS vendor, which ships and locks that policy, enters the trusted computing base}. On locked-down appliances this is already so; on platforms that ship a root shell it requires vendor-enforced MAC of this form. We execute the forged-$\mathit{com}$ attack and its variants against such a device in \S\ref{sec:eval-attacks}.
+
+The verifier is honest-but-curious: it follows the verification protocol but attempts to extract sensitive configuration details
+or infer operational weaknesses from compliance receipts.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lp{2.4cm}p{2.6cm}l@{}}
+\toprule
+Threat & Attacker $\to$ Capability $\to$ Target & Defense Mechanism & Assump. \\
+\midrule
+T1 & Prover $\to$ Arbitrary compute $\to$ Fake PASS & zkVM computational soundness & A1 \\
+T2 & Prover $\to$ Config rewrite $\to$ Benign config & AK quote of exporter's $\mathit{com}$; MAC lock-down; in-proof IMA appraisal & A2, A3, A6 \\
+T3 & Prover $\to$ Replay proof $\to$ Stale audit & Freshness nonce $N$, window $W$ & Clocks \\
+T4 & Prover $\to$ Drop failing router $\to$ Fleet PASS & Merkle inventory root $\rho$ & A2 \\
+T5 & Prover $\to$ Downgrade pack $\to$ Weakened policy & Public input pinning ($H(R), D$) & A2 \\
+T6 & Auditor $\to$ Syntax divergence $\to$ Misparsing & Independent oracle \& 4 layers & A4 \\
+T7 & Verifier $\to$ Inspect receipt $\to$ Extract config & zkVM zero knowledge, salted $\mathit{com}$ & A1, A2 \\
+T8 & Verifier $\to$ Multi-epoch query $\to$ Map surface & Minimum-disclosure ($\le 1.0$ bit) & QIF \\
+\bottomrule
+\end{tabular}
+\caption{Threat model: attackers, capabilities, targets, cryptographic defenses, and underlying assumptions. T2 is bounded by the AK quote over the exporter's commitment, the MAC lock-down, and in-proof IMA appraisal. T6 denotes an explicit semantic boundary.}
+\label{tab:threats}
+\end{table}
+
+\subsection{Assumptions}
+\label{sec:assumptions}
+
+The security of \textsc{zkNetAudit} rests on six explicit assumptions:
+\textbf{A1:} The underlying zkVM proof system is computationally sound and zero-knowledge.
+\textbf{A2:} SHA-256 is collision-resistant and behaves as a random oracle for commitments.
+\textbf{A3:} TPM AK signatures (ECDSA P-256) are EUF-CMA secure and $sk_{\text{AK}}$ is non-extractable from the TPM; the AK was enrolled against the device's EK (\S\ref{sec:provenance}).
+\textbf{A4:} The in-proof parser and evaluation logic faithfully express the rule author's intent.
+\textbf{A5:} The device export represents a complete configuration rather than a partial excerpt.
+\textbf{A6:} Platform integrity: the kernel, IMA, and the vendor's SELinux policy enforce as specified---only the exporter's domain can open the TPM, the operator's root login is confined, offline modifications to binaries are detected via IMA measurements appraised against the golden policy in-proof (with read-only, authenticated root filesystems via \texttt{dm-verity} as operational deployment hardening on production appliances), and the locked policy cannot change before reboot---and no runtime memory-corruption exploit subverts the kernel or the exporter between boot and export.
+
+
+\section{Design}
+\label{sec:design}
+
+\input{figs/fig-architecture-sub}
+
+Figure~\ref{fig:arch} illustrates the architectural pipeline of \textsc{zkNetAudit}, spanning the canonical progression:
+\begin{center}
+\small
+$\text{Device} \to \text{Auth Bytes} \to \text{Prover} \to \text{In-Proof Parser} \to \text{Normalization} \to \text{Kleene Evaluator} \to \text{ZK Proof} \to \text{Verifier}$.
+\end{center}
+The private device configuration passes through in-proof parsing, evidence normalization, and rule evaluation to generate an authorized public disclosure.
+
+\subsection{Configuration Provenance}
+\label{sec:provenance}
+
+To bind compliance to physical infrastructure, \textsc{zkNetAudit} formalizes three provenance tiers:
+\begin{itemize}
+\item \textbf{Tier L0 (Unbound Commitment):} The prover proves compliance over configuration $C$ and
+publishes the salted commitment $\mathit{com}$. This proves that a compliant configuration exists, but does
+not bind it to any device.
+\item \textbf{Tier L1 (In-Proof ZK-Appraised Attestation):} The device's measured exporter obtains a TPM Quote over PCR~10 with qualifying data $q = \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$.
+Rather than exposing the IMA log to the verifier (which leaks device software inventories and patch levels), the zkVM verifies the quote and appraises the private IMA event log \emph{inside the proof} against pinned golden policy digest $H(\mathcal{P}_{\text{golden}})$. There is no separate device signature over $\mathrm{SHA\text{-}256}(C)$: $\mathit{com}$ is computed by the measured exporter and bound by the AK quote, so a second key signing the same data would add custody but no binding. Deployable on Linux-based NOS platforms exposing IMA and TPM quote APIs.
+\item \textbf{Tier L2 (Notarized Retrieval):} An external notary observes an authenticated TLS session
+(e.g., RESTCONF or gNMI) directly from the device in the style of DECO~\cite{zhang2020deco}.
+\end{itemize}
+
+\paragraph{AK Enrollment.} A verifier accepts $pk_{\text{AK}}$ into its inventory only after binding it to a genuine TPM. The device presents its endorsement key certificate (EK certificate, issued by the TPM manufacturer) and the AK's public area. The verifier checks the EK certificate chain and that the AK's attributes are \texttt{fixedTPM}, \texttt{restricted}, and \texttt{sign}, then runs \texttt{TPM2\_MakeCredential} to encrypt a fresh secret to the EK, bound to the AK's name. Only a TPM that holds both the EK and a key with that name can recover the secret with \texttt{TPM2\_ActivateCredential}, so returning it proves the AK is resident in the certified TPM. Our testbed performs the MakeCredential/ActivateCredential exchange against the device's EK public key. Its software TPM has no manufacturer certificate, so the EK-certificate check is not exercised.
+
+\subsection{In-Proof Parsing}
+\label{sec:parsing}
+
+In contrast to structured data, network configurations require grammatical parsing. Cisco IOS uses
+an indentation-scoped, line-oriented CLI, while Juniper Junos uses hierarchical brace blocks with
+statement deactivation semantics.
+
+The in-proof parser compiles into the zkVM guest. To optimize execution in a constraint-based or
+RISC-V zkVM, the parser indexes lines using letter buckets: lines are grouped by their initial ASCII
+character ($A$--$Z$). Because search patterns are fixed keywords, searches scan only lines in the
+relevant letter bucket, which removed most line-scanning cycles during development (\S\ref{sec:eval-opt}).
+
+\subsection{Evidence and Three-Valued Semantics}
+\label{sec:kleene}
+
+Standard compliance verification uses two-valued Boolean logic. In network configuration analysis, this breaks down: an absent directive may denote an unconfigured vulnerability, a vendor-specific secure default, or an unmodeled stanza. Coercing absence to False generates false alarms; coercing it to True silently launders insecure defaults into compliance.
+
+To resolve this dilemma, \textsc{zkNetAudit} adopts Kleene's strong three-valued logic~\cite{kleene1952}, evaluating conditions over truth values $\{\mathrm{True}, \mathrm{False}, \mathrm{Unknown}\}$. The parser extracts observations categorized as:
+\begin{itemize}
+\item \textbf{Found:} Explicit directive observed at line $k$ with parsed value $v$.
+\item \textbf{Absent (Conclusive):} Directive omitted where platform semantics guarantee a known
+default (e.g., absence of \texttt{aaa new-model} conclusively denotes disabled AAA).
+\item \textbf{Unknown (Ambiguous):} Directive omitted where platform defaults vary across operating
+system releases or firmware trains.
+\end{itemize}
+Rule evaluations combine leaf observations monotonically under Kleene connectives. An \textsc{Unknown}
+operand never resolves to \textsc{True} unless the remaining operands definitively satisfy the
+condition (e.g., $\mathrm{True} \lor \mathrm{Unknown} = \mathrm{True}$, but
+$\mathrm{False} \lor \mathrm{Unknown} = \mathrm{Unknown}$). A control evaluating to \textsc{Unknown}
+emits the verdict \textsc{Needs\_Review}, making missing evidence cryptographically explicit in the public receipt.
+
+\subsection{Rule-Pack Binding}
+\label{sec:rulepack}
+
+Rule packs compile to a canonical binary format. The verifier pins the pack by supplying its
+SHA-256 digest $H(R)$ as a public input. The guest decodes $R$, asserts that its digest equals $H(R)$,
+and executes the rules. Because the rule pack explicitly specifies the target platform parser
+$\mathcal{P}_v$, pinning $H(R)$ binds both the compliance rules and the parsing grammar.
+
+\subsection{Compliance Proof Statement}
+\label{sec:statement}
+
+To simultaneously verify device provenance, prove configuration compliance, and eliminate software inventory leakage, \textsc{zkNetAudit} executes \textbf{In-Proof ZK-Appraised Remote Attestation}. The zkVM guest ingests configuration $C$, salt $s$, TPM quote $\text{quote}_{\text{AK}}$ (the signed \texttt{TPMS\_ATTEST} and its signature), private IMA event log $\mathcal{L}_{\text{IMA}}$, and golden policy $\mathcal{P}_{\text{golden}}$ as witness data. It executes the relation:
+\begin{align}
+\mathit{rp} &= \mathrm{SHA\text{-}256}(R) \label{eq:rp} \\
+\mathit{com} &= \mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C)) \label{eq:com} \\
+q &= \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com}) \label{eq:q} \\
+&\quad \mathrm{Quote.Vfy}\big(pk_{\text{AK}}, PCR_{10}, q, \text{quote}_{\text{AK}}\big) \label{eq:quote} \\
+&\quad \mathrm{IMA.Appraise}\big(\mathcal{L}_{\text{IMA}}, PCR_{10}, H(\mathcal{P}_{\text{golden}})\big) \label{eq:ima} \\
+\mathit{out} &= D\big(\mathcal{E}(R, \mathcal{P}_v(C))\big) \label{eq:out}
+\end{align}
+The public journal outputs $(\mathit{rp}, H(\mathcal{P}_{\text{golden}}), \mathit{com}, pk_{\text{AK}}, N, t, D, \mathit{out})$.
+$\mathrm{Quote.Vfy}$ parses \texttt{TPMS\_ATTEST}, requires a quote over the SHA-256 bank with exactly PCR~10 selected, verifies the AK's ECDSA signature over it, and checks $\mathit{extraData} = q$; the quoted PCR digest is kept for the next step.
+$\mathrm{IMA.Appraise}$ parses $\mathcal{L}_{\text{IMA}}$ (\texttt{ima-ng}, and \texttt{ima-buf} for kernel critical data), recomputes each entry's SHA-256 template hash rather than trusting the logged one, and extends it into a replayed $PCR_{10}$, which must match the quoted digest. It hashes the supplied $\mathcal{P}_{\text{golden}}$, which must equal the public $H(\mathcal{P}_{\text{golden}})$, and requires that (i)~every entry's measured digest is allowlisted, (ii)~the approved locked MAC-policy state appears, (iii)~the approved exporter binary ran after it, and (iv)~no MAC-policy or policy-administration event follows it. It does not ban shells: shells are allowlisted software, and what keeps them from the TPM is the MAC policy that (ii) proves was in force.
+Because $\mathcal{L}_{\text{IMA}}$, $\mathcal{P}_{\text{golden}}$ and the quote metadata (\texttt{clockInfo}, \texttt{firmwareVersion}) remain private witness data, the verifier learns only that appraisal passed---precluding leakage of device patch levels or software inventories (Theorem~\ref{thm:conf}).
+
+\subsection{Disclosure Policies}
+\label{sec:policies}
+
+The disclosure function $D$ maps the raw verdict vector $V \in \{\mathrm{Pass}, \mathrm{Fail}, \mathrm{Review}\}^m$
+to an authorized output:
+\begin{itemize}
+\item \textbf{\textsc{full}:} Emits the full per-control verdict vector $V$, hiding only $C$.
+\item \textbf{\textsc{counts}:} Emits the aggregate count triple $(n_{\text{pass}}, n_{\text{fail}}, n_{\text{review}})$.
+\item \textbf{\textsc{threshold}$(\tau, \mathit{crit})$:} Emits a single bit: true if all critical
+controls pass and overall pass rate exceeds $\tau$\%, with review never counting toward compliance.
+\item \textbf{\textsc{non-regression}:} Emits a bit verifying that no previously passing control has
+regressed to fail relative to an enrolled historical commitment.
+\end{itemize}
+
+\subsection{Fleet Attestation}
+\label{sec:fleet}
+
+To prevent an operator from selectively proving compliance only for compliant routers,
+\textsc{zkNetAudit} supports recursive fleet attestation. The verifier publishes an inventory root
+$\rho$, a Merkle root over leaves $\mathrm{SHA\text{-}256}(\mathrm{Dom}_{\text{leaf}} \| pk_{\text{AK},i})$ for the sorted enrolled attestation keys $S = (pk_{\text{AK},1}, \dots, pk_{\text{AK},k})$. The AK is a device's only key in the relation, so the leaf commits to it alone.
+
+The fleet guest recursively verifies individual receipts $\pi_i$ for each device $i$. It enforces:
+(1) strictly ascending attestation keys, (2) identical pinned rule pack $H(R)$, disclosure policy $D$, and golden software policy $H(\mathcal{P}_{\text{golden}})$ across all receipts, (3) freshness timestamps $t_i \in W$, and (4) that the
+recomputed Merkle root equals $\rho$. The fleet's public statement is $(\rho, k, H(R), H(\mathcal{P}_{\text{golden}}), D, W)$. This structural constraint prevents omission, duplication, or
+substitution of devices, and prevents a member from being appraised against a weaker software policy.
+
+\section{Security Properties}
+\label{sec:security}
+
+\begin{definition}[Auditor-Semantic Leaf Soundness]
+\label{def:leaf-sound}
+Let $f$ be an extracted configuration field and $\phi_f$ be the corresponding rule predicate. An atomic leaf evaluation $\mathcal{E}_{\text{leaf}}(f, C)$ under parser $\mathcal{P}_v$ is \emph{auditor-sound} with respect to rule pack $R$ if:
+(1) whenever $\mathcal{E}_{\text{leaf}}(f, C) = \mathrm{True}$, configuration $C$ contains an explicit, syntactically verified directive satisfying $\phi_f$, or platform semantics specified in $R$ deterministically imply $\phi_f$;
+(2) whenever $\mathcal{E}_{\text{leaf}}(f, C) = \mathrm{False}$, configuration $C$ contains an explicit directive violating $\phi_f$, or platform semantics specified in $R$ deterministically violate $\phi_f$;
+(3) whenever $C$ lacks explicit evidence and platform semantics are unspecified or ambiguous across firmware trains, $\mathcal{E}_{\text{leaf}}(f, C) = \mathrm{Unknown}$.
+\end{definition}
+
+\begin{lemma}[Monotonicity of Kleene Evaluation~\cite{kleene1952}]
+\label{lem:mono}
+Kleene's strong three-valued propositional connectives $(\land, \lor, \neg)$ are monotone with respect to the information ordering
+$\mathrm{Unknown} \sqsubseteq \mathrm{True}$ and $\mathrm{Unknown} \sqsubseteq \mathrm{False}$.
+\end{lemma}
+
+\begin{theorem}[Auditor-Semantic and Compositional Soundness of Three-Valued Compliance Evaluation]
+\label{thm:sound}
+Let $c$ be a compliance control specified as an expression tree over fields $\mathcal{F}$ using Kleene connectives. Under Assumption A4, if all leaf evaluations are auditor-sound (Definition~\ref{def:leaf-sound}), then:
+(1) a verdict $\mathcal{E}(c, \mathcal{P}_v(C)) = \mathrm{Pass}$ is emitted only if the evidence in $C$ is sufficient to establish control predicate $c$ under the specified auditor semantics;
+(2) a verdict $\mathcal{E}(c, \mathcal{P}_v(C)) = \mathrm{Fail}$ is emitted only if the evidence in $C$ violates control predicate $c$;
+(3) missing, unmodeled, or ambiguous evidence yields $\mathrm{Needs\_Review}$ and cannot evaluate to $\mathrm{Pass}$ within the proven computation.
+\emph{Remark on Scope:} Theorem~\ref{thm:sound} proves auditor-semantic and compositional soundness within the proven computation (C1). It establishes that the compliance computation correctly evaluates the evidence in $C$ under the specified auditor model. It does not prove that the physical device's runtime forwarding plane conforms to $C$; runtime forwarding fidelity remains an operational property (C2/A6).
+\end{theorem}
+
+\begin{theorem}[Provenance, Integrity, and Freshness of Evaluated Evidence]
+\label{thm:prov}
+Let $\Pi_{\text{zkVM}}$ satisfy computational knowledge soundness (A1), $\mathrm{SHA\text{-}256}$ be collision-resistant (A2), and TPM AK signatures be EUF-CMA secure (A3). If a verifier accepts receipt $\pi$ with public statement $(H(R), H(\mathcal{P}_{\text{golden}}), \mathit{com}, pk_{\text{AK}}, N, t, D, \mathit{out})$, then except with negligible probability:
+(1) the TPM holding $sk_{\text{AK}}$ signed a quote over $PCR_{10}$ whose qualifying data is $q = \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$;
+(2) compliance evaluation executed over configuration bytes $C$ committed by $\mathit{com} = \mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C))$ under pinned rule pack $H(R)$ and policy $D$;
+(3) nonce $N$ matches the verifier challenge, $t \in W$, and a measurement log $\mathcal{L}_{\text{IMA}}$ replays to the quoted $PCR_{10}$ in which every measurement is allowed by the policy with digest $H(\mathcal{P}_{\text{golden}})$, the approved locked MAC-policy state appears, the approved exporter ran after it, and no policy change follows it.
+\emph{Operational Trust Boundary:} Established within the proven computation (C1). That only the exporter could have obtained this quote follows from (3) together with A6 (the MAC policy it certifies is enforced); grounding $C$ in runtime ASICs remains an operational assumption (C2).
+\end{theorem}
+
+\begin{theorem}[Fleet Inventory Coverage]
+\label{thm:fleet}
+Let $S = (pk_{\text{AK},1}, \dots, pk_{\text{AK},k})$ be an enrolled inventory of attestation keys in canonical lexicographic order, and let $\rho = \mathrm{MerkleRoot}(\mathrm{SHA\text{-}256}(\mathrm{Dom}_{\text{leaf}} \| pk_{\text{AK},1}), \dots)$ be its domain-separated Merkle commitment. If the verifier accepts an aggregated fleet receipt $\pi_{\text{fleet}}$ carrying public statement $(\rho, k, H(R), H(\mathcal{P}_{\text{golden}}), D, W)$, then under Assumptions A1--A3:
+except with negligible probability, the recursive proof verifies exactly $k$ valid member receipts $\Pi = \{\pi_1, \dots, \pi_k\}$ whose attestation keys match the committed inventory sequence $S$ exactly and each of which was proved under the same $H(R)$, $H(\mathcal{P}_{\text{golden}})$ and $D$ with $t_i \in W$, precluding omission, duplication, or substitution of enrolled devices within the committed inventory, and precluding a member held to a weaker rule pack, disclosure policy, or software policy.
+\emph{Operational Scope:} Theorem~\ref{thm:fleet} proves omission resistance within the committed enrolled inventory represented by $\rho$. It does not establish the physical discovery of unmanaged, unenrolled devices (shadow IT).
+\end{theorem}
+
+\begin{theorem}[Configuration and Software Inventory Confidentiality]
+\label{thm:conf}
+Under Assumptions A1 (computational zero-knowledge via randomized execution trace polynomial blinding~\cite{bensasson2018stark,risc0}) and A2 (random oracle model for $\mathrm{SHA\text{-}256}$), the verifier's complete view $\mathsf{View}_{\mathcal{V}} = (\pi, H(R), H(\mathcal{P}_{\text{golden}}), \mathit{com}, pk_{\text{AK}}, N, t, D, \mathit{out})$ is computationally simulatable given only public parameters, enrolled keys, and authorized output $\mathit{out}$.
+We distinguish two receipt formats supported by the system:
+(1) \textbf{Composite STARK Receipts:} Multi-segment STARK proofs evaluated locally with trace polynomial blinding;
+(2) \textbf{Succinct STARK Receipts:} Recursively aggregated STARK receipts compressed into a constant \EtoESealBytes-byte seal. These proofs require \emph{no trusted setup}; computational zero-knowledge is assumed under A1 for RISC Zero's construction (relying on collision resistance and randomized execution trace polynomial blinding), rather than mathematically proved for the concrete system.
+(Succinct receipts can optionally be lifted via a Groth16 SNARK wrapper for on-chain verification, at the cost of a CRS trusted-setup assumption; we did not evaluate this.)
+Under both formats, because TPM quote verification and IMA log appraisal execute inside the zkVM, the raw IMA log, device software inventory, patch levels, and TPMS\_ATTEST metadata (\texttt{clockInfo}, \texttt{firmwareVersion}) remain private witness variables and never appear in $\mathsf{View}_{\mathcal{V}}$. Furthermore, qualifying data $q$ binds salted commitment $\mathit{com}$ rather than raw $\mathrm{SHA\text{-}256}(C)$, ensuring the verifier learns zero information regarding $C$, $s$, or device software inventory beyond authorized output $\mathit{out}$.
+\emph{Scope of Proof:} Bounds computational view leakage; intentional disclosure via $\mathit{out}$ is analyzed in \S\ref{sec:channels}.
+\end{theorem}
+Proofs appear in Appendix~\ref{app:proofs}.
+
+\subsection{Leakage Taxonomy and Composition}
+\label{sec:channels}
+
+While Theorem~\ref{thm:conf} bounds cryptographic confidentiality, information can leak through side
+channels:
+\begin{itemize}
+\item \textbf{L1 (Explicit Output):} Information disclosed intentionally by policy $D$. By the
+classic deterministic channel capacity theorem~\cite{smith2009qif,braun2009capacity}, min-entropy leakage $\mathcal{L}_{\mathrm{ML}}$ is
+bounded by $\log_2|\mathcal{Y}|$. For a single fixed binary threshold evaluation ($|\mathcal{Y}|=2$), min-entropy leakage is at most
+$\log_2(2) = \mathbf{1.0\text{ bit}}$ under \emph{any} prior distribution whatsoever (\S\ref{sec:eval-leakage}).
+We emphasize that this bound is an application of the standard capacity theorem to a single binary observation; multi-query sequences over evolving configurations accumulate leakage across observation epochs.
+\item \textbf{L2 (Proof Metadata):} Prover runtime, memory, and segment count correlate with configuration
+size $|C|$, and at L1 also with the length of the IMA log. Composite STARK receipts vary in size with segment count (Table~\ref{tab:cost});
+succinct STARK receipts are a fixed \EtoESealBytes{} bytes, and a verifier checks one in \EtoEVerifySeal~ms (seal only) or \EtoEVerifyEndToEnd~ms end to end (Table~\ref{tab:e2e}). An optional Groth16 wrapper would compress proofs further for on-chain contracts under a CRS assumption; we did not measure it.
+\item \textbf{L4 (Golden-Policy Membership):} The public $H(\mathcal{P}_{\text{golden}})$ tells the verifier which approved software set the device's measurements fell within, and hence that the device runs a release in that set. A policy naming one release discloses the device's exact release and patch level. The verifier should therefore pin a policy spanning every release it accepts (for example, all supported releases of the NOS), so that the digest reveals only membership in the verifier's own acceptable set. In a fleet proof all members share one $H(\mathcal{P}_{\text{golden}})$, so it reveals nothing that distinguishes one device from another.
+\item \textbf{L3 (Temporal/Relational):} Repeated attestations over time leak operational churn. Under
+$T$ repeated attestations, worst-case leakage accumulates up to $T$ bits if configurations evolve, but
+remains identical to a single query for static devices (\S\ref{sec:eval-leakage}).
+\end{itemize}
+
+\subsection{Vulnerability Exposed by Formalization}
+\label{sec:formal-flaw}
+
+During initial design, the fleet statement verified that each member emitted a valid threshold bit
+without constraining the threshold parameter. An untrusted operator could have audited devices against
+$\mathrm{Threshold}(0,\emptyset)$---a trivial pass---and aggregated them into an apparently compliant
+fleet. Formalizing Theorem~\ref{thm:fleet} exposed this flaw: the fleet guest now strictly enforces
+that every member receipt commits to the exact required policy $D$.
+
+The same bug class recurred when attestation was added. Each member journal carries $H(\mathcal{P}_{\text{golden}})$, but the fleet guest at first pinned only $H(R)$ and $D$ across members. An operator could appraise one non-compliant device against a laxer golden policy---one that also allows the tool it ran---and aggregate it into the fleet unnoticed. The fix is the same: $H(\mathcal{P}_{\text{golden}})$ is now part of the fleet's public statement, and the guest rejects any member whose journal differs. The lesson generalizes: \emph{every} public parameter of a member proof that changes what ``compliant'' means must be pinned by the aggregate, or the prover will pick the weakest value per member. We test both instances as executed attacks (Table~\ref{tab:attacks}).
+
+\section{Implementation}
+\label{sec:impl}
+
+\textsc{zkNetAudit} comprises \LocRustCore{} lines of Rust in the \texttt{no\_std} core (parsers, evaluator, disclosure, \texttt{TPMS\_ATTEST} parsing, IMA replay and appraisal, fleet logic; tests included), \LocRustGuestHost{} lines of guest and host glue, and \LocPython{} lines of Python harness. The
+core compiles with \texttt{no\_std} to run natively as well as inside the RISC Zero 3.0.6
+zkVM~\cite{risc0}. The same source code executes in both environments, so the audited
+engine and the tested engine are the same code. On the device side, the exporter runs in its own SELinux domain (\texttt{zkexporter\_t}); to eliminate dynamic script interpreter dependencies from the TCB, it compiles all framing and commitment logic into a standalone binary (\texttt{zk-exporter}) rather than relying on unmeasured runtime script imports.
+
+Two optimizations were essential for practical zkVM performance:
+\begin{enumerate}
+\item \textbf{Raw Frame Ingestion:} Passing configurations into the guest using standard serde
+serialization widens every byte to a 32-bit word, causing massive cycle inflation. We stream
+configurations as raw length-prefixed byte slices.
+\item \textbf{Letter-Bucketed Parsing:} The guest parser assigns lines to 26 alphabetic buckets based
+on their first character. Search queries scan only matching buckets (effect measured during development: \S\ref{sec:eval-opt}).
+\end{enumerate}
+
+\section{Auditing an In-Proof Parser}
+\label{sec:audit-methodology}
+
+Putting a parser inside a zero-knowledge statement creates a fundamental dilemma: \emph{if the verifier
+cannot see the input configuration, how can it trust that the parser interpreted the configuration
+correctly?}
+
+\subsection{Methodological Lesson: Port Fidelity \texorpdfstring{$\neq$}{!=} Correctness}
+\label{sec:false-pass-lesson}
+
+During development, we ported an existing compliance auditor to Rust. A differential test across all
+\FidelityVerdicts{} verdicts showed \FidelityAgreement\% agreement between the Python implementation and the Rust zkVM guest.
+However, subsequent behavioral probing revealed that an interface-level command (\texttt{logging event
+link-status}) was misclassified as an active remote syslog host, causing both implementations to issue a
+false \textsc{Pass} on devices completely lacking syslog servers.
+
+Because both implementations were authored from the same mental model, differential testing was blind to
+the error: \emph{agreement between two implementations by the same authors measures port fidelity, not
+correctness}. This demonstrates that differential testing alone is insufficient for in-proof security systems: identical misconceptions replicate across ports without causing divergence. Behavioral validation against running devices provides a vital empirical bridge.
+
+\subsection{The Four Validation Layers}
+\label{sec:four-layers}
+
+To provide defense-in-depth against parser defects, \textsc{zkNetAudit} establishes four validation layers:
+(1)~\textbf{Layer 1 (Port Fidelity):} implementation consistency between Python and Rust across \FidelityConfigs{} configs (\FidelityVerdicts{} verdicts);
+(2)~\textbf{Layer 2 (Metamorphic Fuzzing):} grammar resilience under adversarial formatting (\CorpusFuzz{} configs);
+(3)~\textbf{Layer 3 (Independent Oracle \& Mutation):} cross-evaluation against \texttt{CiscoConfParse2}~\cite{ciscoconfparse2} on CIS baselines~\cite{cis_cisco_ios} (\OracleVerdicts{} verdicts) plus \MutantsTotal{} semantic mutants; and
+(4)~\textbf{Layer 4 (Behavioral Probing):} runtime probing of a running FRRouting daemon (\ProbeRows{} probes).
+Only Layer 4 provides runtime evidence; Layers 1--3 provide implementation and semantic consistency.
+
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Datasets and Corpora}
+\label{sec:corpora}
+
+We evaluate \textsc{zkNetAudit} over \FidelityConfigs{} configuration files across six corpora:
+(1)~\textbf{Stanford Backbone (Production):} \CorpusIosProd{} operational Cisco IOS configurations~\cite{kazemian2012hsa} (\CorpusIosProdMinLines--\CorpusIosProdMaxLines{} lines);
+(2)~\textbf{Internet2 Backbone (Production):} \CorpusJunosProd{} operational Juniper Junos configurations from Config2Spec~\cite{birkner2020config2spec} (\CorpusJunosProdMinLines--\CorpusJunosProdMaxLines{} lines);
+(3)~\textbf{Third-Party Fixtures:} \CorpusIosFix{} complete Cisco IOS and \CorpusJunosFix{} complete Juniper Junos configurations;
+(4)~\textbf{Grammatical Fragments:} \CorpusFrag{} syntactic fragments (\CorpusIosFrag{} IOS, \CorpusJunosFrag{} Junos);
+(5)~\textbf{Adversarial Metamorphic Mutants:} \CorpusFuzz{} fuzzed configurations (\CorpusIosFuzz{} IOS, \CorpusJunosFuzz{} Junos) with mixed line endings, whitespace perturbations, and malformed operands; and
+(6)~\textbf{Compliance-Sensitive Mutants:} \CorpusMut{} targeted mutants (\CorpusIosMut{} IOS, \CorpusJunosMut{} Junos) systematically weakening and hardening individual controls.
+
+\subsection{Rule Packs and Testbed}
+\label{sec:testbed}
+
+Evaluations use three rule baselines: (1) a baseline \RulesCisIos-control CIS Benchmark pack for Cisco IOS (\RulesCisJunos{} controls for Juniper Junos), (2) an upgraded \RulesStig-control DoD STIG profile for Cisco IOS, and (3) an expanded \RulesExpanded-control CIS Benchmark suite covering comprehensive enterprise hardening requirements.
+
+Proving and verification run on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WSL2 Linux), CPU only. Cycle counts
+are deterministic functions of guest execution; wall-clock times are single runs unless a table states otherwise.
+
+\paragraph{Device Testbed.} For attestation we run a Fedora Cloud~44 virtual machine (QEMU, software emulation) with a TPM~2.0 provided by \texttt{swtpm}, SeaBIOS measured boot into PCRs~0--7, Linux IMA (SHA-256, \texttt{ima-ng}) measuring executions, executable mappings, modules, firmware, and SELinux critical data into PCR~10, SELinux enforcing with the exporter module of \S\ref{sec:threat}, and FRRouting as the NOS. Root's login maps to \texttt{staff\_u}; \texttt{secure\_mode\_policyload} is set after boot. The AK is created under the EK with authPolicy PolicyPCR(0--7) and enrolled by MakeCredential/ActivateCredential. The golden policy is the release manifest (the SHA-256 of every executable and shared library in the image) plus the boot-specific records of one reference boot (\texttt{boot\_aggregate}, kernel and SELinux critical data); all evaluated evidence comes from later boots. A policy built from one boot's log alone would reject any image tool that boot did not happen to run: our first honest control failed that way, which is why the policy must span the release. The TPM is software: this testbed demonstrates the key-custody model and the attestation path, not physical tamper resistance. As a check that the in-proof quote verification is not specific to \texttt{swtpm}, we replayed the same reference log (\HwTpmEntries{} entries) into PCR~10 of a physical AMD firmware TPM (fw~\HwTpmFirmware) on the evaluation laptop and quoted it with a restricted P-256 AK. Each extend took \HwTpmExtendMs{}~ms and each quote \HwTpmQuoteMs{}$\pm$\HwTpmQuoteSd{}~ms ($n{=}\HwTpmQuotes$). The guest accepted the silicon-signed evidence (proof in \HwTpmProveS{}~s, \HwTpmSegments{} segments; verification \HwTpmVerifyMs{}~ms). All \HwTpmRejected{} of the \HwTpmTampered{} tampered variants were rejected: altered extraData or signature, a different config under the same quote, an edited or dropped log entry, and an entry missing from the golden policy. This exercises real silicon only on the quote path. The log was not measured by that machine's boot, and the AK was a transient NULL-hierarchy key without EK activation or PCR policy, because the host OS holds the TPM's owner and endorsement authorization.
+
+\section{Evaluation}
+\label{sec:eval}
+
+Our evaluation answers eight research questions: \textbf{RQ1 (Fidelity)} across dialects (\S\ref{sec:eval-fidelity}); \textbf{RQ2 (Mutation Sensitivity)} to intentional regressions (\S\ref{sec:eval-mutation}); \textbf{RQ3 (Disclosure Leakage)} under bounded policies (\S\ref{sec:eval-leakage}); \textbf{RQ4 (Fleet Scaling)} and omission resistance (\S\ref{sec:eval-fleet}); \textbf{RQ5 (Security and Attacks)} against active evasion (\S\ref{sec:eval-attacks}); \textbf{RQ6 (Rule Evolution)} across standards (\S\ref{sec:eval-evolution}); \textbf{RQ7 (Prover Costs)} and optimization (\S\ref{sec:eval-opt}); and \textbf{RQ8 (Behavioral Probing)} on running devices (\S\ref{sec:eval-device}).
+
+\subsection{RQ1: Fidelity and Robustness}
+\label{sec:eval-fidelity}
+
+\input{tables/tab-fidelity}
+
+We test the in-proof auditor against our reference Python implementation across all \FidelityConfigs{}
+configurations. As shown in Table~\ref{tab:fidelity}, the in-proof auditor achieves \FidelityAgreement\% agreement
+across \FidelityVerdicts{} verdicts and \FidelityFields{} field observations. Both implementations reject exactly the same
+malformed configurations (\FidelityErrIOS{} IOS, \FidelityErrJunos{} Junos).
+
+\paragraph{Port-Fidelity Scope:} We emphasize that this differential experiment measures
+\emph{port fidelity}, establishing that the Rust zkVM guest matches the reference auditor. It does
+not by itself prove absolute correctness against external network modeling tools or vendor hardware, which motivates our independent oracle and behavioral evaluations.
+
+\paragraph{Independent Oracle Validation (CiscoConfParse2 on CIS Baselines):}
+Port fidelity establishes equivalence between guest and host, but cannot rule out shared semantic misconceptions. To validate compliance correctness against an external standard, we cross-evaluate \textsc{zkNetAudit} against an independent AST oracle implemented using \texttt{CiscoConfParse2}~\cite{ciscoconfparse2} evaluating CIS Cisco IOS 15 Benchmark v4.1.0 specifications~\cite{cis_cisco_ios} (\S\ref{sec:four-layers}, Layer~3). While Batfish~\cite{fogel2015batfish} models routing and data planes, management-plane hardening controls (login banners, SSH versioning, password hashing, AAA, and local HTTP/SNMP daemons) are decided by AST queries on the configuration tree. Internet2 Junos configurations are excluded because \texttt{CiscoConfParse2} targets Cisco syntax; writing a custom Junos parser would reintroduce same-author bias.
+
+Across \OracleConfigs{} configurations (\CorpusIosProd{} Stanford campus backbone configurations and \CorpusIosFix{} network fixtures, \OracleVerdicts{} evaluated verdicts), the oracle reached a definitive verdict in \OracleDecided{} cases and emitted \textsc{Needs\_Review} in \OracleJointReview{} cases (\OracleJointReviewPct\%, where configurations omitted entire subsystems, e.g., routers lacking VTY stanzas).
+On decided verdicts, \textsc{zkNetAudit} achieves \textbf{\OracleDecidedRate\% agreement (\OracleDecidedAgree/\OracleDecided)} and \textbf{\OracleFalsePass{} false passes} (Table~\ref{tab:confusion}).
+In \OracleConservative{} cases, \textsc{zkNetAudit} emitted \textsc{Needs\_Review} on ambiguous defaults where the oracle forced binary verdicts (\OracleNRvsFail{} \textsc{Fail} on omitted \texttt{ip ssh}; \OracleNRvsPass{} \textsc{Pass} on HTTP server default).
+In \OracleDiscrepancy{} definitive case (\texttt{sample\_08.ios} for VTY access-classes), the CIS benchmark requires \emph{all} active VTY lines to configure an access-class; \textsc{zkNetAudit} strictly verified universal quantification, whereas the baseline AST query checked existential coverage on \emph{any} line. Thus \textsc{zkNetAudit} was correct according to the normative standard, while the baseline AST query was under-specified.
+
+\paragraph{The Logging Control Is Contaminated.}
+The oracle's queries were written \emph{after} the \texttt{logging event link-status} false-\textsc{Pass} bug (\S\ref{sec:false-pass-lesson}) was known, so the logging control (CIS 2.2.2--2.2.4) in the \OracleVerdicts{}-verdict evaluation is not independent evidence about that bug, and we do not count it as such. We also checked what an AST query does with the bug's input (\texttt{analysis/logging\_oracle\_check.py}). A CiscoConfParse2 query anchored at the line start does \emph{not} match the interface-level \texttt{logging event link-status}, so an AST oracle would not have shared the auditor's mistake. The oracle's own logging query has a different defect, however: it also matches \texttt{logging buffered} as if it named a remote host. On this control the oracle and \textsc{zkNetAudit} agree on all \LoggingOracleConfigs{} configurations (\LoggingOraclePass{} \textsc{Pass}, \LoggingOracleFail{} \textsc{Fail}), which is weak evidence given both facts. Human-authored oracles carry their own heuristics; this is why the correctness argument does not rest on Layer~3 alone and includes behavioral probing (Layer~4).
+
+\input{tables/tab-confusion}
+
+\subsection{RQ2: Compliance-Sensitive Mutation}
+\label{sec:eval-mutation}
+
+To test whether the auditor reliably catches security regressions, we generate \MutantsTotal{} targeted mutants
+across the \CorpusProd{} production backbone configurations spanning \MutantClasses{} security control classes (authentication,
+authorization, credentials, banner, idle timeouts, logging, management ACLs, HTTP servers, cleartext
+transport, NTP, password length, SNMP communities, and SSH versions). For each control, we inject a
+semantic weakening when the control passes, and a hardening when it fails.
+
+\textbf{Results:} Across the evaluated mutation corpus (\MutantsTotal{} targeted mutants across \MutantClasses{} security control classes), the auditor achieves \textbf{\MutantsDetectedPct\% detection over the evaluated mutation corpus} with \MutantsFalsePass{} false passes and zero collateral disturbance of unrelated controls (\texttt{results/rq5\_mutation\_*.tsv}); the in-proof auditor agrees with the reference on every mutant (Table~\ref{tab:fidelity}). We emphasize that this result applies strictly to the evaluated mutation corpus and does not generalize to arbitrary human typographical mistakes or unmodeled vendor syntax.
+
+\paragraph{Methodological Lesson:} Initial mutation runs exhibited non-zero collateral movement
+because our mutation generator naively appended \texttt{set} directives to Junos curly-brace files. In
+Junos, mixing syntax formats causes the parser to switch grammar modes, invalidating the entire
+document. Correcting this taught an important lesson: configuration text requires format-aware
+structural mutation, unlike structured JSON inputs.
+
+\subsection{RQ3: Disclosure Leakage}
+\label{sec:eval-leakage}
+
+\input{tables/fig-leakage}
+
+We measure information leakage across disclosure policies using Shannon mutual information $I(V;O)$,
+min-entropy leakage, and attack leakage (guessing probability over the set of exploitable controls $X$,
+such as cleartext telnet or default SNMP communities).
+
+Figure~\ref{fig:leakage} and Table~\ref{tab:leak-priors} evaluate leakage across prior distributions obtained by exact enumeration over all $3^{\LeakControls} = \LeakVectors$ possible verdict vectors without Monte Carlo subsampling. Under the independent prior, publishing the full
+report (\textsc{full}) leaks \LeakFullIndepBits{} bits, increasing the adversary's probability of correctly guessing
+exploitable flaws from \LeakGuessBeforePct\% to \LeakGuessAfterPct\%. In contrast, \textsc{threshold} leaks \LeakThresholdAttackBits{} bits of attack
+intelligence under this prior.
+
+\paragraph{Single-Query Bounded Leakage:} Because disclosure policies are deterministic functions, min-entropy
+leakage is bounded by $\log_2$ of the cardinality of the range~\cite{smith2009qif,braun2009capacity}.
+Thus, \textsc{threshold} leaks at most $\log_2(2) = \mathbf{1.0\text{ bit}}$ to \emph{any} adversary
+under \emph{any} prior whatsoever for a single threshold evaluation.
+
+\input{tables/fig-sequence}
+
+\paragraph{Temporal Attestation Schedules:} Figure~\ref{fig:sequence} evaluates leakage across an
+operational sequence of monthly attestations ($T=\SeqPeriods$). In our evaluated \SeqPeriods-epoch Markovian simulation model ($T=\SeqPeriods$ monthly audits across \SeqSamples{} sampled trajectories with Miller-Madow bias correction), a static configuration ($\rho=0$) yields an empirical Shannon mutual information of \SeqStaticBits{} bits across the entire year---identical to a single audit epoch. When configurations evolve under monthly churn $\rho \in [\SeqRhoMin, \SeqRhoMax]$, trajectory entropy increases (up to \SeqMaxBits{} bits at $\rho=\SeqMaxBitsRho$), but an adversary's guessing advantage regarding the device's current active exploitable weaknesses increases by at most \SeqMaxAttack{} bits under the evaluated model. We emphasize that these multi-epoch figures are empirical results under the specified Markovian transition model, not universal information-theoretic constants.
+
+\subsection{RQ4: Fleet Scaling and Omission Resistance}
+\label{sec:eval-fleet}
+
+\input{tables/fig-fleet}
+
+Figure~\ref{fig:fleet} evaluates recursive fleet proofs across 2, 4, and 8 devices, each member proved with attestation and the fleet using the leaf format of \S\ref{sec:fleet}.
+\textbf{Key Finding:} The verifier's cost and receipt size do not grow with
+fleet size: the succinct receipt is \FleetSealBytes{} bytes and verifies in \FleetVerifyMin--\FleetVerifyMax~ms in all
+cases. Prover cost grows with member segments (\FleetSecPerSegMin--\FleetSecPerSegMax~s per segment).
+
+Omitting a non-compliant router, counting one twice, substituting an unenrolled AK, or appraising one member against a different golden policy is refused, either by the fleet guest or by the verifier's pinned statement (Theorem~\ref{thm:fleet}); all \FleetTestsTotal{} fleet tests behave as expected (\FleetTestsPassed/\FleetTestsTotal; rows F in Table~\ref{tab:attacks}).
+
+\subsection{RQ5: Security and Attack Evaluation}
+\label{sec:eval-attacks}
+
+\input{tables/tab-attacks}
+
+To validate the threat defenses of Table~\ref{tab:threats} empirically, we run each attack; every row of Table~\ref{tab:attacks} is an executed test.
+\begin{itemize}
+\item \textbf{T1 (Tampered Execution):} Flipping one byte of a receipt makes verification fail (A1).
+\item \textbf{T2 (Configuration Substitution) --- the forged-$\mathit{com}$ attack, executed} (\texttt{tests/attacks/run\_attacks.sh}, \texttt{results/attacks.json}). On the locked-down testbed device, root (confined to \texttt{staff\_t}) computes $\mathit{com}'$ and $q'$ over a sanitized configuration and asks the TPM for a quote through \texttt{/dev/tpmrm0} (X1) and \texttt{/dev/tpm0} (X2): SELinux denies both opens. Reading the TPM's major:minor from sysfs and creating a fresh device node (X3) is denied too. So are lifting the lock---\texttt{setenforce}, \texttt{setsebool}, \texttt{semodule}, \texttt{load\_policy}, relabelling the node (X4a--e)---and rewriting the exporter binary (X5). On the proof side, the genuine evidence of a boot is accepted for the running configuration (C0, C1) but refused for the sanitized one, because $\mathit{extraData} \ne q$ (P1). Root's refused attempts still leave a trace: once a policy tool has run after the lock, every later export from that boot fails appraisal as a policy reload (P3). On a fresh boot, running one program that is not part of the release makes the next genuine export fail as not in $\mathcal{P}_{\text{golden}}$ (P2). All \AttacksTotal{} tests behave as expected (\AttacksPassed/\AttacksTotal).
+\item \textbf{T3 (Stale Replay):} A receipt checked against a nonce the verifier did not issue, or outside the freshness window, is rejected (\texttt{results/rq5\_verifier\_tests.json}).
+\item \textbf{T4 (Device Omission):} Aggregating $k-1$ of $k$ devices yields a divergent Merkle root $\rho' \ne \rho$ and is rejected; so are duplication, substitution, and a member under a different golden policy (Theorem~\ref{thm:fleet}; rows F).
+\item \textbf{T5 (Policy Weakening):} Receipts checked against a weaker rule pack, a degenerate $\mathrm{Threshold}(0,\emptyset)$, or a different $H(\mathcal{P}_{\text{golden}})$ are rejected against the pinned public inputs (\VerifierTestsPassed/\VerifierTestsTotal{} verifier-side tests as expected).
+\end{itemize}
+Circumvention therefore requires breaking zkVM soundness (A1), SHA-256 collision resistance (A2), AK unforgeability (A3), or the platform integrity the MAC policy provides (A6).
+
+\subsection{RQ6: Rule-Pack Evolution and Scale}
+\label{sec:eval-evolution}
+
+\input{tables/tab-stig}
+
+Standards evolve over time and demand broader coverage. We evaluate rule-pack agility along two axes: normative standard upgrades and rule-pack scaling. First, we test an upgraded \RulesStig-control DoD STIG
+pack against the original \RulesCisIos-control CIS pack over \StigConfigs{} configurations.
+
+As shown in Table~\ref{tab:stig}, the guest evaluates the stricter pack across all \StigConfigs{} configurations
+with \StigAgreement\% agreement with the reference. Guest cycles change by at most \StigCyclesDeltaMaxAbsPct\%, confirming that cost is dominated by
+parsing rather than rule count. Receipts proved under an older rule-pack digest $H(R)$ are
+rejected by verifiers expecting the upgraded standard (\texttt{results/rq7\_reproving.tsv}).
+
+\paragraph{Scaling to Expanded CIS Baselines (\RulesExpanded{} Controls):}
+To evaluate scalability beyond small rule packs, we derived an expanded \RulesExpanded-control hardening suite directly from the CIS Cisco IOS 15 Benchmark v4.1.0~\cite{cis_cisco_ios} (sections 1.1--3.3), covering AAA, banners, control-plane ACLs, transport security, credential hashing, management interfaces, NTP synchronization, and SNMP configuration (canonical digest \texttt{acc9ac76...}).
+Evaluating this expanded suite across \ExpConfigs{} configurations (\CorpusIosProd{} Stanford campus backbone configurations and \ExpFixtures{} complete network test fixtures) yielded \ExpVerdicts{} evaluated verdicts (+\ExpCoverage\% coverage over the \RulesCisIos-control baseline: \ExpPass{} \textsc{Pass}, \ExpFail{} \textsc{Fail}, \ExpReview{} \textsc{Needs\_Review}).
+Nearly tripling the number of audited controls increased guest execution cycles by \ExpCyclesTotalPct\% in total (\ExpCyclesMeanPct\% mean per configuration, at most \ExpCyclesMaxPct\%; \texttt{zk/scripts/bench\_expanded\_pack.sh}): cost is still dominated by parsing, but rules are not free. Proving times were not benchmarked end-to-end for this expanded suite; it serves as a guest cycle and parser scalability stress test and is not included in the mutation or oracle evaluation layers.
+
+\paragraph{Three-Valued Semantics and Threshold Usability:}
+On the expanded suite, \ExpReviewPct\% of verdicts evaluate to \textsc{Needs\_Review} and \ExpFailPct\% to \textsc{Fail}, because legacy campus configs omitted modern CIS directives. Because $\mathrm{Threshold}(\tau, \mathit{crit})$ conservatively treats \textsc{Needs\_Review} as non-compliant, legacy devices fail high thresholds ($\tau=80\%$). In practice, this is resolved via: (1)~\emph{Tiered profiles:} auditing against scoped profiles (CIS Level 1 vs.\ 2); (2)~\emph{Flexible disclosures:} reporting \textsc{counts} or parameterized ratios ($\text{Pass} / (\text{Pass} + \text{Fail})$) with bounded review limits; (3)~\emph{Refusal of false assurance:} missing evidence is never silently laundered into compliance.
+
+\subsection{RQ7: Prover and Verifier Performance}
+\label{sec:eval-opt}
+\label{sec:opt}
+
+\input{figs/fig-phases-sub}
+
+\input{tables/tab-cost}
+
+Table~\ref{tab:cost} summarizes proving costs across configurations, without and with attestation (scaling curves in Figure~\ref{fig:cost}, Appendix~\ref{app:extra}). With attestation, proving takes \CostMinProveAtt--\CostMaxProveAtt~s and verification \CostMinVerifyAtt--\CostMaxVerifyAtt~ms; attestation adds on average \CostAttExtraUserCyclesM{} million user cycles per proof, independent of configuration size, because the IMA log and quote are the same for every configuration. Proving time is close to linear in padded cycles, at about \CostSecondsPerMCycleFit~s per million on a single laptop CPU.
+
+\emph{Development history (not re-measured).} Figure~\ref{fig:phases} shows the cycle breakdown before and after two parser optimizations, as measured during development on an earlier guest that did not yet verify quotes or appraise IMA logs (\texttt{results/profile\_*.tsv}). There, letter-bucket
+indexing alone removed 71.4\% of line-scanning cycles, and together with raw byte streaming 81.3\% of total guest cycles. Both optimizations are in the current guest; the percentages were not re-measured for it.
+
+\subsection{RQ8: Behavioral Validation via Live Device Probes}
+\label{sec:eval-device}
+
+\input{tables/tab-device}
+
+Table~\ref{tab:device} summarizes behavioral probes of a running FRRouting daemon (\texttt{nos/probe.sh}): the NOS is put into \ProbeScenarios{} states, the auditor reads each state's own \texttt{show running-config}, and the daemon's behavior is probed independently (socket states, banners, idle timeouts, credential storage, ACL enforcement). Of \ProbeRows{} graded probes, \ProbeAgree{} agree and \ProbeConservative{} are conservative disagreements; \textbf{\ProbeFalseAssurance{} produced false assurance}. The probing also exposed an active log destination omitted from \texttt{show running-config}, an empirical failure of A5 (export completeness), which is why behavioral probing is a check on the text/runtime boundary. FRRouting is not IOS; its CLI is IOS-like, and the probes exercise the IOS rule pack on it. We did not obtain a commercial vendor NOS image, so Layer~4 covers one open-source NOS only.
+
+\input{tables/tab-e2e}
+
+\paragraph{End-to-End Attestation.}\label{sec:tpm-eval} We evaluate the full provenance chain on the device testbed (\S\ref{sec:testbed}). The verifier issues a nonce. On the device, the SELinux-confined exporter reads FRRouting's running configuration, draws $s$ from the TPM, computes $\mathit{com}$ and $q$, and obtains an AK quote over PCR~10. The prover then proves the relation of \S\ref{sec:statement} over the \EtoEConfigBytes-byte configuration and the device's \EtoEImaEntries-entry (\EtoEImaBytes) post-boot IMA log, appraised against a golden policy built from the release manifest and a \emph{different}, earlier boot of the same image. Table~\ref{tab:e2e} gives the per-phase cost: quote verification takes \EtoEQuoteCycles{} cycles (\EtoEQuoteShare\%) and IMA replay and appraisal \EtoEImaCycles{} (\EtoEImaShare\%). The proof has \EtoESegments{} segment(s) and \EtoEPaddedCycles{} padded cycles (\EtoEUserCycles{} user cycles); proving takes \EtoEProveTime~$\pm$~\EtoEProveSD~s over \EtoEProveRuns{} runs. Verifying the succinct receipt takes \EtoEVerifySeal~ms for the seal alone and \EtoEVerifyEndToEnd~ms end to end, including decoding and checking every pinned public input. The Task-1 acceptance tests run the same relation natively on this evidence and reject a tampered \textit{extraData}, a tampered log entry, a log that does not replay to the quoted PCR, and an entry outside the golden policy (\texttt{zk/core/tests/attest\_fixture.rs}).
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{A New Trust Boundary for Compliance}
+\textsc{zkNetAudit} transforms compliance from a choice between configuration disclosure and unverifiable self-reporting into a verifiable cryptographic statement. Operators retain ownership of sensitive configurations while producing externally checkable evidence. Trust is not eliminated but relocated to auditable primitives: zkVM soundness (A1), the rule-pack digest ($H(R)$), and the enrolled inventory root ($\rho$), and, for attested (L1) evidence, five further parties: the \textbf{TPM manufacturer's PKI}, which certifies the EK against which each AK is enrolled (A3); the \textbf{Linux kernel's IMA subsystem}, which must measure faithfully; the \textbf{golden-policy authority}, whose $\mathcal{P}_{\text{golden}}$ defines approved software; and the \textbf{NOS vendor}, whose locked SELinux policy is what keeps a root operator from the TPM (A6). Each is narrower than trusting the operator, and each is named in the verifier's pinned inputs or in the enrollment step.
+
+\subsection{Comparison with Trusted Execution Environments}
+\label{sec:tee-compare}
+
+Native execution of the same attested statement is about $\NativeRatio$ times faster (\NativeUs~$\mu$s vs.\ \NativeProvedS~s for \texttt{bbrb}; Table~\ref{tab:native}), confirming TEEs are cheaper to run. As summarized in Table~\ref{tab:tee-concept} (Appendix~\ref{app:extra}), the three paradigms differ fundamentally:
+\textbf{Native Execution} trusts the host OS and operator, offering zero protection against configuration disclosure.
+\textbf{TEE Attestation (SGX/SEV/TDX)} relies on proprietary silicon vendors and centralized attestation PKIs; it protects from untrusted hosts but remains vulnerable to microarchitectural side channels and cannot prevent pre-ingestion exporter compromise.
+\textbf{Trust Root Reconciliation:} Tier L0 evidence is archival and pure math: proofs require zero hardware or PKI trust, remaining verifiable offline indefinitely. Tier L1 attestation introduces operational trust in the device TPM manufacturer PKI (for EK certificates), the Linux kernel IMA measurement subsystem, the authority publishing golden policy $\mathcal{P}_{\text{golden}}$, and the NOS vendor's MAC lock-down. The TPM is not merely a passive root once IMA is in the chain. However, this dependency is substantially narrower than a TEE:
+(1)~heavy configuration parsing and compliance auditing execute off-box in an open-source zkVM whose correctness rests on open mathematics;
+(2)~the device TPM executes no auditing code;
+(3)~in-proof ZK-appraisal hides the device's software inventory and patch level.
+\textsc{zkNetAudit} does \emph{not} eliminate compromised hardware or physical key extraction; its advantage is eliminating cleartext configuration disclosure and software inventory leakage.
+
+\subsection{Ethics and Artifact Availability}
+All configurations are from public datasets or synthetic fixtures. The artifact is available at \url{https://anonymous.4open.science/r/zknetaudit-submission}. Ethics: Appendix~\ref{app:ethics}; artifact details: Appendix~\ref{app:open-science}.
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Configuration Verification:} Batfish~\cite{fogel2015batfish}, Minesweeper~\cite{beckett2017minesweeper}, Plankton~\cite{prabhu2020plankton}, and Tiramisu~\cite{abhashkumar2020tiramisu} advance automated reasoning over routing and data planes but assume auditors hold raw configurations in the clear; \textsc{zkNetAudit} enables verification without disclosure.
+\textbf{Privacy-Preserving Systems:} SPIDeR~\cite{zhao2012spider} and MPC frameworks~\cite{luo2022iveri,daneshamooz2024seagull} address private routing; DECO~\cite{zhang2020deco} proves TLS provenance; ZK middleboxes~\cite{grubbs2022zkmiddleboxes} inspect encrypted traffic. All operate over structured headers; none parse vendor configuration text.
+\textbf{ZK Compliance:} Recent systems apply zero knowledge to SBOMs~\cite{castiglione2026verisbom,sorger2026zksbom}, ML audits~\cite{scaramuzza2025zkmlops}, and logs~\cite{ramanan2025zkstar}, operating over structured records without in-proof CLI parsing.
+\textbf{Remote Attestation:} RATS~\cite{rfc9334}, RFC~9683~\cite{rfc9683}, and property-based attestation~\cite{sadeghi2004pba,chen2006pbaprotocol} standardize software state attestation. \textsc{zkNetAudit} complements these by proving declarative compliance over private vendor CLI.
+
+\section{Limitations}
+\label{sec:limitations}
+
+We acknowledge seven operational and formal limitations:
+(1)~\textbf{C1 vs.\ C2 Boundary:} \textsc{zkNetAudit} proves exported text conforms to specification; it does not bridge the physical gap to runtime forwarding ASICs.
+(2)~\textbf{Export Completeness (A5):} as exposed in our FRRouting probe, export mechanisms can omit active directives.
+(3)~\textbf{Prover Overhead:} proving takes minutes per device---appropriate for recurring audits, but impractical for line-rate monitoring.
+(4)~\textbf{Repeated-Query Composition:} the $\le 1.0$-bit min-entropy leakage bound applies to a single binary threshold evaluation; queries over churning devices accumulate up to $T$ bits across $T$ epochs.
+(5)~\textbf{Vendor Dialect Coverage:} in-proof parsers cover Cisco IOS and Juniper Junos natively; vendor-specific subsystems (e.g., EOS \texttt{management} blocks, PAN-OS XML, FortiOS) require dedicated grammar modules.
+(6)~\textbf{Load-Time vs.\ Runtime Integrity:} IMA certifies what was loaded, not what a running process does. T2 holds against a root operator only while the vendor's MAC policy confines root and cannot be reloaded (A6); a kernel or exporter exploit at runtime is outside what the appraisal can see. IMA also measures each file once per boot, so a repeated execution of an already-measured tool is invisible to the appraisal; the lock, not the log, is what prevents a second policy load.
+(7)~\textbf{Key Custody and Testbed:} our device testbed is a virtual machine with a software TPM (\texttt{swtpm}), so the AK's non-extractability is emulated and the EK-certificate step of enrollment was not exercised; physical tamper resistance and hardware-TPM deployment remain operational assumptions. The Table~\ref{tab:cost} backbone configurations were proved with evidence from a host TPM replaying the testbed's IMA log, since the device's exporter quotes only its own running configuration.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\textsc{zkNetAudit} resolves the fundamental tension between network configuration disclosure and verifiable compliance. By coupling device provenance, in-proof parsing across vendor CLI dialects, Kleene three-valued evidence evaluation, and bounded disclosure policies, operators can prove compliance in minutes while verifiers validate in milliseconds---producing externally verifiable compliance evidence without exposing configuration secrets, subject to the stated provenance, parser fidelity, and runtime-grounding assumptions.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references-submission}
+
+\appendix
+\section{Proofs of Lemmas and Theorems}
+\label{app:proofs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mono}]
+Follows from case analysis over the truth tables of Kleene strong connectives ($\land, \lor, \neg$). Conjunction $\land$ satisfies $\mathrm{True} \land \mathrm{Unknown} = \mathrm{Unknown}$ and $\mathrm{False} \land \mathrm{Unknown} = \mathrm{False}$. Disjunction is dual. Both operations are monotone under the information ordering $\mathrm{Unknown} \sqsubseteq \mathrm{True}$ and $\mathrm{Unknown} \sqsubseteq \mathrm{False}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sound}]
+We prove auditor-semantic and compositional soundness by structural induction over the condition tree of control $c$.
+Base case: Leaf observations satisfy auditor soundness by Definition~\ref{def:leaf-sound} under Assumption A4. If an atomic leaf evaluates to $\mathrm{True}$, configuration $C$ contains an explicit directive satisfying the rule predicate or platform semantics in $R$ deterministically imply it. If $\mathrm{Absent}$ where platform semantics guarantee non-compliance, it evaluates to $\mathrm{False}$. If evidence is absent or ambiguous across firmware trains, it evaluates to $\mathrm{Unknown}$.
+Inductive step: For conjunction $c_1 \land c_2$, the result is $\mathrm{True}$ if and only if both $c_1$ and $c_2$ evaluate to $\mathrm{True}$. By the inductive hypothesis, each sub-condition is satisfied by sufficient evidence in $C$; hence their conjunction is satisfied. If any child evaluates to $\mathrm{Unknown}$ and no child is $\mathrm{False}$, the conjunction evaluates to $\mathrm{Unknown}$. Disjunction follows dually: $\mathrm{True} \lor \mathrm{Unknown} = \mathrm{True}$ (justified because one branch conclusively satisfies compliance regardless of the unknown branch), but $\mathrm{False} \lor \mathrm{Unknown} = \mathrm{Unknown}$.
+Thus, a $\mathrm{Pass}$ verdict is emitted within the proven computation only when the control condition is fully established by the evidence in $C$ under the specified auditor semantics. Ambiguous evidence evaluates to $\mathrm{Needs\_Review}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prov}]
+By assumption A1 (zkVM computational knowledge soundness), acceptance of receipt $\pi$ implies a valid witness $(C, s, \text{quote}_{\text{AK}}, \mathcal{L}_{\text{IMA}}, \mathcal{P}_{\text{golden}})$ satisfying the guest relation except with probability $\le \epsilon_{\text{soundness}}(\lambda)$.
+(1) Quote Verification: The guest asserts $\mathrm{Quote.Vfy}\big(pk_{\text{AK}}, PCR_{10}, q, \text{quote}_{\text{AK}}\big) = 1$: the AK's signature over \texttt{TPMS\_ATTEST} verifies and its $\mathit{extraData}$ equals $q$. Because the AK is a restricted key, the TPM signs a \texttt{TPMS\_ATTEST} only as the output of its own attestation commands, so a verifying signature was produced by the TPM. Under A3, an adversary without $sk_{\text{AK}}$ produces one with probability $\le \epsilon_{\text{EUF-CMA}}(\lambda)$.
+(2) Evidence and Appraisal Binding: $\mathit{com} = \mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C))$ binds $C$, and $q$ binds $(N, t, \mathit{com})$. The guest replays $\mathcal{L}_{\text{IMA}}$ into $PCR_{10}$ and requires its digest to equal the quoted one, and requires $\mathrm{SHA\text{-}256}(\mathcal{P}_{\text{golden}})$ to equal the public $H(\mathcal{P}_{\text{golden}})$. A different log replaying to the same PCR, a different policy with the same digest, or a different $(N, t, \mathit{com})$ or $C$ with the same $q$ each requires a SHA-256 collision, so under A2 these occur with probability $\le 4\epsilon_{\text{CR}}(\lambda)$. The appraisal predicates (i)--(iv) of \S\ref{sec:statement} are then checked over the one log the quote certifies.
+(3) Freshness Binding: $N$ and $t$ enter $q$, which the TPM signed; the verifier checks $N$ against its challenge and $t \in W$ on the journal.
+By the union bound, the probability that an accepted receipt violates properties 1--3 is $\le \epsilon_{\text{soundness}}(\lambda) + \epsilon_{\text{EUF-CMA}}(\lambda) + 4\epsilon_{\text{CR}}(\lambda) \le \mathsf{negl}(\lambda)$. That no one but the exporter could have obtained the quote is not a cryptographic property: it follows from the appraised MAC state together with A6. Grounding $C$ in runtime ASICs remains an operational assumption (C2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fleet}]
+Acceptance of the recursive fleet receipt implies valid execution of the aggregator over member receipts $\Pi = \{\pi_1, \dots, \pi_m\}$.
+(1) Canonical Ordering and Duplicates: The aggregator verifies strictly ascending attestation keys $pk_{\text{AK},1} < \dots < pk_{\text{AK},m}$. This enforces a canonical order and precludes duplicate keys.
+(2) Cardinality Check: The aggregator verifies that the number of member receipts $m$ equals public fleet cardinality $k$.
+(3) Parameter Pinning: The aggregator requires every member journal to carry the fleet's $H(R)$, $H(\mathcal{P}_{\text{golden}})$ and $D$, and $t_i \in W$; a member proved under any other value is rejected, so no member is held to a weaker standard.
+(4) Merkle Commitment Recomputation: The aggregator computes $\rho' = \mathrm{MerkleRoot}(\mathrm{SHA\text{-}256}(\mathrm{Dom}_{\text{leaf}} \| pk_{\text{AK},1}), \dots)$ using domain-separated leaf and node hashes and asserts $\rho' = \rho$.
+(5) Collision Resistance Reduction: Suppose an adversary omits an enrolled device $pk^* \in S$ and presents an alternate sequence $S' \neq S$ of length $k$, or substitutes an unenrolled key. To produce an accepted receipt, the adversary must find a Merkle tree over sequence $S'$ whose root equals $\rho = \mathrm{MerkleRoot}(S)$. In a binary Merkle tree of depth $\lceil \log_2 k \rceil$, this requires finding a collision in $\mathrm{SHA\text{-}256}$ at some internal node. Under A2, this occurs with probability $\le \mathsf{negl}(\lambda)$. Therefore, $\Pi$ covers the committed enrolled inventory $S$ exactly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conf}]
+The verifier's complete view is $\mathsf{View}_{\mathcal{V}} = (\pi, H(R), H(\mathcal{P}_{\text{golden}}), \mathit{com}, pk_{\text{AK}}, N, t, D, \mathit{out})$.
+We construct a PPT simulator $\mathcal{S}$ that simulates $\mathsf{View}_{\mathcal{V}}$ given public parameters and authorized output $\mathit{out}$:
+(1) \emph{zkVM Proof Simulation:} By assumption A1, for STARK receipts (under randomized execution trace polynomial blinding~\cite{bensasson2018stark,risc0}) or optional Groth16 wrappers (under an honest CRS simulator), there exists a PPT simulator $\mathcal{S}_{\text{zkVM}}$ that outputs a simulated proof $\pi^*$ computationally indistinguishable from a real proof given public statement $(H(R), H(\mathcal{P}_{\text{golden}}), \mathit{com}, pk_{\text{AK}}, N, t, D, \mathit{out})$.
+(2) \emph{Commitment Hiding:} In the public journal, $\mathit{com} = \mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C))$ is hiding: uniform salt $s \leftarrow \{0,1\}^{256}$ provides 256 bits of min-entropy. Under A2 (random oracle model for SHA-256), the probability that an adversary distinguishes $\mathit{com}$ without querying the oracle at $\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C)$ is $\le q_H / 2^{256} \le \mathsf{negl}(\lambda)$.
+(3) \emph{In-Proof Appraisal Secrecy:} Crucially, TPM quote verification and IMA event log appraisal execute inside the zkVM relation. The raw IMA log $\mathcal{L}_{\text{IMA}}$, executed binary paths, hash values, patch levels, and TPMS\_ATTEST metadata (\texttt{clockInfo}, \texttt{firmwareVersion}) are private witness variables, never emitted in the journal or revealed in $\mathsf{View}_{\mathcal{V}}$. Qualifying data $q$ binds salted commitment $\mathit{com}$ rather than raw $\mathrm{SHA\text{-}256}(C)$, revealing zero bits regarding $C$.
+Therefore, $\mathcal{S}$ outputs $\mathsf{View}^* = (\pi^*, H(R), H(\mathcal{P}_{\text{golden}}), \mathit{com}, pk_{\text{AK}}, N, t, D, \mathit{out})$ computationally indistinguishable from $\mathsf{View}_{\mathcal{V}}$. The verifier learns no information regarding private witness $(C, s, \text{quote}_{\text{AK}}, \mathcal{L}_{\text{IMA}}, \mathcal{P}_{\text{golden}})$ beyond $\mathit{out}$.
+\end{proof}
+
+\section{Open Science}
+\label{app:open-science}
+
+In compliance with the USENIX Security Open Science policy, all artifacts, scripts, and evaluation data required to reproduce the findings, tables, and figures in this paper are made available:
+\begin{itemize}
+\item \textbf{Artifact Availability \& Access:} The complete source code, verification toolchain, and reproduction harnesses are archived in an anonymous repository for double-blind review at \url{https://anonymous.4open.science/r/zknetaudit-submission}.
+\item \textbf{Public Datasets Available:} All \FidelityConfigs{} evaluated configurations are included directly in the artifact: \CorpusIosProd{} Stanford backbone Cisco IOS configurations~\cite{kazemian2012hsa}, \CorpusJunosProd{} Internet2 backbone Juniper Junos configurations~\cite{birkner2020config2spec}, \CorpusFix{} complete network test fixtures, \CorpusFrag{} syntactic fragments, \CorpusFuzz{} adversarial fuzzed configurations, and \CorpusMut{} targeted security mutants.
+\item \textbf{Device Testbed:} \texttt{nos/vm/} builds the attestation testbed without root privileges: QEMU and \texttt{swtpm} are unpacked from distribution packages, and the Fedora Cloud image is fetched and checksum-verified. It then provisions IMA, the SELinux exporter module and lock, and AK enrollment, and runs the end-to-end and attack experiments.
+\item \textbf{Hardware Requirements:} Reproduction requires a commodity 64-bit x86 CPU with at least 8 cores and 12~GB RAM running Linux or WSL2 (Ubuntu 22.04+). The experimental results reported in this paper were obtained on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WSL2 Linux). No discrete GPU, hardware TPM chip, or KVM access is required (the testbed VM runs under software emulation).
+\item \textbf{Expected Runtime:} \texttt{run\_all.sh} regenerates every result file, table, figure and number in this paper, and the paper itself. From a clean copy of the artifact on the machine above (Rust build from scratch; the RISC Zero toolchain, the unpacked QEMU/swtpm/FRRouting packages, the Fedora image and the Python environment reused) it took \RunAllTotal{} (\RunAllBreakdown).
+\item \textbf{Artifact Limitations:} The artifact proves on host CPUs without GPU acceleration. Wall-clock proving times vary with CPU scheduling and thermal state (the attested proof of \S\ref{sec:tpm-eval}: $\pm$\EtoEProveSD~s over \EtoEProveRuns{} runs); guest cycle counts are deterministic. The native baseline measures the execution floor rather than hardware enclave execution overhead.
+\end{itemize}
+
+\section{Ethical Considerations}
+\label{app:ethics}
+
+This research evaluates compliance auditing techniques for computer networks and addresses the following ethical dimensions:
+\begin{itemize}
+\item \textbf{Network Configuration Confidentiality:} Operational router configurations contain high-value security secrets, including cryptographic password hashes, SNMP community strings, internal network topology, and access control lists. Handing over cleartext configuration files creates severe reconnaissance risks. To ensure no production secrets were exposed during research, our empirical evaluation used exclusively publicly archived academic research datasets (Stanford HSA and Internet2 Config2Spec) and synthetic lab configurations. No private, client, or unauthorized enterprise configurations were collected or processed.
+\item \textbf{Use of Real-Device Testing:} Behavioral probing and attestation experiments were performed exclusively on local, isolated instances of an open-source network operating system (FRRouting), on the loopback interface and inside a local virtual machine. No live operational networks, production traffic, or third-party devices were probed, ensuring zero operational disruption.
+\item \textbf{Responsible Disclosure:} The logging-event defect discovered during testing occurred in the authors' offline, internally developed reference tool and did not affect third-party or production network software. No undisclosed vulnerabilities in commercial networking software or vendor operating systems were discovered during this investigation.
+\item \textbf{Security Risks of Artifact Release:} The \MutantsTotal{} mutation test cases and adversarial fuzzer scripts modify configuration syntax to verify auditor sensitivity. The attack tests of \S\ref{sec:eval-attacks} run only against the artifact's own testbed VM and use standard TPM and SELinux tooling. None of these contain exploit payloads or weaponized tools, and none pose a risk to deployed networks.
+\item \textbf{Licensing:} The artifact contains only open-source software and public datasets; no proprietary vendor images are used or required.
+\end{itemize}
+
+\section{Supporting Measurements and Extended Traces}
+\label{app:extra}
+\label{app:device-probes}
+
+\input{tables/tab-leak-priors}
+\input{tables/fig-cost}
+\input{tables/tab-native}
+\input{figs/tab-tee-concept}
+\input{tables/tab-device-full}
+
+\end{document}

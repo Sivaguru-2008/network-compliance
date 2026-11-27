@@ -1,0 +1,17 @@
+[Unit]
+Description=zkNetAudit: relabel the TPM for the exporter, then lock SELinux policy
+# After this unit, no one -- root included -- can load a policy, change a
+# boolean or leave enforcing mode until the next reboot (secure_mode_policyload).
+# The kernel measures the resulting policy state into IMA; the golden policy
+# names exactly that state, and the in-proof appraisal rejects any later load.
+After=systemd-udev-settle.service frr.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/sbin/restorecon -F /dev/tpm0 /dev/tpmrm0
+ExecStart=/usr/sbin/setsebool secure_mode_policyload on
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

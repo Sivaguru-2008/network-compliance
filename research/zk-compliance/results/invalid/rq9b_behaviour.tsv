@@ -1,0 +1,11 @@
+scenario	control	probe	observed	compliant_behaviour
+credentials_hashed	CIS-IOS-1.4.1-1.4.2	the device's own config, credentials stored as	plaintext-absent	must not be plaintext
+telnet_on	CIS-IOS-1.2.2	device listening on the telnet port (23)	yes	cleartext management must not be reachable
+telnet_off	CIS-IOS-1.2.2	device listening on the telnet port (23)	no	cleartext management must not be reachable
+http_on	CIS-IOS-2.1-HTTP-SERVER	device listening on an HTTP management port (80/443)	yes/no	the HTTP management plane must be off
+http_off	CIS-IOS-2.1-HTTP-SERVER	device listening on an HTTP management port (80/443)	no/no	the HTTP management plane must be off
+snmp_default	CIS-IOS-1.5.2-1.5.3	default community query (snmpget -c public)	community active	a default community must not be reachable
+snmp_none	CIS-IOS-1.5.2-1.5.3	default community query (snmpget -c public)	request timeout	a default community must not be reachable
+banner_on	CIS-IOS-1.6-LOGIN-BANNER	banner the device reports it will show	banner-shown	a notice must be shown
+logging_ntp	CIS-IOS-2.2.2-2.2.4	bytes the device sent to the configured syslog host	142	the device must write to its log destination
+logging_ntp	CIS-IOS-2.3-NTP-CONFIGURED	device has an NTP association for the configured server	1	time must be synchronised from the configured source

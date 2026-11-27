@@ -1,0 +1,36 @@
+{
+ "leaf_format": "SHA-256(Dom_leaf || pk_AK), Dom_leaf = zkNetAudit/fleet-leaf/v2",
+ "member_evidence": "host swtpm replaying the testbed VM IMA log (nos/vm/bench_evidence.sh)",
+ "rows": [
+  {
+   "devices": "2",
+   "member_segments": "5",
+   "prove_s": "161.79",
+   "verify_ms": "12.0",
+   "seal_bytes": "222668",
+   "fleet_segments": "1",
+   "fleet_cycles": "131072",
+   "satisfied": "satisfied"
+  },
+  {
+   "devices": "4",
+   "member_segments": "11",
+   "prove_s": "368.20",
+   "verify_ms": "11.9",
+   "seal_bytes": "222668",
+   "fleet_segments": "1",
+   "fleet_cycles": "262144",
+   "satisfied": "satisfied"
+  },
+  {
+   "devices": "8",
+   "member_segments": "23",
+   "prove_s": "648.70",
+   "verify_ms": "12.8",
+   "seal_bytes": "222668",
+   "fleet_segments": "1",
+   "fleet_cycles": "262144",
+   "satisfied": "satisfied"
+  }
+ ]
+}

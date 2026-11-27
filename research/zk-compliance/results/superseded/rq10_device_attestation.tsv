@@ -1,0 +1,14 @@
+check	result	expected
+enrolled TPM key, own nonce, fresh, required policy	accepted	accepted
+a different device key	refused	refused
+a nonce the verifier did not issue	refused	refused
+a one-second freshness window	refused	refused
+a policy the verifier did not require	refused	refused
+
+device key (TPM, SEC1)	04fa1cb5b9d871ee67008f1f9d30e43aa0b52f976f9410b7afd046d8a045e8540ea20a4f17d09d613e8fb0a6f2c2ddd7b88dcc59bf264dbf18805941ecc15d881a
+config captured from the device	307 bytes, 26 lines
+segments	1 (po2 20)
+cycles	total 524288  user 357674  paging 85898
+prove	time        77.69 s
+verify	time       23.0 ms
+seal	size         267880 bytes; receipt 269562 bytes

@@ -1,0 +1,37 @@
+{
+ "receipt_kind": "composite",
+ "policy": "full",
+ "po2": 19,
+ "runs_per_cell": 1,
+ "L1_evidence": "host swtpm replaying the testbed VM's IMA log (nos/vm/bench_evidence.sh)",
+ "rows": [
+  {
+   "config": "bbrb",
+   "vendor": "IOS",
+   "mode": "L0",
+   "bytes": 8397,
+   "segments": 2,
+   "total_cycles": 786432,
+   "user_cycles": 509457,
+   "prove_s": 199.62,
+   "verify_ms": 43.8,
+   "seal_bytes": 523536,
+   "peak_rss_mib": 4729,
+   "failed": false
+  },
+  {
+   "config": "bbrb",
+   "vendor": "IOS",
+   "mode": "L1",
+   "bytes": 8397,
+   "segments": 5,
+   "total_cycles": 2621440,
+   "user_cycles": 1810909,
+   "prove_s": 672.72,
+   "verify_ms": 120.0,
+   "seal_bytes": 1339400,
+   "peak_rss_mib": 4721,
+   "failed": false
+  }
+ ]
+}

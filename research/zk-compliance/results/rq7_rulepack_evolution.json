@@ -1,0 +1,58 @@
+{
+  "platform": "cisco_ios",
+  "revision": [
+    "tightened CIS-IOS-1.2.9: idle timeout <= 600 s -> <= 300 s",
+    "tightened CIS-IOS-1.1-PASSWORD-MIN-LENGTH: >= 8 -> >= 12",
+    "added CIS-IOS-2.2.5-REMOTE-SYSLOG-REQUIRED (logging_hosts is_not_empty)"
+  ],
+  "rules_before": 13,
+  "rules_after": 14,
+  "rulepack_sha256_before": "598e797708dd103e6d6c3f1ae2d61bb603b5a78a34a067bcea64ace6e3736b00",
+  "rulepack_sha256_after": "1454b1a5ca500f2e4a986af6493405506e5679d6a6321ab4dd35f568852ca8d5",
+  "out_of_vocabulary_revision": {
+    "rule": "CIS-IOS-1.4.3-NO-REVERSIBLE-ENABLE",
+    "field": "enable_password_present",
+    "canonical_json_sha256": "5ebbc751c69c49a6971c5ec54ecbad4441b43656ee6c7aa48b0ba58fdf3f6cc9",
+    "note": "the reference auditor evaluates this field; the zkVM guest's baseline model does not carry it, so the guest refuses and no proof exists"
+  },
+  "configs": 16,
+  "verdicts_before": 208,
+  "verdicts_changed": 16,
+  "churn_by_rule": {
+    "CIS-IOS-2.2.5-REMOTE-SYSLOG-REQUIRED": {
+      "- -> FAIL": 16
+    }
+  },
+  "changed_per_config": {
+    "bbra_rtr.cfg": 1,
+    "bbrb_rtr.cfg": 1,
+    "boza_rtr.cfg": 1,
+    "bozb_rtr.cfg": 1,
+    "coza_rtr.cfg": 1,
+    "cozb_rtr.cfg": 1,
+    "goza_rtr.cfg": 1,
+    "gozb_rtr.cfg": 1,
+    "poza_rtr.cfg": 1,
+    "pozb_rtr.cfg": 1,
+    "roza_rtr.cfg": 1,
+    "rozb_rtr.cfg": 1,
+    "soza_rtr.cfg": 1,
+    "sozb_rtr.cfg": 1,
+    "yoza_rtr.cfg": 1,
+    "yozb_rtr.cfg": 1
+  },
+  "test_corpus": {
+    "configs": 811,
+    "verdicts_before": 10543,
+    "verdicts_changed": 812,
+    "churn_by_rule": {
+      "CIS-IOS-1.2.9": {
+        "PASS -> FAIL": 1
+      },
+      "CIS-IOS-2.2.5-REMOTE-SYSLOG-REQUIRED": {
+        "- -> FAIL": 787,
+        "- -> PASS": 24
+      }
+    }
+  }
+}

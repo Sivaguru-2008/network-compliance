@@ -1,0 +1,70 @@
+{
+  "unseen_paloalto_panos.conf": {
+    "file": "unseen_paloalto_panos.conf",
+    "job_id": "8374cc58d9d343918678fceaf56005a2",
+    "ui_hostname": "PA-5220-DC1",
+    "ui_vendor": "paloalto_panos",
+    "ui_version": "\u2014",
+    "ui_status": "audited",
+    "counts": {
+      "CONTROLS": "13",
+      "PASS": "5",
+      "FAIL": "3",
+      "NEEDS REVIEW": "5"
+    },
+    "findings_count": 13,
+    "evidence_present": true,
+    "remediation_present": true
+  },
+  "unseen_aws_sg.conf": {
+    "file": "unseen_aws_sg.conf",
+    "job_id": "77f2968566474018b38160e8364f7b39",
+    "ui_hostname": "prod-dmz-web-sg",
+    "ui_vendor": "aws_cloud_firewall",
+    "ui_version": "\u2014",
+    "ui_status": "audited",
+    "counts": {
+      "CONTROLS": "13",
+      "PASS": "4",
+      "FAIL": "1",
+      "NEEDS REVIEW": "8"
+    },
+    "findings_count": 13,
+    "evidence_present": true,
+    "remediation_present": true
+  },
+  "unseen_sophos_xgs.conf": {
+    "file": "unseen_sophos_xgs.conf",
+    "job_id": "f194a9a421fa439aa67b3fa29933f3a5",
+    "ui_hostname": "unseen_sophos_xgs.conf",
+    "ui_vendor": "sophos_sfos",
+    "ui_version": "SFOS 19.5.1 MR-1-Build278",
+    "ui_status": "audited",
+    "counts": {
+      "CONTROLS": "13",
+      "PASS": "0",
+      "FAIL": "0",
+      "NEEDS REVIEW": "13"
+    },
+    "findings_count": 13,
+    "evidence_present": true,
+    "remediation_present": true
+  },
+  "unseen_neg_d_malformed.conf": {
+    "file": "unseen_neg_d_malformed.conf",
+    "job_id": "5449dd9b67104265bc1a80b9ea4f89b3",
+    "ui_hostname": "unseen_neg_d_malformed.conf",
+    "ui_vendor": "unknown",
+    "ui_version": "\u2014",
+    "ui_status": "parse error\nThe hybrid parser needs a deterministic parse\u2026",
+    "counts": {
+      "CONTROLS": "0",
+      "PASS": "0",
+      "FAIL": "0",
+      "NEEDS REVIEW": "0"
+    },
+    "findings_count": 0,
+    "evidence_present": false,
+    "remediation_present": false
+  }
+}

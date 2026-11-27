@@ -1,0 +1,23 @@
+% Leakage under the correlated template prior family and its two limits.
+% Source: results/rq3_leakage_priors.md (exact enumeration over all 3^13 vectors).
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Prior & $H(V)$ & \textsc{full} & \textsc{counts} & \textsc{thr.} & attack, \textsc{counts} \\
+\midrule
+template $\varepsilon = 0.02$ & 5.60 & 5.60 & 4.00 & 0.000 & 1.11 \\
+template $\varepsilon = 0.05$ & 7.75 & 7.75 & 4.39 & 0.000 & 0.90 \\
+template $\varepsilon = 0.10$ & 10.56 & 10.56 & 4.70 & 0.000 & 0.59 \\
+template $\varepsilon = 0.25$ & 16.08 & 16.08 & 5.09 & 0.001 & 0.15 \\
+independent & 10.64 & 10.64 & 4.30 & 0.000 & 0.62 \\
+uniform & 20.61 & 20.61 & 5.39 & 0.001 & 0.11 \\
+\bottomrule
+\end{tabular}
+\caption{Shannon leakage in bits under a correlated template prior and its two limits, by exact
+enumeration over all $3^{13} = 1{,}594{,}323$ verdict vectors. The ordering
+\textsc{full} $\gg$ \textsc{counts} $\gg$ \textsc{threshold} is stable across every prior we can
+construct; attack leakage for \textsc{threshold} is zero under all of them.}
+\label{tab:leak-priors}
+\end{table}

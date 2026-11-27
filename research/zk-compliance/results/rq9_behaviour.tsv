@@ -1,0 +1,15 @@
+scenario	control	probe	observed	compliant_behaviour
+idle_timeout_5s	CIS-IOS-1.2.9	seconds until the device closed an idle session (cap 20)	4.5	a session must be closed: compliant if < 20
+idle_timeout_never	CIS-IOS-1.2.9	seconds until the device closed an idle session (cap 20)	20.0	a session must be closed: non-compliant if it reaches the 20 s cap
+mgmt_acl_on	CIS-IOS-1.2-VTY-ACCESS-CLASS	session from a permitted source (127.0.0.1)	admitted	must be admitted
+mgmt_acl_on	CIS-IOS-1.2-VTY-ACCESS-CLASS	session from a source outside the ACL (127.0.0.2)	refused	must be refused
+mgmt_acl_off	CIS-IOS-1.2-VTY-ACCESS-CLASS	session from a source outside any ACL (127.0.0.2)	admitted	would be refused on a compliant device
+mgmt_acl_on	CIS-IOS-1.4.1-1.4.2	the device's own config, credentials stored as	plaintext-absent	must not be plaintext
+credentials_plain	CIS-IOS-1.4.1-1.4.2	the device's own config, credentials stored as	plaintext-present	must not be plaintext
+banner_on	CIS-IOS-1.6-LOGIN-BANNER	banner displayed before the login prompt	banner-shown	a notice must be shown
+banner_on	CIS-IOS-1.2.2	management session read off a raw TCP socket	plaintext-readable	management transport must not be cleartext
+banner_off	CIS-IOS-1.6-LOGIN-BANNER	banner displayed before the login prompt	no-banner	a notice must be shown
+banner_off	CIS-IOS-2.2.2-2.2.4	device log destination after a command	grew	the device must write to a log destination
+banner_off	EXPORT-COMPLETENESS	log destination in the device's own show running-config	absent	not a compliance judgement: this tests assumption A5
+banner_off	CIS-IOS-1.5.2-1.5.3	every socket the device process listens on	tcp:127.0.0.1:2605 	no SNMP agent (161)
+banner_off	CIS-IOS-2.1-HTTP-SERVER	every socket the device process listens on	tcp:127.0.0.1:2605 	no HTTP management server (80/443)

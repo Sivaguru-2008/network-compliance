@@ -1,0 +1,9 @@
+check	result	expected
+R_t receipt, verifier pins H(R_t)	accepted	accepted
+R_t receipt, verifier pins H(R_t+1)	refused	refused
+R_t+1 receipt, verifier pins H(R_t+1)	accepted	accepted
+R_t+1 receipt, verifier pins H(R_t)	refused	refused
+
+pack	rules	segments	total_cycles	prove_s	verify_ms	seal_bytes
+rt	13	2	786432	213.56	52.0	523536
+rt1	14	2	786432	205.40	48.7	523536

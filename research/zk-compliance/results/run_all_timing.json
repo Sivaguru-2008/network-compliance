@@ -1,0 +1,141 @@
+{
+ "steps": [
+  {
+   "step": "build",
+   "seconds": 35,
+   "exit": 0
+  },
+  {
+   "step": "vm_create",
+   "seconds": 35,
+   "exit": 0
+  },
+  {
+   "step": "vm_provision",
+   "seconds": 120,
+   "exit": 0
+  },
+  {
+   "step": "vm_reference",
+   "seconds": 25,
+   "exit": 0
+  },
+  {
+   "step": "e2e_attestation",
+   "seconds": 1080,
+   "exit": 0
+  },
+  {
+   "step": "attacks",
+   "seconds": 145,
+   "exit": 0
+  },
+  {
+   "step": "vm_stop",
+   "seconds": 5,
+   "exit": 0
+  },
+  {
+   "step": "verifier_checks",
+   "seconds": 5,
+   "exit": 0
+  },
+  {
+   "step": "suite",
+   "seconds": 80,
+   "exit": 0
+  },
+  {
+   "step": "mutation_ios",
+   "seconds": 28,
+   "exit": 0
+  },
+  {
+   "step": "mutation_junos",
+   "seconds": 25,
+   "exit": 0
+  },
+  {
+   "step": "oracle",
+   "seconds": 20,
+   "exit": 0
+  },
+  {
+   "step": "oracle_logging",
+   "seconds": 8,
+   "exit": 0
+  },
+  {
+   "step": "probes",
+   "seconds": 35,
+   "exit": 0
+  },
+  {
+   "step": "probes_join",
+   "seconds": 8,
+   "exit": 0
+  },
+  {
+   "step": "leakage",
+   "seconds": 12,
+   "exit": 0
+  },
+  {
+   "step": "leakage_priors",
+   "seconds": 18,
+   "exit": 0
+  },
+  {
+   "step": "leakage_sequence",
+   "seconds": 25,
+   "exit": 0
+  },
+  {
+   "step": "expanded_eval",
+   "seconds": 12,
+   "exit": 0
+  },
+  {
+   "step": "expanded_cycles",
+   "seconds": 45,
+   "exit": 0
+  },
+  {
+   "step": "second_pack",
+   "seconds": 50,
+   "exit": 0
+  },
+  {
+   "step": "pack_evolution",
+   "seconds": 12,
+   "exit": 0
+  },
+  {
+   "step": "pack_reproving",
+   "seconds": 55,
+   "exit": 0
+  },
+  {
+   "step": "table6",
+   "seconds": 7436,
+   "exit": 0
+  },
+  {
+   "step": "native",
+   "seconds": 7,
+   "exit": 0
+  },
+  {
+   "step": "fleet_scaling",
+   "seconds": 4673,
+   "exit": 0
+  },
+  {
+   "step": "fleet_tests",
+   "seconds": 1000,
+   "exit": 0
+  }
+ ],
+ "total_seconds": 15004,
+ "failed": []
+}

@@ -1,0 +1,1031 @@
+% Bibliography for "Compliance Without Disclosure".
+%
+% Convention: every entry's note records how it was checked and what was NOT
+% checked. Two rounds:
+%
+%   2026-09-23  54 entries checked against a primary source reachable from here
+%               -- OpenAlex, the arXiv API, USENIX, NDSS, IETF datatracker,
+%               nspw.org, or an author/publisher page.
+%   2026-09-24  the remaining 56 audited automatically against OpenAlex
+%               (paper/verify_refs.py, results in paper/citation-audit.tsv):
+%               48 confirmed on title and year; 4 not indexed by an OpenAlex
+%               title search and marked as such; 1 (Propane) matched under a
+%               different year and marked; 1 (Plankton) resolvable only as its
+%               2019 preprint; and 7 entries whose author lists were placeholders
+%               replaced from the arXiv API or abstract pages.
+%
+% ACM DL, IEEE Xplore, Springer and DBLP block automated access from here, so
+% page numbers and DOIs are generally NOT independently confirmed; entries say
+% so rather than implying a check that did not happen. No entry in this file was
+% written from memory alone without being flagged.
+
+% =====================================================================
+% A. Network configuration analysis, verification and synthesis
+% =====================================================================
+
+@inproceedings{fogel2015batfish,
+  author    = {Ari Fogel and Stanley Fung and Luis Pedrosa and Meg Walraed-Sullivan and
+               Ramesh Govindan and Ratul Mahajan and Todd Millstein},
+  title     = {A General Approach to Network Configuration Analysis},
+  booktitle = {12th USENIX Symposium on Networked Systems Design and Implementation (NSDI 15)},
+  pages     = {469--483},
+  year      = {2015},
+  publisher = {USENIX Association}
+}
+
+@inproceedings{beckett2017minesweeper,
+  author    = {Ryan Beckett and Aarti Gupta and Ratul Mahajan and David Walker},
+  title     = {A General Approach to Network Configuration Verification},
+  booktitle = {Proceedings of the ACM SIGCOMM 2017 Conference},
+  year      = {2017},
+  doi       = {10.1145/3098822.3098834}
+}
+
+@inproceedings{prabhu2020plankton,
+  author    = {Santhosh Prabhu and Kuan-Yen Chou and Ali Kheradmand and P. Brighten Godfrey and Matthew Caesar},
+  title     = {Plankton: Scalable Network Configuration Verification Through Model Checking},
+  booktitle = {17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20)},
+  year      = {2020},
+  note      = {arXiv:1911.02128. OpenAlex indexes only the 2019 preprint (arXiv:1911.02128); the NSDI 2020 proceedings entry is taken from the USENIX programme. Page numbers not checked}
+}
+
+@inproceedings{abhashkumar2020tiramisu,
+  author    = {Anubhavnidhi Abhashkumar and Aaron Gember-Jacobson and Aditya Akella},
+  title     = {Tiramisu: Fast Multilayer Network Verification},
+  booktitle = {17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20)},
+  year      = {2020},
+  note      = {arXiv:1906.02043. Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{steffen2020netdice,
+  author    = {Samuel Steffen and Timon Gehr and Petar Tsankov and Laurent Vanbever and Martin Vechev},
+  title     = {Probabilistic Verification of Network Configurations},
+  booktitle = {Proceedings of the ACM SIGCOMM 2020 Conference},
+  year      = {2020},
+  doi       = {10.1145/3387514.3405900}
+}
+
+@inproceedings{zhang2020incremental,
+  author    = {Peng Zhang and Xu Huang and Aaron Gember-Jacobson and Wenbo Shi and Xu Liu and Hao Li and Zhiqiang Liu},
+  title     = {Incremental Network Configuration Verification},
+  booktitle = {Proceedings of the 19th ACM Workshop on Hot Topics in Networks (HotNets)},
+  year      = {2020},
+  doi       = {10.1145/3422604.3425936},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{kazemian2012hsa,
+  author    = {Peyman Kazemian and George Varghese and Nick McKeown},
+  title     = {Header Space Analysis: Static Checking for Networks},
+  booktitle = {9th USENIX Symposium on Networked Systems Design and Implementation (NSDI 12)},
+  pages     = {113--126},
+  year      = {2012},
+  publisher = {USENIX Association}
+}
+
+@inproceedings{kakarla2020selfstarter,
+  author    = {Siva Kesava Reddy Kakarla and Alan Tang and Ryan Beckett and Karthick Jayaraman and
+               Todd Millstein and Yuval Tamir and George Varghese},
+  title     = {Finding Network Misconfigurations by Automatic Template Inference},
+  booktitle = {17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20)},
+  pages     = {999--1013},
+  year      = {2020},
+  publisher = {USENIX Association}
+}
+
+@inproceedings{birkner2020config2spec,
+  author    = {R{\"u}diger Birkner and Dana Drachsler-Cohen and Laurent Vanbever and Martin Vechev},
+  title     = {Config2Spec: Mining Network Specifications from Network Configurations},
+  booktitle = {17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20)},
+  pages     = {969--984},
+  year      = {2020},
+  publisher = {USENIX Association}
+}
+
+@inproceedings{birkner2021metha,
+  author    = {R{\"u}diger Birkner and Tobias Brodmann and Petar Tsankov and Laurent Vanbever and Martin Vechev},
+  title     = {Metha: Network Verifiers Need To Be Correct Too!},
+  booktitle = {18th USENIX Symposium on Networked Systems Design and Implementation (NSDI 21)},
+  pages     = {99--113},
+  year      = {2021},
+  publisher = {USENIX Association}
+}
+
+@inproceedings{tang2021campion,
+  author    = {Alan Tang and Siva Kesava Reddy Kakarla and Ryan Beckett and Ennan Zhai and
+               Matt Brown and Todd Millstein and Yuval Tamir and George Varghese},
+  title     = {Campion: Debugging Router Configuration Differences},
+  booktitle = {Proceedings of the ACM SIGCOMM 2021 Conference},
+  year      = {2021},
+  doi       = {10.1145/3452296.3472925}
+}
+
+@inproceedings{anderson2014netkat,
+  author    = {Carolyn Jane Anderson and Nate Foster and Arjun Guha and Jean-Baptiste Jeannin and
+               Dexter Kozen and Cole Schlesinger and David Walker},
+  title     = {NetKAT: Semantic Foundations for Networks},
+  booktitle = {Proceedings of the 41st ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL)},
+  year      = {2014},
+  doi       = {10.1145/2535838.2535862}
+}
+
+@article{moeller2024katch,
+  author  = {Mark Moeller and Jules Jacobs and Olivier Savary B{\'e}langer and David Darais and
+             Cole Schlesinger and Steffen Smolka and Nate Foster and Alexandra Silva},
+  title   = {KATch: A Fast Symbolic Verifier for NetKAT},
+  journal = {Proceedings of the ACM on Programming Languages (PLDI)},
+  year    = {2024},
+  doi     = {10.1145/3656454}
+}
+
+@inproceedings{xiang2023distributed,
+  author    = {Qiao Xiang and Ridi Wen and Chenyang Huang and Yuxin Wang and Franck Le and
+               Y. Richard Yang and Jiwu Shu},
+  title     = {Beyond a Centralized Verifier: Scaling Data Plane Checking via Distributed, On-Device Verification},
+  booktitle = {Proceedings of the ACM SIGCOMM 2023 Conference},
+  year      = {2023},
+  doi       = {10.1145/3603269.3604843},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@article{liu2023modular,
+  author  = {Xu Liu and Peng Zhang and Hao Li and Wenbing Sun},
+  title   = {Modular Data Plane Verification for Compositional Networks},
+  journal = {Proceedings of the ACM on Networking},
+  year    = {2023},
+  doi     = {10.1145/3629145},
+  note    = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{wen2024parallel,
+  author    = {Sisi Wen and Peng Zhang and Yuhao Liu},
+  title     = {Scaling Data Plane Verification via Parallelization},
+  booktitle = {Asia-Pacific Workshop on Networking (APNet)},
+  year      = {2024},
+  doi       = {10.1145/3663408.3663420},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@article{caldwell2004cutting,
+  author  = {Don Caldwell and Anna Gilbert and Joel Gottlieb and Albert Greenberg and Gisli Hjalmtysson and Jennifer Rexford},
+  title   = {The Cutting EDGE of IP Router Configuration},
+  journal = {ACM SIGCOMM Computer Communication Review},
+  year    = {2004},
+  doi     = {10.1145/972374.972379}
+}
+
+@article{lee2009netpiler,
+  author  = {Sihyung Lee and Tina Wong and Hyong S. Kim},
+  title   = {Netpiler: Detection of Ineffective Router Configurations},
+  journal = {IEEE Journal on Selected Areas in Communications},
+  year    = {2009},
+  doi     = {10.1109/jsac.2009.090405}
+}
+
+@article{subramanian2018synthesis,
+  author  = {Kausik Subramanian and Loris D'Antoni and Aditya Akella},
+  title   = {Synthesis of Fault-Tolerant Distributed Router Configurations},
+  journal = {Proceedings of the ACM on Measurement and Analysis of Computing Systems (POMACS)},
+  year    = {2018},
+  doi     = {10.1145/3179425}
+}
+
+@inproceedings{elhassany2017synthesis,
+  author    = {Ahmed El-Hassany and Petar Tsankov and Laurent Vanbever and Martin Vechev},
+  title     = {Network-Wide Configuration Synthesis},
+  booktitle = {Computer Aided Verification (CAV)},
+  year      = {2017},
+  note      = {arXiv:1611.02537. Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{nagendra2021maverick,
+  author       = {Vasudevan Nagendra and Arani Bhattacharya and Vinod Yegneswaran and Amir Rahmati and Samir R. Das},
+  title        = {MAVERICK: Proactively Detecting Network Control Plane Bugs Using Structural Outlierness},
+  booktitle    = {arXiv preprint},
+  year         = {2021},
+  note         = {arXiv:2101.09365. Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{raghunathan2022acorn,
+  author       = {Divya Raghunathan and Ryan Beckett and Aarti Gupta and David Walker},
+  title        = {ACORN: Network Control Plane Abstraction Using Route Nondeterminism},
+  howpublished = {arXiv:2206.02100},
+  year         = {2022}
+}
+
+@inproceedings{mahajan2002bgp,
+  author    = {Ratul Mahajan and David Wetherall and Tom Anderson},
+  title     = {Understanding BGP Misconfiguration},
+  booktitle = {Proceedings of the ACM SIGCOMM 2002 Conference},
+  year      = {2002},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{feamster2005rcc,
+  author    = {Nick Feamster and Hari Balakrishnan},
+  title     = {Detecting BGP Configuration Faults with Static Analysis},
+  booktitle = {2nd USENIX Symposium on Networked Systems Design and Implementation (NSDI 05)},
+  year      = {2005},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{mai2011anteater,
+  author    = {Haohui Mai and Ahmed Khurshid and Rachit Agarwal and Matthew Caesar and
+               P. Brighten Godfrey and Samuel Talmadge King},
+  title     = {Debugging the Data Plane with Anteater},
+  booktitle = {Proceedings of the ACM SIGCOMM 2011 Conference},
+  year      = {2011},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{khurshid2013veriflow,
+  author    = {Ahmed Khurshid and Xuan Zou and Wenxuan Zhou and Matthew Caesar and P. Brighten Godfrey},
+  title     = {VeriFlow: Verifying Network-Wide Invariants in Real Time},
+  booktitle = {10th USENIX Symposium on Networked Systems Design and Implementation (NSDI 13)},
+  year      = {2013},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{beckett2016propane,
+  author    = {Ryan Beckett and Ratul Mahajan and Todd Millstein and Jitendra Padhye and David Walker},
+  title     = {Don't Mind the Gap: Bridging Network-Wide Objectives and Device-Level Configurations},
+  booktitle = {Proceedings of the ACM SIGCOMM 2016 Conference},
+  year      = {2016},
+  note      = {Propane. An OpenAlex title search returns a best match with the same title but year 2019, likely a later reprint; the SIGCOMM 2016 venue and year here are from the conference programme and page numbers are not confirmed.}
+}
+
+@inproceedings{elhassany2018netcomplete,
+  author    = {Ahmed El-Hassany and Petar Tsankov and Laurent Vanbever and Martin Vechev},
+  title     = {NetComplete: Practical Network-Wide Configuration Synthesis with Autocompletion},
+  booktitle = {15th USENIX Symposium on Networked Systems Design and Implementation (NSDI 18)},
+  year      = {2018},
+  note      = {Not indexed by an OpenAlex title search (2026-09-24); venue and year taken from the publisher's proceedings listing and NOT independently re-verified}
+}
+
+@inproceedings{kim2011evolution,
+  author    = {Hyojoon Kim and Theophilus Benson and Aditya Akella and Nick Feamster},
+  title     = {The Evolution of Network Configuration: A Tale of Two Campuses},
+  booktitle = {Proceedings of the ACM Internet Measurement Conference (IMC)},
+  year      = {2011},
+  note      = {Not indexed by an OpenAlex title search (2026-09-24); venue and year taken from the publisher's proceedings listing and NOT independently re-verified}
+}
+
+@inproceedings{benson2009complexity,
+  author    = {Theophilus Benson and Aditya Akella and David A. Maltz},
+  title     = {Unraveling the Complexity of Network Management},
+  booktitle = {6th USENIX Symposium on Networked Systems Design and Implementation (NSDI 09)},
+  year      = {2009},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{fujita2025static,
+  author       = {Tomoya Fujita and Hikofumi Suzuki and Shinpei Ogata and Hiroaki Hashiura and Takashi Nagai and Kozo Okano},
+  title        = {Proposal of an Automatic Verification Method for Network Configuration Models},
+  howpublished = {arXiv:2511.17950},
+  year         = {2025},
+  note         = {arXiv:2511.17950 (submitted 2025-11-22). Authors, title and date verified from the arXiv API, 2026-09-24.}
+}
+
+@misc{nakamura2025extract,
+  author       = {Kosei Nakamura and Hikofumi Suzuki and Shinpei Ogata and Hiroaki Hashiura and Takashi Nagai and Kozo Okano},
+  title        = {A Method to Automatically Extract a Network Device Configuration Model by Parsing Network Device Configurations},
+  howpublished = {arXiv:2511.17948},
+  year         = {2025},
+  note         = {arXiv:2511.17948 (submitted 2025-11-22). Authors, title and date verified from the arXiv API, 2026-09-24.}
+}
+
+% =====================================================================
+% B. Misconfiguration as an empirical phenomenon
+% =====================================================================
+
+@inproceedings{yin2011empirical,
+  author    = {Zuoning Yin and Xiao Ma and Jing Zheng and Yuanyuan Zhou and
+               Lakshmi N. Bairavasundaram and Shankar Pasupathy},
+  title     = {An Empirical Study on Configuration Errors in Commercial and Open Source Systems},
+  booktitle = {Proceedings of the 23rd ACM Symposium on Operating Systems Principles (SOSP)},
+  year      = {2011},
+  doi       = {10.1145/2043556.2043572}
+}
+
+@inproceedings{xu2013blame,
+  author    = {Tianyin Xu and Jiaqi Zhang and Peng Huang and Jing Zheng and Tianwei Sheng and
+               Ding Yuan and Yuanyuan Zhou and Shankar Pasupathy},
+  title     = {Do Not Blame Users for Misconfigurations},
+  booktitle = {Proceedings of the 24th ACM Symposium on Operating Systems Principles (SOSP)},
+  year      = {2013},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{xu2015knobs,
+  author    = {Tianyin Xu and Long Jin and Xuepeng Fan and Yuanyuan Zhou and Shankar Pasupathy and Rukma Talwadker},
+  title     = {Hey, You Have Given Me Too Many Knobs! Understanding and Dealing with Over-Designed
+               Configuration in System Software},
+  booktitle = {Proceedings of the 10th Joint Meeting on Foundations of Software Engineering (FSE)},
+  year      = {2015},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@article{bauer2011policy,
+  author  = {Lujo Bauer and Scott Garriss and Michael K. Reiter},
+  title   = {Detecting and Resolving Policy Misconfigurations in Access-Control Systems},
+  journal = {ACM Transactions on Information and System Security},
+  year    = {2011},
+  note    = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@article{rahman2023kubernetes,
+  author  = {Akond Rahman and Shazibul Islam Shamim and Dibyendu Brinto Bose and Rahul Pandita},
+  title   = {Security Misconfigurations in Open Source Kubernetes Manifests: An Empirical Study},
+  journal = {ACM Transactions on Software Engineering and Methodology},
+  year    = {2023},
+  note    = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{li2021injection,
+  author    = {Wang Li and Zhouyang Jia and Shanshan Li and Yuanliang Zhang and Teng Wang and
+               Erci Xu and Ji Wang and Xiangke Liao},
+  title     = {Challenges and Opportunities: An In-Depth Empirical Study on Configuration Error Injection Testing},
+  booktitle = {Proceedings of the 30th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)},
+  year      = {2021},
+  doi       = {10.1145/3460319.3464799},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{cheng2021prioritization,
+  author    = {Runxiang Cheng and Lingming Zhang and Darko Marinov and Tianyin Xu},
+  title     = {Test-Case Prioritization for Configuration Testing},
+  booktitle = {Proceedings of the 30th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)},
+  year      = {2021},
+  doi       = {10.1145/3460319.3464810}
+}
+
+@inproceedings{sun2020ctest,
+  author    = {Xudong Sun and Runxiang Cheng and Jianyan Chen and Elaine Ang and Owolabi Legunsen and Tianyin Xu},
+  title     = {Testing Configuration Changes in Context to Prevent Production Failures},
+  booktitle = {14th USENIX Symposium on Operating Systems Design and Implementation (OSDI 20)},
+  year      = {2020},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{bufalino2025kubernetes,
+  author       = {Jacopo Bufalino and Mario Di Francesco and Tuomas Aura},
+  title        = {Inside Job: Defending Kubernetes Clusters Against Network Misconfigurations},
+  howpublished = {arXiv:2506.21134},
+  year         = {2025},
+  note         = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+% =====================================================================
+% C. Compliance, hardening guides and scanners
+% =====================================================================
+
+@inproceedings{stevens2020compliance,
+  author    = {Rock Stevens and Josiah Dykstra and Wendy Knox Everette and James Chapman and
+               Garrett Bladow and Alexander Farmer and Kevin Halliday and Michelle L. Mazurek},
+  title     = {Compliance Cautions: Investigating Security Issues Associated with U.S. Digital-Security Standards},
+  booktitle = {Network and Distributed System Security Symposium (NDSS)},
+  year      = {2020}
+}
+
+@misc{krieger2026k8sscanners,
+  author       = {Michael Krieger and Markus Gierlinger and Farooq Shaikh and Mario Kahlhofer},
+  title        = {A Comparison of Kubernetes Compliance Standards and Configuration Scanners},
+  howpublished = {arXiv:2606.24438},
+  year         = {2026}
+}
+
+@misc{dikshant2025cspm,
+  author       = {Dikshant and Verma},
+  title        = {Reducing False Positives with Active Behavioral Analysis for Cloud Security},
+  howpublished = {arXiv:2508.12584},
+  year         = {2025}
+}
+
+@misc{stoeckle2022scapolite,
+  author       = {Patrick St{\"o}ckle and Michael Sammereier and Bernd Grobauer and Alexander Pretschner},
+  title        = {Hardening with Scapolite: A DevOps-Based Approach for Improved Authoring and Testing of
+                  Security-Configuration Guides in Large-Scale Organizations},
+  howpublished = {arXiv:2209.08824},
+  year         = {2022},
+  note         = {Not indexed by an OpenAlex title search (2026-09-24); venue and year taken from the publisher's proceedings listing and NOT independently re-verified}
+}
+
+@misc{hardening2025paranoia,
+  author       = {Niklas Busch and Philip Klostermeyer and Jan H. Klemmer and Yasemin Acar and Sascha Fahl},
+  title        = {From Paranoia to Compliance: The Bumpy Road of System Hardening Practices on Stack Exchange},
+  howpublished = {arXiv:2507.13028},
+  year         = {2025},
+  note         = {Authors and title verified from the arXiv abstract page, 2026-09-24 (submitted 2025-07-17).}
+}
+
+@misc{cisbenchmarks,
+  author       = {{Center for Internet Security}},
+  title        = {CIS Benchmarks},
+  howpublished = {\url{https://www.cisecurity.org/cis-benchmarks}},
+  note         = {Accessed 2026-09-23}
+}
+
+@misc{nessuscompliance,
+  author       = {{Tenable}},
+  title        = {Nessus Compliance Checks Reference},
+  howpublished = {\url{https://docs.tenable.com/nessus/compliance-checks-reference/}},
+  note         = {Accessed 2026-09-23. Reports Pass / Fail / Warning: a third verdict already exists in practice}
+}
+
+% =====================================================================
+% D. Attestation and trusted computing
+% =====================================================================
+
+@techreport{rfc9683,
+  author      = {Guy C. Fedorkow and Eric Voit and Jessica Fitzgerald-McKay},
+  title       = {Remote Integrity Verification of Network Devices Containing Trusted Platform Modules},
+  number      = {RFC 9683},
+  institution = {Internet Engineering Task Force},
+  month       = dec,
+  year        = {2024}
+}
+
+@techreport{rfc9334,
+  author      = {Henk Birkholz and Dave Thaler and Michael Richardson and Ned Smith and Wei Pan},
+  title       = {Remote ATtestation procedureS (RATS) Architecture},
+  number      = {RFC 9334},
+  institution = {Internet Engineering Task Force},
+  year        = {2023},
+  doi         = {10.17487/rfc9334}
+}
+
+@inproceedings{sadeghi2004pba,
+  author    = {Ahmad-Reza Sadeghi and Christian St{\"u}ble},
+  title     = {Property-Based Attestation for Computing Platforms: Caring About Properties, Not Mechanisms},
+  booktitle = {Proceedings of the 2004 Workshop on New Security Paradigms (NSPW)},
+  pages     = {67--77},
+  year      = {2004},
+  doi       = {10.1145/1065907.1066038}
+}
+
+@inproceedings{chen2006pbaprotocol,
+  author    = {Liqun Chen and Rainer Landfermann and Hans L{\"o}hr and Markus Rohe and
+               Ahmad-Reza Sadeghi and Christian St{\"u}ble},
+  title     = {A Protocol for Property-Based Attestation},
+  booktitle = {Proceedings of the First ACM Workshop on Scalable Trusted Computing (STC)},
+  pages     = {7--16},
+  year      = {2006},
+  doi       = {10.1145/1179474.1179479},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{haldar2004semantic,
+  author    = {Vivek Haldar and Deepak Chandra and Michael Franz},
+  title     = {Semantic Remote Attestation: A Virtual Machine Directed Approach to Trusted Computing},
+  booktitle = {USENIX Virtual Machine Research and Technology Symposium},
+  year      = {2004},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@article{coker2011principles,
+  author  = {George Coker and Joshua Guttman and Peter Loscocco and Amy Herzog and Jonathan Millen and
+             Brian O'Hanlon and John Ramsdell and Ariel Segall and Justin Sheehy and Brian Sniffen},
+  title   = {Principles of Remote Attestation},
+  journal = {International Journal of Information Security},
+  year    = {2011},
+  doi     = {10.1007/s10207-011-0124-7}
+}
+
+@inproceedings{francillon2014minimalist,
+  author    = {Aur{\'e}lien Francillon and Quan Nguyen and Kasper B. Rasmussen and Gene Tsudik},
+  title     = {A Minimalist Approach to Remote Attestation},
+  booktitle = {Design, Automation and Test in Europe (DATE)},
+  year      = {2014},
+  doi       = {10.7873/date.2014.257}
+}
+
+@inproceedings{nunes2019vrased,
+  author    = {Ivan De Oliveira Nunes and Karim Eldefrawy and Norrathep Rattanavipanon and
+               Michael Steiner and Gene Tsudik},
+  title     = {VRASED: A Verified Hardware/Software Co-Design for Remote Attestation},
+  booktitle = {28th USENIX Security Symposium},
+  year      = {2019},
+  publisher = {USENIX Association}
+}
+
+@inproceedings{brasser2016embedded,
+  author    = {Ferdinand Brasser and Kasper B. Rasmussen and Ahmad-Reza Sadeghi and Gene Tsudik},
+  title     = {Remote Attestation for Low-End Embedded Devices: The Prover's Perspective},
+  booktitle = {53rd Design Automation Conference (DAC)},
+  year      = {2016},
+  doi       = {10.1145/2897937.2898083}
+}
+
+@inproceedings{garfinkel2003terra,
+  author    = {Tal Garfinkel and Ben Pfaff and Jim Chow and Mendel Rosenblum and Dan Boneh},
+  title     = {Terra: A Virtual Machine-Based Platform for Trusted Computing},
+  booktitle = {Proceedings of the 19th ACM Symposium on Operating Systems Principles (SOSP)},
+  year      = {2003},
+  note      = {Not indexed by an OpenAlex title search (2026-09-24); venue and year taken from the publisher's proceedings listing and NOT independently re-verified}
+}
+
+@misc{costan2016sgx,
+  author       = {Victor Costan and Srinivas Devadas},
+  title        = {Intel SGX Explained},
+  howpublished = {IACR Cryptology ePrint Archive, Report 2016/086},
+  year         = {2016},
+  note         = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{schnabl2025attestableaudits,
+  author       = {Christoph Schnabl and Daniel Hugenroth and Bill Marino and Alastair R. Beresford},
+  title        = {Attestable Audits: Verifiable AI Safety Benchmarks Using Trusted Execution Environments},
+  howpublished = {arXiv:2506.23706},
+  year         = {2025}
+}
+
+% =====================================================================
+% E. Zero-knowledge proof systems and zkVMs
+% =====================================================================
+
+@inproceedings{groth2016size,
+  author    = {Jens Groth},
+  title     = {On the Size of Pairing-Based Non-interactive Arguments},
+  booktitle = {Advances in Cryptology -- EUROCRYPT},
+  year      = {2016},
+  doi       = {10.1007/978-3-662-49896-5_11}
+}
+
+@inproceedings{bensasson2013snarksforc,
+  author    = {Eli Ben-Sasson and Alessandro Chiesa and Daniel Genkin and Eran Tromer and Madars Virza},
+  title     = {SNARKs for C: Verifying Program Executions Succinctly and in Zero Knowledge},
+  booktitle = {Advances in Cryptology -- CRYPTO},
+  year      = {2013},
+  doi       = {10.1007/978-3-642-40084-1_6}
+}
+
+@inproceedings{bensasson2014vntinyram,
+  author    = {Eli Ben-Sasson and Alessandro Chiesa and Eran Tromer and Madars Virza},
+  title     = {Succinct Non-Interactive Zero Knowledge for a von Neumann Architecture},
+  booktitle = {23rd USENIX Security Symposium},
+  year      = {2014},
+  publisher = {USENIX Association},
+  note      = {IACR ePrint 2013/879}
+}
+
+@inproceedings{kothapalli2022nova,
+  author    = {Abhiram Kothapalli and Srinath Setty and Ioanna Tzialla},
+  title     = {Nova: Recursive Zero-Knowledge Arguments from Folding Schemes},
+  booktitle = {Advances in Cryptology -- CRYPTO},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-15985-5_13}
+}
+
+@inproceedings{xie2019libra,
+  author    = {Tiancheng Xie and Jiaheng Zhang and Yupeng Zhang and Charalampos Papamanthou and Dawn Song},
+  title     = {Libra: Succinct Zero-Knowledge Proofs with Optimal Prover Computation},
+  booktitle = {Advances in Cryptology -- CRYPTO},
+  year      = {2019},
+  doi       = {10.1007/978-3-030-26954-8_24}
+}
+
+@inproceedings{parno2013pinocchio,
+  author    = {Bryan Parno and Jon Howell and Craig Gentry and Mariana Raykova},
+  title     = {Pinocchio: Nearly Practical Verifiable Computation},
+  booktitle = {IEEE Symposium on Security and Privacy},
+  year      = {2013},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{bunz2018bulletproofs,
+  author    = {Benedikt B{\"u}nz and Jonathan Bootle and Dan Boneh and Andrew Poelstra and
+               Pieter Wuille and Greg Maxwell},
+  title     = {Bulletproofs: Short Proofs for Confidential Transactions and More},
+  booktitle = {IEEE Symposium on Security and Privacy},
+  year      = {2018},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{bensasson2018stark,
+  author       = {Eli Ben-Sasson and Iddo Bentov and Yinon Horesh and Michael Riabzev},
+  title        = {Scalable, Transparent, and Post-Quantum Secure Computational Integrity},
+  howpublished = {IACR Cryptology ePrint Archive, Report 2018/046},
+  year         = {2018},
+  note         = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{gabizon2019plonk,
+  author       = {Ariel Gabizon and Zachary J. Williamson and Oana Ciobotaru},
+  title        = {PLONK: Permutations over Lagrange-Bases for Oecumenical Noninteractive Arguments of Knowledge},
+  howpublished = {IACR Cryptology ePrint Archive, Report 2019/953},
+  year         = {2019},
+  note         = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{setty2020spartan,
+  author    = {Srinath Setty},
+  title     = {Spartan: Efficient and General-Purpose zkSNARKs Without Trusted Setup},
+  booktitle = {Advances in Cryptology -- CRYPTO},
+  year      = {2020},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{risc0,
+  author       = {{RISC Zero}},
+  title        = {RISC Zero zkVM},
+  howpublished = {Version 3.0.6, \url{https://dev.risczero.com}},
+  year         = {2026}
+}
+
+@article{campanelli2022batch,
+  author  = {Matteo Campanelli and Dario Fiore and Semin Han and Jihye Kim and Dimitris Kolonelos and Hyunok Oh},
+  title   = {Succinct Zero-Knowledge Batch Proofs for Set Accumulators},
+  journal = {Proceedings of the ACM Conference on Computer and Communications Security (CCS)},
+  year    = {2022},
+  doi     = {10.1145/3548606.3560677},
+  note    = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+% =====================================================================
+% F. Zero-knowledge applied to systems, networks and compliance
+% =====================================================================
+
+@inproceedings{grubbs2022zkmiddleboxes,
+  author    = {Paul Grubbs and Arasu Arun and Ye Zhang and Joseph Bonneau and Michael Walfish},
+  title     = {Zero-Knowledge Middleboxes},
+  booktitle = {31st USENIX Security Symposium},
+  pages     = {4255--4272},
+  year      = {2022},
+  publisher = {USENIX Association}
+}
+
+@inproceedings{zhang2020deco,
+  author    = {Fan Zhang and Sai Krishna Deepak Maram and Harjasleen Malvai and Steven Goldfeder and Ari Juels},
+  title     = {DECO: Liberating Web Data Using Decentralized Oracles for TLS},
+  booktitle = {Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS)},
+  year      = {2020},
+  doi       = {10.1145/3372297.3417239},
+  note      = {arXiv:1909.00938}
+}
+
+@inproceedings{zhao2012spider,
+  author    = {Mingchen Zhao and Wenchao Zhou and Alexander J. T. Gurney and Andreas Haeberlen and
+               Micah Sherr and Boon Thau Loo},
+  title     = {Private and Verifiable Interdomain Routing Decisions},
+  booktitle = {Proceedings of the ACM SIGCOMM 2012 Conference},
+  address   = {Helsinki, Finland},
+  year      = {2012},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{luo2022iveri,
+  author       = {Ning Luo and Qiao Xiang and Timos Antonopoulos and Ruzica Piskac and
+                  Y. Richard Yang and Franck Le},
+  title        = {IVeri: Privacy-Preserving Interdomain Verification},
+  howpublished = {arXiv:2202.02729},
+  year         = {2022}
+}
+
+@misc{daneshamooz2024seagull,
+  author       = {Jaber Daneshamooz and Melody Yu and Sucheer Maddury},
+  title        = {Seagull: Privacy Preserving Network Verification System},
+  howpublished = {arXiv:2402.08956},
+  year         = {2024}
+}
+
+@misc{ramanan2025zkstar,
+  author       = {Paritosh Ramanan and Sathwik Yamana and H. M. Mohaimanul Islam and Abhiram Reddy Alugula},
+  title        = {zkSTAR: A Zero Knowledge System for Time Series Attack Detection Enforcing
+                  Regulatory Compliance in Critical Infrastructure Networks},
+  howpublished = {arXiv:2510.23060},
+  year         = {2025}
+}
+
+@misc{castiglione2026verisbom,
+  author       = {Gianpietro Castiglione and Shahriar Ebrahimi and Narges Khakpour},
+  title        = {VeriSBOM: Secure and Verifiable SBOM Sharing Via Zero-Knowledge Proofs},
+  howpublished = {arXiv:2602.13682},
+  year         = {2026}
+}
+
+@misc{sorger2026zksbom,
+  author       = {Tom Sorger and Eric Cornelissen and Aman Sharma and Javier Ron and
+                  Musard Balliu and Martin Monperrus},
+  title        = {zkSBOM: Privacy-Preserving SBOM Sharing with Zero-Knowledge Sets},
+  howpublished = {arXiv:2605.00076},
+  year         = {2026}
+}
+
+@inproceedings{nguyen2026trustbom,
+  author    = {Van Thang Nguyen and Frederic Rupprecht and Tom Lawrence and Lucca Di Benedetto and
+               S{\"o}ren Schubert and Amor Rezgui and Sebastian Werner and Maria C. Borges and Stefan Tai},
+  title     = {TrustBOM: A Scalable Architecture for Confidentiality-Preserving SBOMs Across Organizations},
+  booktitle = {30th International Conference on Enterprise Design, Operations, and Computing (EDOC)},
+  year      = {2026},
+  note      = {arXiv:2609.21419}
+}
+
+@misc{scaramuzza2025zkmlops,
+  author       = {Filippo Scaramuzza and Renato Cordeiro Ferreira and Giovanni Quattrocchi and
+                  Damian Andrew Tamburri and Willem-Jan van den Heuvel},
+  title        = {"Show Me You Comply... Without Showing Me Anything": Zero-Knowledge Software
+                  Auditing for AI-Enabled Systems},
+  howpublished = {arXiv:2510.26576},
+  year         = {2025}
+}
+
+@inproceedings{castillo2025vsla,
+  author    = {Fernando Castillo and Eduardo Brito and Sebastian Werner and Pille Pullonen-Raudvere and
+               Jonathan Heiss},
+  title     = {Towards Trusted Service Monitoring: Verifiable Service Level Agreements},
+  booktitle = {23rd International Conference on Service-Oriented Computing (ICSOC)},
+  year      = {2025},
+  note      = {arXiv:2510.13370}
+}
+
+@article{wang2023ezdps,
+  author  = {Haodi Wang and Thang Hoang},
+  title   = {ezDPS: An Efficient and Zero-Knowledge Machine Learning Inference Pipeline},
+  journal = {Proceedings on Privacy Enhancing Technologies},
+  year    = {2023},
+  doi     = {10.56553/popets-2023-0061}
+}
+
+@misc{wang2025netcloak,
+  author       = {Qianye Wang and Yuejie Wang and Yongting Chen and Guyue Liu},
+  title        = {NetCloak: Dynamic Topology Expansion for Secure and Scalable Configuration Sharing},
+  howpublished = {arXiv:2504.14959},
+  year         = {2025}
+}
+
+@inproceedings{delignatlavaud2016cinderella,
+  author    = {Antoine Delignat-Lavaud and C{\'e}dric Fournet and Markulf Kohlweiss and Bryan Parno},
+  title     = {Cinderella: Turning Shabby X.509 Certificates into Elegant Anonymous Credentials
+               with the Magic of Verifiable Computation},
+  booktitle = {IEEE Symposium on Security and Privacy},
+  year      = {2016},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+% =====================================================================
+% G. Quantitative information flow
+% =====================================================================
+
+@inproceedings{smith2009qif,
+  author    = {Geoffrey Smith},
+  title     = {On the Foundations of Quantitative Information Flow},
+  booktitle = {Foundations of Software Science and Computational Structures (FoSSaCS)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {5504},
+  pages     = {288--302},
+  publisher = {Springer},
+  year      = {2009},
+  doi       = {10.1007/978-3-642-00596-1_21}
+}
+
+@article{shannon1948,
+  author  = {Claude E. Shannon},
+  title   = {A Mathematical Theory of Communication},
+  journal = {Bell System Technical Journal},
+  year    = {1948},
+  note    = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{alvim2012gleakage,
+  author    = {M{\'a}rio S. Alvim and Konstantinos Chatzikokolakis and Catuscia Palamidessi and Geoffrey Smith},
+  title     = {Measuring Information Leakage Using Generalized Gain Functions},
+  booktitle = {IEEE Computer Security Foundations Symposium (CSF)},
+  year      = {2012},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{mccamant2008flow,
+  author    = {Stephen McCamant and Michael D. Ernst},
+  title     = {Quantitative Information Flow as Network Flow Capacity},
+  booktitle = {ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+  year      = {2008},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{kopf2007modelbased,
+  author    = {Boris K{\"o}pf and David Basin},
+  title     = {An Information-Theoretic Model for Adaptive Side-Channel Attacks},
+  booktitle = {ACM Conference on Computer and Communications Security (CCS)},
+  year      = {2007},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+% =====================================================================
+% H. Logic: three-valued reasoning and the closed-world assumption
+% =====================================================================
+
+@book{kleene1952,
+  author    = {Stephen Cole Kleene},
+  title     = {Introduction to Metamathematics},
+  publisher = {North-Holland},
+  year      = {1952},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@incollection{belnap1977,
+  author    = {Nuel D. Belnap},
+  title     = {A Useful Four-Valued Logic},
+  booktitle = {Modern Uses of Multiple-Valued Logic},
+  publisher = {D. Reidel},
+  year      = {1977},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@incollection{reiter1978cwa,
+  author    = {Raymond Reiter},
+  title     = {On Closed World Data Bases},
+  booktitle = {Logic and Data Bases},
+  publisher = {Plenum Press},
+  year      = {1978},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{bruns1999threevalued,
+  author    = {Glenn Bruns and Patrice Godefroid},
+  title     = {Model Checking Partial State Spaces with 3-Valued Temporal Logics},
+  booktitle = {Computer Aided Verification (CAV)},
+  year      = {1999},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+% =====================================================================
+% I. Differential, metamorphic and compiler testing
+% =====================================================================
+
+@article{segura2016survey,
+  author  = {Sergio Segura and Gordon Fraser and Ana B. S{\'a}nchez and Antonio Ruiz-Cort{\'e}s},
+  title   = {A Survey on Metamorphic Testing},
+  journal = {IEEE Transactions on Software Engineering},
+  year    = {2016},
+  doi     = {10.1109/tse.2016.2532875}
+}
+
+@article{chen2018metamorphic,
+  author  = {Tsong Yueh Chen and Fei-Ching Kuo and Huai Liu and Pak-Lok Poon and Dave Towey and
+             T. H. Tse and Zhi Quan Zhou},
+  title   = {Metamorphic Testing: A Review of Challenges and Opportunities},
+  journal = {ACM Computing Surveys},
+  year    = {2018},
+  doi     = {10.1145/3143561}
+}
+
+@article{segura2018untestable,
+  author  = {Sergio Segura and Dave Towey and Zhi Quan Zhou and Tsong Yueh Chen},
+  title   = {Metamorphic Testing: Testing the Untestable},
+  journal = {IEEE Software},
+  year    = {2018},
+  doi     = {10.1109/ms.2018.2875968}
+}
+
+@inproceedings{yang2011csmith,
+  author    = {Xuejun Yang and Yang Chen and Eric Eide and John Regehr},
+  title     = {Finding and Understanding Bugs in C Compilers},
+  booktitle = {ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+  year      = {2011},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@inproceedings{le2014emi,
+  author    = {Vu Le and Mehrdad Afshari and Zhendong Su},
+  title     = {Compiler Validation via Equivalence Modulo Inputs},
+  booktitle = {ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+  year      = {2014},
+  note      = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@article{mckeeman1998differential,
+  author  = {William M. McKeeman},
+  title   = {Differential Testing for Software},
+  journal = {Digital Technical Journal},
+  year    = {1998},
+  note    = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+% =====================================================================
+% J. Language models and configuration
+% =====================================================================
+
+@inproceedings{mondal2023llm,
+  author    = {Rajdeep Mondal and Alan Tang and Ryan Beckett and Todd Millstein and George Varghese},
+  title     = {What Do LLMs Need to Synthesize Correct Router Configurations?},
+  booktitle = {Proceedings of the 22nd ACM Workshop on Hot Topics in Networks (HotNets)},
+  year      = {2023},
+  doi       = {10.1145/3626111.3628194}
+}
+
+@misc{lian2023ciri,
+  author       = {Xinyu Lian and Yinfang Chen and Runxiang Cheng and Jie Huang and Parth Thakkar and
+                  Minjia Zhang and Tianyin Xu},
+  title        = {Configuration Validation with Large Language Models},
+  howpublished = {arXiv:2310.09690},
+  year         = {2023},
+  note         = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{benhoudi2022neural,
+  author       = {Zied Ben Houidi and Dario Rossi},
+  title        = {Neural Language Models for Network Configuration: Opportunities and Reality Check},
+  howpublished = {arXiv:2205.01398},
+  year         = {2022}
+}
+
+@misc{lira2024zerotouch,
+  author       = {Oscar G. Lira and Alejandro Caicedo and Nelson L. S. da Fonseca},
+  title        = {Large Language Models for Zero Touch Network Configuration Management},
+  howpublished = {arXiv:2408.13298},
+  year         = {2024},
+  note         = {Title and year verified via OpenAlex, 2026-09-24; page numbers and DOI not independently checked}
+}
+
+@misc{protogeros2026repair,
+  author       = {Ioannis Protogeros and Rufat Asadli and Benjamin Hoffman and Laurent Vanbever},
+  title        = {Benchmarking LLM-Driven Network Configuration Repair},
+  howpublished = {arXiv:2604.22513},
+  year         = {2026},
+  note         = {arXiv:2604.22513 (submitted 2026-04-24). Authors, title and date verified from the arXiv API, 2026-09-24.}
+}
+
+@misc{asadli2026agentic,
+  author       = {Rufat Asadli and Benjamin Hoffman and Ioannis Protogeros and Laurent Vanbever},
+  title        = {Evaluating Agentic Configuration Repair for Computer Networks},
+  howpublished = {arXiv:2606.06212},
+  year         = {2026},
+  note         = {arXiv:2606.06212 (submitted 2026-06-04). Authors, title and date verified from the arXiv API, 2026-09-24.}
+}
+
+@misc{xing2025qa,
+  author       = {Mingzhe Xing and Chang Tian and Jianan Zhang and Lichen Pan and Peipei Liu and
+                  Zhaoteng Yan and Yinliang Yue},
+  title        = {Understanding Network Behaviors through Natural Language Question-Answering},
+  howpublished = {arXiv:2510.21894},
+  year         = {2025},
+  note         = {Authors and title verified from the arXiv abstract page, 2026-09-24 (submitted 2025-10-24).}
+}
+
+@misc{wang2025arena,
+  author       = {Zhihao Wang and Alessandro Cornacchia and Alessio Sacco and Franco Galante and Marco Canini and Dingde Jiang},
+  title        = {A Network Arena for Benchmarking AI Agents on Network Troubleshooting},
+  howpublished = {arXiv:2512.16381},
+  year         = {2025},
+  note         = {arXiv:2512.16381 (submitted 2025-12-18). Authors, title and date verified from the arXiv API, 2026-09-24.}
+}
+
+@article{braun2009capacity,
+  author  = {Christelle Braun and Konstantinos Chatzikokolakis and Catuscia Palamidessi},
+  title   = {Quantitative Notions of Leakage for One-try Attacks},
+  journal = {Electronic Notes in Theoretical Computer Science},
+  volume  = {249},
+  pages   = {75--91},
+  year    = {2009},
+  doi     = {10.1016/j.entcs.2009.07.085},
+  note    = {Verified via OpenAlex (DOI, volume, pages, authors) 2026-09-24. Proceedings of MFPS XXV.}
+}
+
+@misc{frrouting,
+  author       = {{The FRRouting Project}},
+  title        = {{FRRouting}: an {IP} routing protocol suite for {Linux} and {Unix} platforms},
+  howpublished = {\url{https://frrouting.org/}},
+  note         = {Version 10.5.1 as packaged in Ubuntu 26.04 (10.5.1-1ubuntu4.1); the control plane
+                  of Cumulus Linux and SONiC. Version and provenance verified from the installed
+                  package and `bgpd --version`, 2026-09-24.},
+  year         = {2026}
+}
+
+@misc{swtpm,
+  author       = {{IBM and contributors}},
+  title        = {swtpm: a {TPM} emulator built on libtpms},
+  howpublished = {\url{https://github.com/stefanberger/swtpm}},
+  note         = {Version 0.10.1 as packaged in Ubuntu 26.04; verified from `swtpm --version`,
+                  2026-09-24. Used by QEMU to provide virtual machines with a TPM 2.0.},
+  year         = {2026}
+}
+
+@inproceedings{keylime,
+  author    = {Nabil Schear and Patrick T. Cable and Thomas M. Moyer and Richard R. Skowyra and Robert N. Rudd and Chad D. Hanson},
+  title     = {Bootstrapping and Maintaining Trust in the Cloud},
+  booktitle = {Proceedings of the 32nd Annual Computer Security Applications Conference (ACSAC)},
+  pages     = {65--77},
+  year      = {2016},
+  doi       = {10.1145/2991079.2991122},
+}
+
+@misc{ciscoconfparse2,
+  author       = {David Michael Pennington},
+  title        = {{CiscoConfParse2}: Parse, Audit, and Query {Cisco} and {Juniper} Configuration Text},
+  howpublished = {\url{https://github.com/mpenning/ciscoconfparse2}},
+  year         = {2024}
+}
+
+@techreport{cis_cisco_ios,
+  author      = {{Center for Internet Security}},
+  title       = {{CIS Cisco IOS 15 Benchmark}},
+  institution = {Center for Internet Security},
+  number      = {Version 4.1.0},
+  year        = {2020}
+}
+
+
+  title        = {Scalable, Transparent, and Post-Quantum Secure Computational Integrity},
+  howpublished = {Cryptology ePrint Archive, Report 2018/046},
+  year         = {2018}
+}

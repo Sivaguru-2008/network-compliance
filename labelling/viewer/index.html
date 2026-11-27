@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junos Ground-Truth Configuration Viewer</title>
+<style>
+  :root {
+    --bg-main: #0d1117;
+    --bg-card: #161b22;
+    --border: #30363d;
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 30px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  h1 {
+    color: #f0f6fc;
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+  p.subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+  .instructions-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+  .instructions-box h2 {
+    color: var(--accent);
+    font-size: 16px;
+    margin-top: 0;
+  }
+  .instructions-box ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+  }
+  .instructions-box li {
+    margin-bottom: 6px;
+  }
+  table.index-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  th {
+    background: #21262d;
+    color: #f0f6fc;
+    font-weight: 600;
+  }
+  tr:hover td {
+    background: #1f242c;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge.internet2-backbone {
+    background: #23863622;
+    color: #3fb950;
+    border: 1px solid #23863688;
+  }
+  .badge.test-fixture {
+    background: #a371f722;
+    color: #bc8cff;
+    border: 1px solid #a371f788;
+  }
+  a.config-link {
+    color: #f0f6fc;
+    font-weight: 600;
+    font-family: monospace;
+    text-decoration: none;
+  }
+  a.config-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  a.btn-view {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #21262d;
+    color: var(--accent);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  a.btn-view:hover {
+    background: #30363d;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Junos Configuration Line-Numbered Viewer</h1>
+  <p class="subtitle">Blind ground-truth study tooling for 13 Junos security controls (10 Internet2 backbone, 18 fixtures)</p>
+
+  <div class="instructions-box">
+    <h2>Labeller Instructions & Line Citation Guide</h2>
+    <ol>
+      <li>Click any configuration below to open its line-numbered code viewer.</li>
+      <li>Each line number is hyperlinked. Clicking any line number copies that line number directly to your clipboard and highlights the row.</li>
+      <li>In your assigned Excel sheet (<code>labeller_A.xlsx</code> or <code>labeller_B.xlsx</code>), cite the line number(s) in the <code>evidence_line_numbers</code> column (e.g., <code>42</code> or <code>105-110</code>).</li>
+      <li>If a control fails or passes due to the <em>conclusive absence</em> of a stanza according to <code>RUBRIC.md</code>, enter <code>absent</code> as the evidence.</li>
+      <li>Use the search bar at the top of each config page to filter or locate statements.</li>
+    </ol>
+  </div>
+
+  <table class="index-table">
+    <thead>
+      <tr>
+        <th>Corpus Group</th>
+        <th>Configuration Identifier</th>
+        <th>Repository Path</th>
+        <th style="text-align: right;">Lines</th>
+        <th style="text-align: right;">Size (Bytes)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="atla.conf.html" class="config-link">atla.conf</a></td><td><code>dataset/real_world/juniper_junos/atla.conf</code></td><td style="text-align: right;">8,051</td><td style="text-align: right;">252,205</td><td><a href="atla.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="chic.conf.html" class="config-link">chic.conf</a></td><td><code>dataset/real_world/juniper_junos/chic.conf</code></td><td style="text-align: right;">14,759</td><td style="text-align: right;">439,641</td><td><a href="chic.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="clev.conf.html" class="config-link">clev.conf</a></td><td><code>dataset/real_world/juniper_junos/clev.conf</code></td><td style="text-align: right;">5,833</td><td style="text-align: right;">167,210</td><td><a href="clev.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="hous.conf.html" class="config-link">hous.conf</a></td><td><code>dataset/real_world/juniper_junos/hous.conf</code></td><td style="text-align: right;">7,836</td><td style="text-align: right;">229,202</td><td><a href="hous.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="kans.conf.html" class="config-link">kans.conf</a></td><td><code>dataset/real_world/juniper_junos/kans.conf</code></td><td style="text-align: right;">8,911</td><td style="text-align: right;">277,438</td><td><a href="kans.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="losa.conf.html" class="config-link">losa.conf</a></td><td><code>dataset/real_world/juniper_junos/losa.conf</code></td><td style="text-align: right;">14,192</td><td style="text-align: right;">443,031</td><td><a href="losa.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="newy32aoa.conf.html" class="config-link">newy32aoa.conf</a></td><td><code>dataset/real_world/juniper_junos/newy32aoa.conf</code></td><td style="text-align: right;">9,326</td><td style="text-align: right;">277,410</td><td><a href="newy32aoa.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="salt.conf.html" class="config-link">salt.conf</a></td><td><code>dataset/real_world/juniper_junos/salt.conf</code></td><td style="text-align: right;">5,338</td><td style="text-align: right;">156,124</td><td><a href="salt.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="seat.conf.html" class="config-link">seat.conf</a></td><td><code>dataset/real_world/juniper_junos/seat.conf</code></td><td style="text-align: right;">8,796</td><td style="text-align: right;">259,849</td><td><a href="seat.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge internet2-backbone">Internet2 Backbone</span></td><td><a href="wash.conf.html" class="config-link">wash.conf</a></td><td><code>dataset/real_world/juniper_junos/wash.conf</code></td><td style="text-align: right;">13,622</td><td style="text-align: right;">395,420</td><td><a href="wash.conf.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive</code></td><td style="text-align: right;">73</td><td style="text-align: right;">6,492</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__class-of-service-comprehensive.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters</code></td><td style="text-align: right;">79</td><td style="text-align: right;">4,578</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__firewall-filters.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten</code></td><td style="text-align: right;">68</td><td style="text-align: right;">1,379</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__gh-6149-flatten.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types</code></td><td style="text-align: right;">79</td><td style="text-align: right;">1,574</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__interface-media-types.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan</code></td><td style="text-align: right;">57</td><td style="text-align: right;">2,860</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-evpn-vxlan.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class</code></td><td style="text-align: right;">62</td><td style="text-align: right;">2,885</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-login-class.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term</code></td><td style="text-align: right;">98</td><td style="text-align: right;">5,339</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-policy-statement-term.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts</code></td><td style="text-align: right;">112</td><td style="text-align: right;">6,397</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-ps-then-conflicts.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction</code></td><td style="text-align: right;">63</td><td style="text-align: right;">3,081</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__juniper-vxlan-extraction.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive</code></td><td style="text-align: right;">144</td><td style="text-align: right;">7,708</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__mpls-lsp-comprehensive.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp</code></td><td style="text-align: right;">56</td><td style="text-align: right;">1,731</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ntp.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all</code></td><td style="text-align: right;">57</td><td style="text-align: right;">2,566</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__ospf-area-interface-all.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications</code></td><td style="text-align: right;">54</td><td style="text-align: right;">4,096</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted</code></td><td style="text-align: right;">203</td><td style="text-align: right;">16,996</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__pre-defined-junos-applications-converted.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions</code></td><td style="text-align: right;">89</td><td style="text-align: right;">5,711</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options</code></td><td style="text-align: right;">95</td><td style="text-align: right;">6,686</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__screen-options.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance.html" class="config-link">batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance</a></td><td><code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance</code></td><td style="text-align: right;">145</td><td style="text-align: right;">3,203</td><td><a href="batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance.html" class="btn-view">Open Viewer &rarr;</a></td></tr><tr><td><span class="badge test-fixture">Test Fixture</span></td><td><a href="mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos.html" class="config-link">mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos</a></td><td><code>configs/juniper_junos/mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos</code></td><td style="text-align: right;">116</td><td style="text-align: right;">2,402</td><td><a href="mpenning_ciscoconfparse2__tests__fixtures__configs__sample_01.junos.html" class="btn-view">Open Viewer &rarr;</a></td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

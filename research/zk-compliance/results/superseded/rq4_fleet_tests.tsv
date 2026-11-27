@@ -1,0 +1,4 @@
+case	expected	observed	result
+full fleet, correct inventory root and device count	ACCEPT	ACCEPT	PASS
+fleet proof that omits a device (T4)	REJECT	REJECT	PASS
+full fleet, wrong rule pack expected	REJECT	REJECT	PASS

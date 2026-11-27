@@ -1,0 +1,18 @@
+=== 2026-09-23T08:34:58+00:00 prove salt.conf policy=threshold:80:high kind=composite po2=20
+=== 2026-09-23T08:49:14+00:00 prove salt.conf policy=threshold:80:high kind=composite po2=20
+config            /mnt/d/sih/dataset/real_world/juniper_junos/salt.conf (156124 bytes)
+segments          10 (po2 20)
+cycles            total 9568256  user 8442372  paging 815042
+prove time        1792.09 s
+verify time       192.5 ms
+seal size         2774096 bytes; receipt 2777196 bytes
+--- journal (all the verifier learns) ---
+rule pack sha256  61b5aa430707f7907879b64eba23a417c1d739210fe91e65b549768b152e2b68
+config commitment 3768873be42207b1c526f7140e378d29922cbc4421ffd4fbe0c899e3e504d15a
+device key        02757202f5ef23c9ee33eade9abf0229741b8786b6ff580a907ad9546b9c044c7c
+nonce             4be62142cc513f9dafa138ff502f927aaba0418aa487e5d10f64e8267633daa4
+exported at       1790153354 (unix)
+policy            Threshold { min_pass_percent: 80, critical: ["high"] }
+disclosure        threshold(false)
+peak RSS          9395 MiB
+receipt file      /home/sivaguru_rm/zk-receipts/salt.conf.threshold:80:high.composite.po2-20.bin

@@ -1,0 +1,2765 @@
+{
+ "literals": 394,
+ "untraced": 0,
+ "untraced_items": [],
+ "traced_items": [
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 63,
+   "literal": "1}",
+   "context": "ally proven (\\textbf{Auditor Fidelity, C1}) from what is operationally assumed (\\t",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 63,
+   "literal": "2}",
+   "context": "med (\\textbf{Device Semantic Fidelity, C2}). Across \\MutantsTotal{} targeted mutan",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 63,
+   "literal": "2.0",
+   "context": "roven relation, the zkVM verifies a TPM~2.0 quote over PCR~10 and replays and appra",
+   "traced_as": "standard name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 63,
+   "literal": "10",
+   "context": "zkVM verifies a TPM~2.0 quote over PCR~10 and replays and appraises the device's",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 63,
+   "literal": "2",
+   "context": "{independent AST oracle} (CiscoConfParse2 on CIS baselines), achieving \\OracleDec",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 63,
+   "literal": "1.0",
+   "context": "nary threshold evaluation leaks at most 1.0 bit of min-entropy under \\emph{any} pri",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 134,
+   "literal": "2",
+   "context": "n independent AST oracle (CiscoConfParse2 on CIS v4.1.0)}, compliance-sensitive m",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 134,
+   "literal": "4.1.0",
+   "context": "ent AST oracle (CiscoConfParse2 on CIS v4.1.0)}, compliance-sensitive mutation, and l",
+   "traced_as": "benchmark version (cited)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 136,
+   "literal": "1}",
+   "context": "proven (\\textbf{Auditor Fidelity, C1}) from what is operationally assumed (\\t",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 136,
+   "literal": "2}",
+   "context": "med (\\textbf{Device Semantic Fidelity, C2}).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 141,
+   "literal": "2.0",
+   "context": "ol binding compliance receipts to a TPM~2.0 attestation key, freshness challenges,",
+   "traced_as": "standard name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 142,
+   "literal": "2",
+   "context": "ent oracle validation via CiscoConfParse2 on CIS baselines (\\OracleDecidedRate\\%",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 143,
+   "literal": "1.0",
+   "context": "olicies under min-entropy leakage ($\\le 1.0$ bit under any prior for single binary",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 153,
+   "literal": "1",
+   "context": "(1)~\\textbf{Device:} a switch, router, or",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 153,
+   "literal": "2.0",
+   "context": "switch, router, or firewall with a TPM~2.0 holding an enrolled attestation key $(s",
+   "traced_as": "standard name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 154,
+   "literal": "2",
+   "context": "(2)~\\textbf{Prover (Operator):} the networ",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 155,
+   "literal": "3",
+   "context": "(3)~\\textbf{Verifier:} an external auditor",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 156,
+   "literal": "4",
+   "context": "(4)~\\textbf{Rule Publisher:} an authoritat",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 157,
+   "literal": "5",
+   "context": "(5)~\\textbf{Golden-Policy Authority:} the",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 165,
+   "literal": "1",
+   "context": "equirements govern the system: \\textbf{R1 (Confidentiality):} verifier learns onl",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 165,
+   "literal": "2",
+   "context": "s only the authorized verdict. \\textbf{R2 (Provenance):} proofs bind to device-au",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 165,
+   "literal": "3",
+   "context": "-authenticated configurations. \\textbf{R3 (Freshness):} verifications reflect cur",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 165,
+   "literal": "4",
+   "context": "cations reflect current state. \\textbf{R4 (Standard Integrity):} rule pack and po",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 165,
+   "literal": "5",
+   "context": "nd policy are verifier-pinned. \\textbf{R5 (Evidential Soundness):} inconclusive e",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 165,
+   "literal": "6",
+   "context": "nnot produce false compliance. \\textbf{R6 (Coverage):} fleet attestations cover a",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 167,
+   "literal": "1",
+   "context": "\\subsection{The C1/C2 Trust Boundary}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 167,
+   "literal": "2",
+   "context": "\\subsection{The C1/C2 Trust Boundary}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 171,
+   "literal": "1",
+   "context": "establishes \\textbf{Auditor Fidelity (C1)}. It",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 173,
+   "literal": "2}",
+   "context": "cts (\\textbf{Device Semantic Fidelity, C2}).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 187,
+   "literal": "1",
+   "context": "Property & Proven (C1) & Operationally Assumed & Outside Scop",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 187,
+   "literal": "2",
+   "context": "Operationally Assumed & Outside Scope (C2) \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 189,
+   "literal": "10",
+   "context": "}$ bound by AK quote over appraised PCR~10 & Active state uncorrupted out-of-band",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 189,
+   "literal": "6",
+   "context": "Active state uncorrupted out-of-band (A6) & Volatile uncommitted CLI buffer \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 190,
+   "literal": "3",
+   "context": "Control evaluation & Sound under Kleene 3-valued rules & Parser faithfully reflec",
+   "traced_as": "mathematical constant"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 190,
+   "literal": "4",
+   "context": "s & Parser faithfully reflects intent (A4) & Runtime ASIC forwarding tables \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 194,
+   "literal": "1",
+   "context": ")$ & Zero-knowledge soundness of zkVM (A1) & Side channels / repeated churn leaka",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 201,
+   "literal": "2",
+   "context": "Closing C2 completely is an unsolved challenge acr",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 203,
+   "literal": "1",
+   "context": "(1)~\\textbf{Running vs.\\ Startup:} unsaved",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 204,
+   "literal": "2",
+   "context": "(2)~\\textbf{Exported Text vs.\\ Forwarding",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 205,
+   "literal": "3",
+   "context": "(3)~\\textbf{Implicit Defaults:} unexported",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 206,
+   "literal": "4",
+   "context": "(4)~\\textbf{Dynamically Derived State:} ro",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 207,
+   "literal": "5",
+   "context": "(5)~\\textbf{Export Omission (A5):} export",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 207,
+   "literal": "5",
+   "context": "(5)~\\textbf{Export Omission (A5):} export mechanisms may omit active di",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 208,
+   "literal": "6",
+   "context": "(6)~\\textbf{Privilege-Dependent Views:} no",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 209,
+   "literal": "7",
+   "context": "(7)~\\textbf{Syntax Dialects:} CLI text dif",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 210,
+   "literal": "8",
+   "context": "(8)~\\textbf{Stale Replay:} exports may pre",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 211,
+   "literal": "9",
+   "context": "(9)~\\textbf{Compromised Exporter:} comprom",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 212,
+   "literal": "10",
+   "context": "(10)~\\textbf{Key Custody:} software keys la",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 213,
+   "literal": "1",
+   "context": "c{zkNetAudit} cryptographically proves C1 and binds C2 to the authenticated expor",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 213,
+   "literal": "2",
+   "context": "cryptographically proves C1 and binds C2 to the authenticated export; we test th",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 213,
+   "literal": "2",
+   "context": "nticated export; we test the remaining C2 gap empirically via behavioral probing",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 221,
+   "literal": "2",
+   "context": "nfiguration file directly to \\texttt{tpm2\\_sign}. A signature from a key the adve",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 224,
+   "literal": "10",
+   "context": "nds TPM Platform Configuration Register~10 (PCR~10) with every executed file, exec",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 224,
+   "literal": "10",
+   "context": "Platform Configuration Register~10 (PCR~10) with every executed file, executable m",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 224,
+   "literal": "256}",
+   "context": "utes $\\mathit{com} = \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_c \\| s \\| \\mathrm{SHA\\text",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 224,
+   "literal": "256}",
+   "context": "athrm{Dom}_c \\| s \\| \\mathrm{SHA\\text{-}256}(C))$ and $q = \\mathrm{SHA\\text{-}256}(\\",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 224,
+   "literal": "256}",
+   "context": "-}256}(C))$ and $q = \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_q \\| N \\| t \\| \\mathit{com",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 224,
+   "literal": "10",
+   "context": "m})$, and requests a TPM Quote over PCR~10 with qualifying data $q$. The operator",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 224,
+   "literal": "256}",
+   "context": "m}$ rather than raw $\\mathrm{SHA\\text{-}256}(C)$ precludes offline dictionary confir",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 226,
+   "literal": "2",
+   "context": "configuration $C'$ and call \\texttt{tpm2\\_quote} directly. Provenance therefore",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 227,
+   "literal": "1",
+   "context": "(1)~\\emph{Key authorization:} the AK is a",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 227,
+   "literal": "0",
+   "context": "hPolicy is PolicyPCR over the boot PCRs~0--7 (optionally under PolicyAuthorize),",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 227,
+   "literal": "7",
+   "context": "licy is PolicyPCR over the boot PCRs~0--7 (optionally under PolicyAuthorize), so",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 227,
+   "literal": "10",
+   "context": "ns only in the measured boot state. PCR~10 is deliberately \\emph{not} in the polic",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 228,
+   "literal": "2",
+   "context": "(2)~\\emph{MAC lock-down:} an SELinux polic",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 228,
+   "literal": "10",
+   "context": "asures the locked policy state into PCR~10;",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 229,
+   "literal": "3",
+   "context": "(3)~\\emph{In-proof appraisal:} $\\mathrm{IM",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 242,
+   "literal": "1",
+   "context": "T1 & Prover $\\to$ Arbitrary compute $\\to$",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 242,
+   "literal": "1",
+   "context": "PASS & zkVM computational soundness & A1 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 243,
+   "literal": "2",
+   "context": "T2 & Prover $\\to$ Config rewrite $\\to$ Ben",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 243,
+   "literal": "2,",
+   "context": "AC lock-down; in-proof IMA appraisal & A2, A3, A6 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 243,
+   "literal": "3,",
+   "context": "ock-down; in-proof IMA appraisal & A2, A3, A6 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 243,
+   "literal": "6",
+   "context": "down; in-proof IMA appraisal & A2, A3, A6 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 244,
+   "literal": "3",
+   "context": "T3 & Prover $\\to$ Replay proof $\\to$ Stale",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 245,
+   "literal": "4",
+   "context": "T4 & Prover $\\to$ Drop failing router $\\to",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 245,
+   "literal": "2",
+   "context": "PASS & Merkle inventory root $\\rho$ & A2 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 246,
+   "literal": "5",
+   "context": "T5 & Prover $\\to$ Downgrade pack $\\to$ Wea",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 246,
+   "literal": "2",
+   "context": "y & Public input pinning ($H(R), D$) & A2 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 247,
+   "literal": "6",
+   "context": "T6 & Auditor $\\to$ Syntax divergence $\\to$",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 247,
+   "literal": "4",
+   "context": "\\to$ Misparsing & Independent oracle \\& 4 layers & A4 \\\\",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 247,
+   "literal": "4",
+   "context": "ing & Independent oracle \\& 4 layers & A4 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 248,
+   "literal": "7",
+   "context": "T7 & Verifier $\\to$ Inspect receipt $\\to$",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 248,
+   "literal": "1,",
+   "context": "ero knowledge, salted $\\mathit{com}$ & A1, A2 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 248,
+   "literal": "2",
+   "context": "knowledge, salted $\\mathit{com}$ & A1, A2 \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 249,
+   "literal": "8",
+   "context": "T8 & Verifier $\\to$ Multi-epoch query $\\to",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 249,
+   "literal": "1.0",
+   "context": "Map surface & Minimum-disclosure ($\\le 1.0$ bit) & QIF \\\\",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 252,
+   "literal": "2",
+   "context": "defenses, and underlying assumptions. T2 is bounded by the AK quote over the exp",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 252,
+   "literal": "6",
+   "context": "lock-down, and in-proof IMA appraisal. T6 denotes an explicit semantic boundary.}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 260,
+   "literal": "1",
+   "context": "\\textbf{A1:} The underlying zkVM proof system is c",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 261,
+   "literal": "2",
+   "context": "\\textbf{A2:} SHA-256 is collision-resistant and be",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 261,
+   "literal": "256",
+   "context": "\\textbf{A2:} SHA-256 is collision-resistant and behaves as a",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 262,
+   "literal": "3",
+   "context": "\\textbf{A3:} TPM AK signatures (ECDSA P-256) are E",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 262,
+   "literal": "256",
+   "context": "\\textbf{A3:} TPM AK signatures (ECDSA P-256) are EUF-CMA secure and $sk_{\\text{AK}}",
+   "traced_as": "curve name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 263,
+   "literal": "4",
+   "context": "\\textbf{A4:} The in-proof parser and evaluation lo",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 264,
+   "literal": "5",
+   "context": "\\textbf{A5:} The device export represents a comple",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 265,
+   "literal": "6",
+   "context": "\\textbf{A6:} Platform integrity: the kernel, IMA,",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 285,
+   "literal": "0",
+   "context": "\\item \\textbf{Tier L0 (Unbound Commitment):} The prover prove",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 288,
+   "literal": "1",
+   "context": "\\item \\textbf{Tier L1 (In-Proof ZK-Appraised Attestation):} T",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 288,
+   "literal": "10",
+   "context": "d exporter obtains a TPM Quote over PCR~10 with qualifying data $q = \\mathrm{SHA\\t",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 288,
+   "literal": "256}",
+   "context": "qualifying data $q = \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_q \\| N \\| t \\| \\mathit{com",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 289,
+   "literal": "256}",
+   "context": "vice signature over $\\mathrm{SHA\\text{-}256}(C)$: $\\mathit{com}$ is computed by the",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 290,
+   "literal": "2",
+   "context": "\\item \\textbf{Tier L2 (Notarized Retrieval):} An external not",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 294,
+   "literal": "2",
+   "context": "and \\texttt{sign}, then runs \\texttt{TPM2\\_MakeCredential} to encrypt a fresh sec",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 294,
+   "literal": "2",
+   "context": "can recover the secret with \\texttt{TPM2\\_ActivateCredential}, so returning it p",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 331,
+   "literal": "256",
+   "context": "SHA-256 digest $H(R)$ as a public input. The gu",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 340,
+   "literal": "256}",
+   "context": "\\mathit{rp} &= \\mathrm{SHA\\text{-}256}(R)  \\\\",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 341,
+   "literal": "256}",
+   "context": "\\mathit{com} &= \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_c \\| s \\| \\mathrm{SHA\\text",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 341,
+   "literal": "256}",
+   "context": "athrm{Dom}_c \\| s \\| \\mathrm{SHA\\text{-}256}(C))  \\\\",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 342,
+   "literal": "256}",
+   "context": "q &= \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_q \\| N \\| t \\| \\mathit{com",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 343,
+   "literal": "10},",
+   "context": "hrm{Quote.Vfy}\\big(pk_{\\text{AK}}, PCR_{10}, q, \\text{quote}_{\\text{AK}}\\big)  \\\\",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 344,
+   "literal": "10},",
+   "context": "ise}\\big(\\mathcal{L}_{\\text{IMA}}, PCR_{10}, H(\\mathcal{P}_{\\text{golden}})\\big)  \\\\",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 348,
+   "literal": "256",
+   "context": "_ATTEST}, requires a quote over the SHA-256 bank with exactly PCR~10 selected, veri",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 348,
+   "literal": "10",
+   "context": "over the SHA-256 bank with exactly PCR~10 selected, verifies the AK's ECDSA signa",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 349,
+   "literal": "256",
+   "context": "ical data), recomputes each entry's SHA-256 template hash rather than trusting the",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 349,
+   "literal": "10}",
+   "context": "e, and extends it into a replayed $PCR_{10}$, which must match the quoted digest. I",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 371,
+   "literal": "256}",
+   "context": "le root over leaves $\\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_{\\text{leaf}} \\| pk_{\\text",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 371,
+   "literal": "1},",
+   "context": "ed attestation keys $S = (pk_{\\text{AK},1}, \\dots, pk_{\\text{AK},k})$. The AK is a",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 374,
+   "literal": "1",
+   "context": "(1) strictly ascending attestation keys, (",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 374,
+   "literal": "2",
+   "context": ") strictly ascending attestation keys, (2) identical pinned rule pack $H(R)$, dis",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 374,
+   "literal": "3",
+   "context": "{\\text{golden}})$ across all receipts, (3) freshness timestamps $t_i \\in W$, and",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 374,
+   "literal": "4",
+   "context": "freshness timestamps $t_i \\in W$, and (4) that the",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 384,
+   "literal": "1",
+   "context": "(1) whenever $\\mathcal{E}_{\\text{leaf}}(f,",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 385,
+   "literal": "2",
+   "context": "(2) whenever $\\mathcal{E}_{\\text{leaf}}(f,",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 386,
+   "literal": "3",
+   "context": "(3) whenever $C$ lacks explicit evidence a",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 397,
+   "literal": "4,",
+   "context": "g Kleene connectives. Under Assumption A4, if all leaf evaluations are auditor-sou",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 398,
+   "literal": "1",
+   "context": "(1) a verdict $\\mathcal{E}(c, \\mathcal{P}_",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 399,
+   "literal": "2",
+   "context": "(2) a verdict $\\mathcal{E}(c, \\mathcal{P}_",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 400,
+   "literal": "3",
+   "context": "(3) missing, unmodeled, or ambiguous evide",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 401,
+   "literal": "1",
+   "context": "undness within the proven computation (C1). It establishes that the compliance co",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 401,
+   "literal": "2",
+   "context": "elity remains an operational property (C2/A6).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 401,
+   "literal": "6",
+   "context": "ty remains an operational property (C2/A6).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 406,
+   "literal": "1",
+   "context": "sfy computational knowledge soundness (A1), $\\mathrm{SHA\\text{-}256}$ be collisio",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 406,
+   "literal": "256}",
+   "context": "dge soundness (A1), $\\mathrm{SHA\\text{-}256}$ be collision-resistant (A2), and TPM A",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 406,
+   "literal": "2",
+   "context": "A\\text{-}256}$ be collision-resistant (A2), and TPM AK signatures be EUF-CMA secu",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 406,
+   "literal": "3",
+   "context": "d TPM AK signatures be EUF-CMA secure (A3). If a verifier accepts receipt $\\pi$ w",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 407,
+   "literal": "1",
+   "context": "(1) the TPM holding $sk_{\\text{AK}}$ signe",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 407,
+   "literal": "10}",
+   "context": "_{\\text{AK}}$ signed a quote over $PCR_{10}$ whose qualifying data is $q = \\mathrm{",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 407,
+   "literal": "256}",
+   "context": "lifying data is $q = \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_q \\| N \\| t \\| \\mathit{com",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 408,
+   "literal": "2",
+   "context": "(2) compliance evaluation executed over co",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 408,
+   "literal": "256}",
+   "context": "d by $\\mathit{com} = \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_c \\| s \\| \\mathrm{SHA\\text",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 408,
+   "literal": "256}",
+   "context": "athrm{Dom}_c \\| s \\| \\mathrm{SHA\\text{-}256}(C))$ under pinned rule pack $H(R)$ and",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 409,
+   "literal": "3",
+   "context": "(3) nonce $N$ matches the verifier challen",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 409,
+   "literal": "10}",
+   "context": "text{IMA}}$ replays to the quoted $PCR_{10}$ in which every measurement is allowed",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 410,
+   "literal": "1",
+   "context": "blished within the proven computation (C1). That only the exporter could have obt",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 410,
+   "literal": "3",
+   "context": "have obtained this quote follows from (3) together with A6 (the MAC policy it ce",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 410,
+   "literal": "6",
+   "context": "s quote follows from (3) together with A6 (the MAC policy it certifies is enforce",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 410,
+   "literal": "2",
+   "context": "ICs remains an operational assumption (C2).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 415,
+   "literal": "1},",
+   "context": "Let $S = (pk_{\\text{AK},1}, \\dots, pk_{\\text{AK},k})$ be an enrolle",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 415,
+   "literal": "256}",
+   "context": "\\mathrm{MerkleRoot}(\\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_{\\text{leaf}} \\| pk_{\\text",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 415,
+   "literal": "1}",
+   "context": "hrm{Dom}_{\\text{leaf}} \\| pk_{\\text{AK},1}), \\dots)$ be its domain-separated Merkl",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 415,
+   "literal": "1",
+   "context": "den}}), D, W)$, then under Assumptions A1--A3:",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 415,
+   "literal": "3",
+   "context": "}), D, W)$, then under Assumptions A1--A3:",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 416,
+   "literal": "1,",
+   "context": "$k$ valid member receipts $\\Pi = \\{\\pi_1, \\dots, \\pi_k\\}$ whose attestation keys",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 422,
+   "literal": "1",
+   "context": "Under Assumptions A1 (computational zero-knowledge via rando",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 422,
+   "literal": "2",
+   "context": "cution trace polynomial blinding~) and A2 (random oracle model for $\\mathrm{SHA\\t",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 422,
+   "literal": "256}",
+   "context": "om oracle model for $\\mathrm{SHA\\text{-}256}$), the verifier's complete view $\\maths",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 424,
+   "literal": "1",
+   "context": "(1) \\textbf{Composite STARK Receipts:} Mul",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 425,
+   "literal": "2",
+   "context": "(2) \\textbf{Succinct STARK Receipts:} Recu",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 425,
+   "literal": "1",
+   "context": "tional zero-knowledge is assumed under A1 for RISC Zero's construction (relying o",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 426,
+   "literal": "16",
+   "context": "pts can optionally be lifted via a Groth16 SNARK wrapper for on-chain verification",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 427,
+   "literal": "256}",
+   "context": "m}$ rather than raw $\\mathrm{SHA\\text{-}256}(C)$, ensuring the verifier learns zero",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 438,
+   "literal": "1",
+   "context": "\\item \\textbf{L1 (Explicit Output):} Information disclos",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 440,
+   "literal": "2",
+   "context": "bounded by $\\log_2|\\mathcal{Y}|$. For a single fixed binar",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 440,
+   "literal": "2",
+   "context": "ry threshold evaluation ($|\\mathcal{Y}|=2$), min-entropy leakage is at most",
+   "traced_as": "mathematical constant"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 441,
+   "literal": "2",
+   "context": "$\\log_2(2) = \\mathbf{1.0\\text{ bit}}$ under \\em",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 441,
+   "literal": "2",
+   "context": "$\\log_2(2) = \\mathbf{1.0\\text{ bit}}$ under \\emph",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 441,
+   "literal": "1.0",
+   "context": "$\\log_2(2) = \\mathbf{1.0\\text{ bit}}$ under \\emph{any} prior dis",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 443,
+   "literal": "2",
+   "context": "\\item \\textbf{L2 (Proof Metadata):} Prover runtime, memo",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 444,
+   "literal": "1",
+   "context": "size $|C|$, and at L1 also with the length of the IMA log. Co",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 445,
+   "literal": "16",
+   "context": "s end to end (Table~). An optional Groth16 wrapper would compress proofs further f",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 446,
+   "literal": "4",
+   "context": "\\item \\textbf{L4 (Golden-Policy Membership):} The public",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 447,
+   "literal": "3",
+   "context": "\\item \\textbf{L3 (Temporal/Relational):} Repeated attest",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 457,
+   "literal": "0,",
+   "context": "$\\mathrm{Threshold}(0,\\emptyset)$---a trivial pass---and aggre",
+   "traced_as": "policy parameter (definition)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 467,
+   "literal": "3.0.6",
+   "context": "atively as well as inside the RISC Zero 3.0.6",
+   "traced_as": "toolchain version"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 474,
+   "literal": "32",
+   "context": "serialization widens every byte to a 32-bit word, causing massive cycle inflati",
+   "traced_as": "design constant"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 476,
+   "literal": "26",
+   "context": "ing:} The guest parser assigns lines to 26 alphabetic buckets based",
+   "traced_as": "design constant"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 504,
+   "literal": "1",
+   "context": "(1)~\\textbf{Layer 1 (Port Fidelity):} impl",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 504,
+   "literal": "1",
+   "context": "(1)~\\textbf{Layer 1 (Port Fidelity):} implementation consis",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 505,
+   "literal": "2",
+   "context": "(2)~\\textbf{Layer 2 (Metamorphic Fuzzing):",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 505,
+   "literal": "2",
+   "context": "(2)~\\textbf{Layer 2 (Metamorphic Fuzzing):} grammar resilie",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 506,
+   "literal": "3",
+   "context": "(3)~\\textbf{Layer 3 (Independent Oracle \\&",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 506,
+   "literal": "3",
+   "context": "(3)~\\textbf{Layer 3 (Independent Oracle \\& Mutation):} cros",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 506,
+   "literal": "2}",
+   "context": "valuation against \\texttt{CiscoConfParse2}~ on CIS baselines~ (\\OracleVerdicts{} v",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 507,
+   "literal": "4",
+   "context": "(4)~\\textbf{Layer 4 (Behavioral Probing):}",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 507,
+   "literal": "4",
+   "context": "(4)~\\textbf{Layer 4 (Behavioral Probing):} runtime probing",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 508,
+   "literal": "4",
+   "context": "Only Layer 4 provides runtime evidence; Layers 1--3",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 508,
+   "literal": "1",
+   "context": "yer 4 provides runtime evidence; Layers 1--3 provide implementation and semantic",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 508,
+   "literal": "3",
+   "context": "4 provides runtime evidence; Layers 1--3 provide implementation and semantic con",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 517,
+   "literal": "1",
+   "context": "(1)~\\textbf{Stanford Backbone (Production)",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 518,
+   "literal": "2",
+   "context": "(2)~\\textbf{Internet2 Backbone (Production",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 518,
+   "literal": "2",
+   "context": "(2)~\\textbf{Internet2 Backbone (Production):} \\CorpusJunosPro",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 518,
+   "literal": "2",
+   "context": "Juniper Junos configurations from Config2Spec~ (\\CorpusJunosProdMinLines--\\Corpus",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 519,
+   "literal": "3",
+   "context": "(3)~\\textbf{Third-Party Fixtures:} \\Corpus",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 520,
+   "literal": "4",
+   "context": "(4)~\\textbf{Grammatical Fragments:} \\Corpu",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 521,
+   "literal": "5",
+   "context": "(5)~\\textbf{Adversarial Metamorphic Mutant",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 522,
+   "literal": "6",
+   "context": "(6)~\\textbf{Compliance-Sensitive Mutants:}",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 527,
+   "literal": "1",
+   "context": "Evaluations use three rule baselines: (1) a baseline \\RulesCisIos-control CIS Be",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 527,
+   "literal": "2",
+   "context": "isJunos{} controls for Juniper Junos), (2) an upgraded \\RulesStig-control DoD STI",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 527,
+   "literal": "3",
+   "context": "ol DoD STIG profile for Cisco IOS, and (3) an expanded \\RulesExpanded-control CIS",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 529,
+   "literal": "7",
+   "context": "ng and verification run on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WS",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 529,
+   "literal": "250",
+   "context": "and verification run on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WSL2 L",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 529,
+   "literal": "16",
+   "context": "verification run on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WSL2 Linux",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 529,
+   "literal": "12",
+   "context": "on run on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WSL2 Linux), CPU onl",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 529,
+   "literal": "2",
+   "context": "250 (16 vCPUs, 12~GB RAM assigned to WSL2 Linux), CPU only. Cycle counts",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 532,
+   "literal": "44",
+   "context": "} For attestation we run a Fedora Cloud~44 virtual machine (QEMU, software emulati",
+   "traced_as": "testbed OS version"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 532,
+   "literal": "2.0",
+   "context": "e (QEMU, software emulation) with a TPM~2.0 provided by \\texttt{swtpm}, SeaBIOS mea",
+   "traced_as": "standard name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 532,
+   "literal": "0",
+   "context": "swtpm}, SeaBIOS measured boot into PCRs~0--7, Linux IMA (SHA-256, \\texttt{ima-ng}",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 532,
+   "literal": "7,",
+   "context": "pm}, SeaBIOS measured boot into PCRs~0--7, Linux IMA (SHA-256, \\texttt{ima-ng}) me",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 532,
+   "literal": "256,",
+   "context": "red boot into PCRs~0--7, Linux IMA (SHA-256, \\texttt{ima-ng}) measuring executions,",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 532,
+   "literal": "10,",
+   "context": "are, and SELinux critical data into PCR~10, SELinux enforcing with the exporter mod",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 532,
+   "literal": "0",
+   "context": "under the EK with authPolicy PolicyPCR(0--7) and enrolled by MakeCredential/Acti",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 532,
+   "literal": "7",
+   "context": "der the EK with authPolicy PolicyPCR(0--7) and enrolled by MakeCredential/Activat",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 537,
+   "literal": "1",
+   "context": "ers eight research questions: \\textbf{RQ1 (Fidelity)} across dialects (\\S); \\text",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 537,
+   "literal": "2",
+   "context": "elity)} across dialects (\\S); \\textbf{RQ2 (Mutation Sensitivity)} to intentional",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 537,
+   "literal": "3",
+   "context": "intentional regressions (\\S); \\textbf{RQ3 (Disclosure Leakage)} under bounded pol",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 537,
+   "literal": "4",
+   "context": "under bounded policies (\\S); \\textbf{RQ4 (Fleet Scaling)} and omission resistanc",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 537,
+   "literal": "5",
+   "context": "and omission resistance (\\S); \\textbf{RQ5 (Security and Attacks)} against active",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 537,
+   "literal": "6",
+   "context": "against active evasion (\\S); \\textbf{RQ6 (Rule Evolution)} across standards (\\S)",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 537,
+   "literal": "7",
+   "context": "tion)} across standards (\\S); \\textbf{RQ7 (Prover Costs)} and optimization (\\S);",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 537,
+   "literal": "8",
+   "context": ")} and optimization (\\S); and \\textbf{RQ8 (Behavioral Probing)} on running device",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 539,
+   "literal": "1",
+   "context": "\\subsection{RQ1: Fidelity and Robustness}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 553,
+   "literal": "2",
+   "context": "endent Oracle Validation (CiscoConfParse2 on CIS Baselines):}",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 554,
+   "literal": "2}",
+   "context": "implemented using \\texttt{CiscoConfParse2}~ evaluating CIS Cisco IOS 15 Benchmark",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 554,
+   "literal": "15",
+   "context": "coConfParse2}~ evaluating CIS Cisco IOS 15 Benchmark v4.1.0 specifications~ (\\S, L",
+   "traced_as": "benchmark version (cited)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 554,
+   "literal": "4.1.0",
+   "context": "evaluating CIS Cisco IOS 15 Benchmark v4.1.0 specifications~ (\\S, Layer~3). While Ba",
+   "traced_as": "benchmark version (cited)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 554,
+   "literal": "3",
+   "context": "hmark v4.1.0 specifications~ (\\S, Layer~3). While Batfish~ models routing and dat",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 554,
+   "literal": "2",
+   "context": "ries on the configuration tree. Internet2 Junos configurations are excluded becau",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 554,
+   "literal": "2}",
+   "context": "excluded because \\texttt{CiscoConfParse2} targets Cisco syntax; writing a custom",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 559,
+   "literal": "08.",
+   "context": "ancy{} definitive case (\\texttt{sample\\_08.ios} for VTY access-classes), the CIS be",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 562,
+   "literal": "2.2.2",
+   "context": "was known, so the logging control (CIS 2.2.2--2.2.4) in the \\OracleVerdicts{}-verdic",
+   "traced_as": "benchmark section number (cited)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 562,
+   "literal": "2.2.4",
+   "context": "own, so the logging control (CIS 2.2.2--2.2.4) in the \\OracleVerdicts{}-verdict evalu",
+   "traced_as": "benchmark section number (cited)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 562,
+   "literal": "2",
+   "context": "ng\\_oracle\\_check.py}). A CiscoConfParse2 query anchored at the line start does \\",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 562,
+   "literal": "3",
+   "context": "ectness argument does not rest on Layer~3 alone and includes behavioral probing (",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 562,
+   "literal": "4",
+   "context": "and includes behavioral probing (Layer~4).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 566,
+   "literal": "2",
+   "context": "\\subsection{RQ2: Compliance-Sensitive Mutation}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 575,
+   "literal": "5",
+   "context": "f unrelated controls (\\texttt{results/rq5\\_mutation\\_*.tsv}); the in-proof audito",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 583,
+   "literal": "3",
+   "context": "\\subsection{RQ3: Disclosure Leakage}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 592,
+   "literal": "3",
+   "context": "obtained by exact enumeration over all $3^{\\LeakControls} = \\LeakVectors$ possibl",
+   "traced_as": "exponent is a macro"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 598,
+   "literal": "2",
+   "context": "leakage is bounded by $\\log_2$ of the cardinality of the range~.",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 599,
+   "literal": "2",
+   "context": "\\textsc{threshold} leaks at most $\\log_2(2) = \\mathbf{1.0\\text{ bit}}$ to \\emph{",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 599,
+   "literal": "2",
+   "context": "textsc{threshold} leaks at most $\\log_2(2) = \\mathbf{1.0\\text{ bit}}$ to \\emph{an",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 599,
+   "literal": "1.0",
+   "context": "old} leaks at most $\\log_2(2) = \\mathbf{1.0\\text{ bit}}$ to \\emph{any} adversary",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 605,
+   "literal": "0",
+   "context": "rection), a static configuration ($\\rho=0$) yields an empirical Shannon mutual in",
+   "traced_as": "mathematical constant"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 607,
+   "literal": "4",
+   "context": "\\subsection{RQ4: Fleet Scaling and Omission Resistance}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 612,
+   "literal": "2,",
+   "context": "evaluates recursive fleet proofs across 2, 4, and 8 devices, each member proved wi",
+   "traced_as": "experiment parameter (fleet sizes chosen)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 612,
+   "literal": "4,",
+   "context": "luates recursive fleet proofs across 2, 4, and 8 devices, each member proved with",
+   "traced_as": "experiment parameter (fleet sizes chosen)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 612,
+   "literal": "8",
+   "context": "recursive fleet proofs across 2, 4, and 8 devices, each member proved with attest",
+   "traced_as": "experiment parameter (fleet sizes chosen)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 619,
+   "literal": "5",
+   "context": "\\subsection{RQ5: Security and Attack Evaluation}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 626,
+   "literal": "1",
+   "context": "\\item \\textbf{T1 (Tampered Execution):} Flipping one byt",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 626,
+   "literal": "1",
+   "context": "of a receipt makes verification fail (A1).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "2",
+   "context": "\\item \\textbf{T2 (Configuration Substitution) --- the fo",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "0}",
+   "context": "M for a quote through \\texttt{/dev/tpmrm0} (X1) and \\texttt{/dev/tpm0} (X2); SELin",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "1",
+   "context": "a quote through \\texttt{/dev/tpmrm0} (X1) and \\texttt{/dev/tpm0} (X2); SELinux r",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "0}",
+   "context": "t{/dev/tpmrm0} (X1) and \\texttt{/dev/tpm0} (X2); SELinux refuses both opens. Root",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "2",
+   "context": "v/tpmrm0} (X1) and \\texttt{/dev/tpm0} (X2); SELinux refuses both opens. Root then",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "3",
+   "context": "tries a fresh device node for the TPM (X3), lifting the lock (\\texttt{setenforce}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "4",
+   "context": "t{load\\_policy}, relabelling the node; X4a--e), and executing an offline-modified",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "5",
+   "context": "g an offline-modified exporter binary (X5). Each device-side attempt is refused.",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "0",
+   "context": "ccepted for the running configuration (C0), but refused for the sanitized one ($\\",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "1",
+   "context": "tized one ($\\mathit{extraData} \\ne q$; P1), the offline-modified exporter's evide",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "5",
+   "context": "refused by the in-proof IMA appraisal (X5; \\texttt{NotInPolicy}), and a genuine e",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 627,
+   "literal": "2",
+   "context": "approved program is similarly refused (P2). Overall \\AttacksPassed{} of \\AttacksT",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 628,
+   "literal": "3",
+   "context": "\\item \\textbf{T3 (Stale Replay):} A receipt checked agai",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 628,
+   "literal": "5",
+   "context": "window, is rejected (\\texttt{results/rq5\\_verifier\\_tests.json}).",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 629,
+   "literal": "4",
+   "context": "\\item \\textbf{T4 (Device Omission):} Aggregating $k-1$ o",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 629,
+   "literal": "1",
+   "context": "f{T4 (Device Omission):} Aggregating $k-1$ of $k$ devices yields a divergent Merk",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 630,
+   "literal": "5",
+   "context": "\\item \\textbf{T5 (Policy Weakening):} Receipts checked a",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 630,
+   "literal": "0,",
+   "context": "pack, a degenerate $\\mathrm{Threshold}(0,\\emptyset)$, or a different $H(\\mathcal{",
+   "traced_as": "policy parameter (definition)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 632,
+   "literal": "1",
+   "context": "fore requires breaking zkVM soundness (A1), SHA-256 collision resistance (A2), AK",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 632,
+   "literal": "256",
+   "context": "uires breaking zkVM soundness (A1), SHA-256 collision resistance (A2), AK unforgeab",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 632,
+   "literal": "2",
+   "context": "ss (A1), SHA-256 collision resistance (A2), AK unforgeability (A3), or the platfo",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 632,
+   "literal": "3",
+   "context": "on resistance (A2), AK unforgeability (A3), or the platform integrity the MAC pol",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 632,
+   "literal": "6",
+   "context": "orm integrity the MAC policy provides (A6).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 634,
+   "literal": "6",
+   "context": "\\subsection{RQ6: Rule-Pack Evolution and Scale}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 645,
+   "literal": "7",
+   "context": "he upgraded standard (\\texttt{results/rq7\\_reproving.tsv}).",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 648,
+   "literal": "15",
+   "context": "g suite directly from the CIS Cisco IOS 15 Benchmark v4.1.0~ (sections 1.1--3.3),",
+   "traced_as": "benchmark version (cited)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 648,
+   "literal": "4.1.0",
+   "context": "ly from the CIS Cisco IOS 15 Benchmark v4.1.0~ (sections 1.1--3.3), covering AAA, ban",
+   "traced_as": "benchmark version (cited)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 648,
+   "literal": "1.1",
+   "context": "isco IOS 15 Benchmark v4.1.0~ (sections 1.1--3.3), covering AAA, banners, control-p",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 648,
+   "literal": "3.3",
+   "context": "IOS 15 Benchmark v4.1.0~ (sections 1.1--3.3), covering AAA, banners, control-plane",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 648,
+   "literal": "9",
+   "context": "figuration (canonical digest \\texttt{acc9ac76...}).",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 648,
+   "literal": "76...}",
+   "context": "uration (canonical digest \\texttt{acc9ac76...}).",
+   "traced_as": "identifier in \\texttt"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 653,
+   "literal": "80",
+   "context": "acy devices fail high thresholds ($\\tau=80\\%$). In practice, this is resolved via:",
+   "traced_as": "policy parameter (definition)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 653,
+   "literal": "1",
+   "context": "$). In practice, this is resolved via: (1)~\\emph{Tiered profiles:} auditing again",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 653,
+   "literal": "1",
+   "context": "ting against scoped profiles (CIS Level 1 vs.\\ 2); (2)~\\emph{Flexible disclosures",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 653,
+   "literal": "2",
+   "context": "ainst scoped profiles (CIS Level 1 vs.\\ 2); (2)~\\emph{Flexible disclosures:} repo",
+   "traced_as": "label, section number or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 653,
+   "literal": "2",
+   "context": "scoped profiles (CIS Level 1 vs.\\ 2); (2)~\\emph{Flexible disclosures:} reporting",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 653,
+   "literal": "3",
+   "context": "t{Fail})$) with bounded review limits; (3)~\\emph{Refusal of false assurance:} mis",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 655,
+   "literal": "7",
+   "context": "\\subsection{RQ7: Prover and Verifier Performance}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 666,
+   "literal": "71.4",
+   "context": "indexing alone removed 71.4\\% of line-scanning cycles, and together",
+   "traced_as": "development history, explicitly marked as not re-measured (results/profile_*.tsv)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 666,
+   "literal": "81.3",
+   "context": "s, and together with raw byte streaming 81.3\\% of total guest cycles. Both optimizat",
+   "traced_as": "development history, explicitly marked as not re-measured (results/profile_*.tsv)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 668,
+   "literal": "8",
+   "context": "\\subsection{RQ8: Behavioral Validation via Live Device",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 673,
+   "literal": "5",
+   "context": "nning-config}, an empirical failure of A5 (export completeness), which is why beh",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 673,
+   "literal": "4",
+   "context": "a commercial vendor NOS image, so Layer~4 covers one open-source NOS only.",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 677,
+   "literal": "10.",
+   "context": "d $q$, and obtains an AK quote over PCR~10. The prover then proves the relation of",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 677,
+   "literal": "1",
+   "context": "ing every pinned public input. The Task-1 acceptance tests run the same relation",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 683,
+   "literal": "1",
+   "context": "auditable primitives: zkVM soundness (A1), the rule-pack digest ($H(R)$), and th",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 683,
+   "literal": "1",
+   "context": "tory root ($\\rho$), and, for attested (L1) evidence, five further parties: the \\t",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 683,
+   "literal": "3",
+   "context": "EK against which each AK is enrolled (A3); the \\textbf{Linux kernel's IMA subsys",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 683,
+   "literal": "6",
+   "context": "at keeps a root operator from the TPM (A6). Each is narrower than trusting the op",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 691,
+   "literal": "0",
+   "context": "extbf{Trust Root Reconciliation:} Tier L0 evidence is archival and pure math: pro",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 691,
+   "literal": "1",
+   "context": "verifiable offline indefinitely. Tier L1 attestation introduces operational trus",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 692,
+   "literal": "1",
+   "context": "(1)~heavy configuration parsing and compli",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 693,
+   "literal": "2",
+   "context": "(2)~the device TPM executes no auditing co",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 694,
+   "literal": "3",
+   "context": "(3)~in-proof ZK-appraisal hides the device",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 706,
+   "literal": "9683",
+   "context": "\\textbf{Remote Attestation:} RATS~, RFC~9683~, and property-based attestation~ stand",
+   "traced_as": "standard number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 712,
+   "literal": "1",
+   "context": "(1)~\\textbf{C1 vs.\\ C2 Boundary:} \\textsc{",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 712,
+   "literal": "1",
+   "context": "(1)~\\textbf{C1 vs.\\ C2 Boundary:} \\textsc{zkNetAudit}",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 712,
+   "literal": "2",
+   "context": "(1)~\\textbf{C1 vs.\\ C2 Boundary:} \\textsc{zkNetAudit} proves e",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 713,
+   "literal": "2",
+   "context": "(2)~\\textbf{Export Completeness (A5):} as",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 713,
+   "literal": "5",
+   "context": "(2)~\\textbf{Export Completeness (A5):} as exposed in our FRRouting probe, e",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 714,
+   "literal": "3",
+   "context": "(3)~\\textbf{Prover Overhead:} proving take",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 715,
+   "literal": "4",
+   "context": "(4)~\\textbf{Repeated-Query Composition:} t",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 715,
+   "literal": "1.0",
+   "context": "f{Repeated-Query Composition:} the $\\le 1.0$-bit min-entropy leakage bound applies",
+   "traced_as": "theorem constant: log2 of a binary range"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 716,
+   "literal": "5",
+   "context": "(5)~\\textbf{Vendor Dialect Coverage:} in-p",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 717,
+   "literal": "6",
+   "context": "(6)~\\textbf{Load-Time vs.\\ Runtime Integri",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 717,
+   "literal": "2",
+   "context": "aded, not what a running process does. T2 holds against a root operator only whil",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 717,
+   "literal": "6",
+   "context": "confines root and cannot be reloaded (A6); a kernel or exporter exploit at runti",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 718,
+   "literal": "7",
+   "context": "(7)~\\textbf{Key Custody and Testbed:} our",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 739,
+   "literal": "4.",
+   "context": "ndness by Definition~ under Assumption A4. If an atomic leaf evaluates to $\\mathrm",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 740,
+   "literal": "1",
+   "context": "Inductive step: For conjunction $c_1 \\land c_2$, the result is $\\mathrm{True",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 740,
+   "literal": "2",
+   "context": "tive step: For conjunction $c_1 \\land c_2$, the result is $\\mathrm{True}$ if and",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 740,
+   "literal": "1",
+   "context": "$\\mathrm{True}$ if and only if both $c_1$ and $c_2$ evaluate to $\\mathrm{True}$.",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 740,
+   "literal": "2",
+   "context": "True}$ if and only if both $c_1$ and $c_2$ evaluate to $\\mathrm{True}$. By the in",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 745,
+   "literal": "1",
+   "context": "By assumption A1 (zkVM computational knowledge soundness",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 746,
+   "literal": "1",
+   "context": "(1) Quote Verification: The guest asserts",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 746,
+   "literal": "10},",
+   "context": "hrm{Quote.Vfy}\\big(pk_{\\text{AK}}, PCR_{10}, q, \\text{quote}_{\\text{AK}}\\big) = 1$:",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 746,
+   "literal": "1",
+   "context": "10}, q, \\text{quote}_{\\text{AK}}\\big) = 1$: the AK's signature over \\texttt{TPMS\\",
+   "traced_as": "mathematical constant"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 746,
+   "literal": "3,",
+   "context": "gnature was produced by the TPM. Under A3, an adversary without $sk_{\\text{AK}}$ p",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 747,
+   "literal": "2",
+   "context": "(2) Evidence and Appraisal Binding: $\\math",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 747,
+   "literal": "256}",
+   "context": "ing: $\\mathit{com} = \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_c \\| s \\| \\mathrm{SHA\\text",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 747,
+   "literal": "256}",
+   "context": "athrm{Dom}_c \\| s \\| \\mathrm{SHA\\text{-}256}(C))$ binds $C$, and $q$ binds $(N, t, \\",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 747,
+   "literal": "10}",
+   "context": "s $\\mathcal{L}_{\\text{IMA}}$ into $PCR_{10}$ and requires its digest to equal the q",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 747,
+   "literal": "256}",
+   "context": "d one, and requires $\\mathrm{SHA\\text{-}256}(\\mathcal{P}_{\\text{golden}})$ to equal",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 747,
+   "literal": "256",
+   "context": "$ with the same $q$ each requires a SHA-256 collision, so under A2 these occur with",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 747,
+   "literal": "2",
+   "context": "requires a SHA-256 collision, so under A2 these occur with probability $\\le 4\\eps",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 747,
+   "literal": "4",
+   "context": "er A2 these occur with probability $\\le 4\\epsilon_{\\text{CR}}(\\lambda)$. The appr",
+   "traced_as": "mathematical constant"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 748,
+   "literal": "3",
+   "context": "(3) Freshness Binding: $N$ and $t$ enter $",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 749,
+   "literal": "1",
+   "context": "an accepted receipt violates properties 1--3 is $\\le \\epsilon_{\\text{soundness}}(",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 749,
+   "literal": "3",
+   "context": "accepted receipt violates properties 1--3 is $\\le \\epsilon_{\\text{soundness}}(\\la",
+   "traced_as": "label or enumeration"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 749,
+   "literal": "4",
+   "context": "+ \\epsilon_{\\text{EUF-CMA}}(\\lambda) + 4\\epsilon_{\\text{CR}}(\\lambda) \\le \\maths",
+   "traced_as": "mathematical constant"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 749,
+   "literal": "6.",
+   "context": "the appraised MAC state together with A6. Grounding $C$ in runtime ASICs remains",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 749,
+   "literal": "2",
+   "context": "ICs remains an operational assumption (C2).",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 753,
+   "literal": "1,",
+   "context": "gator over member receipts $\\Pi = \\{\\pi_1, \\dots, \\pi_m\\}$.",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 754,
+   "literal": "1",
+   "context": "(1) Canonical Ordering and Duplicates: The",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 754,
+   "literal": "1}",
+   "context": "cending attestation keys $pk_{\\text{AK},1} < \\dots < pk_{\\text{AK},m}$. This enfor",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 755,
+   "literal": "2",
+   "context": "(2) Cardinality Check: The aggregator veri",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 756,
+   "literal": "3",
+   "context": "(3) Parameter Pinning: The aggregator requ",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 757,
+   "literal": "4",
+   "context": "(4) Merkle Commitment Recomputation: The a",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 757,
+   "literal": "256}",
+   "context": "\\mathrm{MerkleRoot}(\\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_{\\text{leaf}} \\| pk_{\\text",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 757,
+   "literal": "1}",
+   "context": "hrm{Dom}_{\\text{leaf}} \\| pk_{\\text{AK},1}), \\dots)$ using domain-separated leaf a",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 758,
+   "literal": "5",
+   "context": "(5) Collision Resistance Reduction: Suppos",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 758,
+   "literal": "2",
+   "context": "inary Merkle tree of depth $\\lceil \\log_2 k \\rceil$, this requires finding a coll",
+   "traced_as": "math subscript"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 758,
+   "literal": "256}",
+   "context": "ding a collision in $\\mathrm{SHA\\text{-}256}$ at some internal node. Under A2, this",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 758,
+   "literal": "2,",
+   "context": "t{-}256}$ at some internal node. Under A2, this occurs with probability $\\le \\math",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 764,
+   "literal": "1",
+   "context": "(1) \\emph{zkVM Proof Simulation:} By assum",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 764,
+   "literal": "1,",
+   "context": "{zkVM Proof Simulation:} By assumption A1, for STARK receipts (under randomized ex",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 764,
+   "literal": "16",
+   "context": "polynomial blinding~) or optional Groth16 wrappers (under an honest CRS simulator",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "2",
+   "context": "(2) \\emph{Commitment Hiding:} In the publi",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "256}",
+   "context": "nal, $\\mathit{com} = \\mathrm{SHA\\text{-}256}(\\mathrm{Dom}_c \\| s \\| \\mathrm{SHA\\text",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "256}",
+   "context": "athrm{Dom}_c \\| s \\| \\mathrm{SHA\\text{-}256}(C))$ is hiding: uniform salt $s \\leftar",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "0,1",
+   "context": "is hiding: uniform salt $s \\leftarrow \\{0,1\\}^{256}$ provides 256 bits of min-entro",
+   "traced_as": "salt length (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "256}",
+   "context": "ng: uniform salt $s \\leftarrow \\{0,1\\}^{256}$ provides 256 bits of min-entropy. Unde",
+   "traced_as": "salt length (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "256",
+   "context": "t $s \\leftarrow \\{0,1\\}^{256}$ provides 256 bits of min-entropy. Under A2 (random o",
+   "traced_as": "salt length (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "2",
+   "context": "rovides 256 bits of min-entropy. Under A2 (random oracle model for SHA-256), the",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "256",
+   "context": ". Under A2 (random oracle model for SHA-256), the probability that an adversary dis",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "256}",
+   "context": "athrm{Dom}_c \\| s \\| \\mathrm{SHA\\text{-}256}(C)$ is $\\le q_H / 2^{256} \\le \\mathsf{n",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "2",
+   "context": "athrm{SHA\\text{-}256}(C)$ is $\\le q_H / 2^{256} \\le \\mathsf{negl}(\\lambda)$.",
+   "traced_as": "salt length (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 765,
+   "literal": "256}",
+   "context": "rm{SHA\\text{-}256}(C)$ is $\\le q_H / 2^{256} \\le \\mathsf{negl}(\\lambda)$.",
+   "traced_as": "salt length (protocol constant)"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 766,
+   "literal": "3",
+   "context": "(3) \\emph{In-Proof Appraisal Secrecy:} Cru",
+   "traced_as": "enumeration marker"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 766,
+   "literal": "256}",
+   "context": "m}$ rather than raw $\\mathrm{SHA\\text{-}256}(C)$, revealing zero bits regarding $C$.",
+   "traced_as": "hash function name"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 776,
+   "literal": "2",
+   "context": "igurations~, \\CorpusJunosProd{} Internet2 backbone Juniper Junos configurations~,",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "64",
+   "context": "nts:} Reproduction requires a commodity 64-bit x86 CPU with at least 8 cores and 1",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "86",
+   "context": "production requires a commodity 64-bit x86 CPU with at least 8 cores and 12~GB RAM",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "8",
+   "context": "commodity 64-bit x86 CPU with at least 8 cores and 12~GB RAM running Linux or WS",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "12",
+   "context": "4-bit x86 CPU with at least 8 cores and 12~GB RAM running Linux or WSL2 (Ubuntu 22",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "2",
+   "context": "cores and 12~GB RAM running Linux or WSL2 (Ubuntu 22.04+). The experimental resul",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "22.04",
+   "context": "12~GB RAM running Linux or WSL2 (Ubuntu 22.04+). The experimental results reported in",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "7",
+   "context": "his paper were obtained on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WS",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "250",
+   "context": "s paper were obtained on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WSL2 L",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "16",
+   "context": "er were obtained on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WSL2 Linux",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "12",
+   "context": "tained on an AMD Ryzen 7 250 (16 vCPUs, 12~GB RAM assigned to WSL2 Linux). No disc",
+   "traced_as": "hardware / platform description"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 778,
+   "literal": "2",
+   "context": "250 (16 vCPUs, 12~GB RAM assigned to WSL2 Linux). No discrete GPU, hardware TPM c",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 788,
+   "literal": "2",
+   "context": "arch datasets (Stanford HSA and Internet2 Config2Spec) and synthetic lab configur",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "zknetaudit-submission.tex",
+   "line": 788,
+   "literal": "2",
+   "context": "asets (Stanford HSA and Internet2 Config2Spec) and synthetic lab configurations.",
+   "traced_as": "name containing a digit"
+  },
+  {
+   "file": "fig-architecture-sub.tex",
+   "line": 35,
+   "literal": "10",
+   "context": "$\\mathit{com}, q$;\\\\ TPM AK quotes PCR 10 with $q$};",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "fig-architecture-sub.tex",
+   "line": 43,
+   "literal": "10",
+   "context": "from the TPM, and has the AK quote PCR~10 with qualifying data $q$ binding $\\math",
+   "traced_as": "PCR index (protocol constant)"
+  },
+  {
+   "file": "fig-architecture-sub.tex",
+   "line": 43,
+   "literal": "1",
+   "context": "are inventory and patch level private. C1 is proven; C2 is bounded by load-time m",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "fig-architecture-sub.tex",
+   "line": 43,
+   "literal": "2",
+   "context": "and patch level private. C1 is proven; C2 is bounded by load-time measurement and",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "fig-phases-sub.tex",
+   "line": 0,
+   "literal": "*",
+   "context": "whole file",
+   "traced_as": "development history on an earlier guest; its caption marks it as not re-measured (data: results/profile_*.tsv)"
+  },
+  {
+   "file": "tab-tee-concept.tex",
+   "line": 11,
+   "literal": "0",
+   "context": "min & Silicon vendor, microcode, PKI & L0: open math; L1: TPM PKI, kernel IMA, po",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "tab-tee-concept.tex",
+   "line": 11,
+   "literal": "1",
+   "context": "endor, microcode, PKI & L0: open math; L1: TPM PKI, kernel IMA, policy authority,",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "tab-tee-concept.tex",
+   "line": 14,
+   "literal": "0",
+   "context": "Ephemeral & Degrades with PKI certs & L0: archival pure math; L1: inherits TPM P",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "tab-tee-concept.tex",
+   "line": 14,
+   "literal": "1",
+   "context": "th PKI certs & L0: archival pure math; L1: inherits TPM PKI lifetime \\\\",
+   "traced_as": "label, not a number"
+  },
+  {
+   "file": "tab-tee-concept.tex",
+   "line": 15,
+   "literal": "2",
+   "context": "C2 Semantic Gap & Present & Present & Pres",
+   "traced_as": "label, not a number"
+  }
+ ]
+}

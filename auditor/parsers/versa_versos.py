@@ -28,28 +28,61 @@ class VersaVersaOSParser(VendorParser):
         if not config_text or not config_text.strip():
             return 0.0
 
-        # Look for distinctive Versa VOS CLI configuration elements
-        text_lower = config_text.lower()
-        
-        # Unique VersaOS fingerprints
-        indicators = [
-            "versaos",
-            "versa",
-            "system services access-list",
-            "system syslog server",
-            "system password-policy",
-            "set system services ssh",
-            "set system services telnet",
-            "set system login idle-timeout",
-        ]
-        
-        score = 0
-        for ind in indicators:
-            if ind in text_lower:
-                score += 1
+        import re
 
-        if score >= 1:
+        text = config_text
+
+        # Syntax exclusive to Junos or other vendors -> reject for Versa
+        non_versa_patterns = [
+            r"(?im)^\s*set\s+version\s+\d",
+            r"(?im)^\s*version\s+\d+(?:\.\d+)?(?:[a-z]\d+)?\s*;",
+            r"(?im)^\s*set\s+system\s+root-authentication\b",
+            r"(?im)^\s*root-authentication\s*\{",
+            r"(?im)^\s*set\s+interfaces\s+(?:ge-|xe-|et-|fe-|lo\d|so-|fxp\d|ae\d)",
+            r"(?im)^\s*set\s+system\s+syslog\s+(?:host|file)\b",
+            r"(?im)^\s*set\s+(?:routing-options|protocols|policy-options)\b",
+            r"(?im)^\s*family\s+(?:inet|inet6|ethernet-switching|iso|mpls)\b",
+            r"(?im)^\s*##.*(?:juniper|junos|display set)",
+            r"(?im)^\s*hostname\s+\S+",
+            r"(?im)^\s*line\s+vty\b",
+            r"(?im)^\s*config\s+system\s+global\b",
+            r"(?im)^\s*sysname\s+\S+",
+            r"(?im)^\s*<\?xml",
+        ]
+        for pat in non_versa_patterns:
+            if re.search(pat, text):
+                return 0.0
+
+        # Positive VersaOS discriminating markers
+        # Explicit branding
+        if re.search(r"(?im)(?:/\*|\#|//)\s*versa(?:os)?\b", text) or re.search(r"(?im)\bversaos\b", text):
             return 1.0
+
+        # Hostname containing versa
+        if re.search(r"(?im)(?:set\s+system\s+host-name|host-name)\s+[\"']?[^\"'\s]*versa", text):
+            return 1.0
+
+        # Versa-specific CLI syntax markers
+        versa_markers = [
+            r"(?im)^\s*set\s+system\s+password-policy\b",
+            r"(?im)^\s*password-policy\s*\{",
+            r"(?im)^\s*set\s+system\s+syslog\s+server\b",
+            r"(?im)^\s*syslog\s*\{\s*server\b",
+            r"(?im)^\s*set\s+system\s+services\s+access-list\b",
+            r"(?im)^\s*services\s*\{\s*access-list\b",
+            r"(?im)^\s*set\s+system\s+services\s+(?:ssh|telnet|https?)\s+(?:enable|disable)\b",
+            r"(?im)^\s*(?:ssh|telnet|https?)\s*\{\s*(?:enable|disable)\s*;",
+            r"(?im)^\s*set\s+system\s+authentication-order\s*\[",
+            r"(?im)^\s*authentication-order\s*\[",
+            r"(?im)^\s*set\s+system\s+snmp\s+community\s+\S+\s+authorization\b",
+            r"(?im)facility-list\s*\[",
+        ]
+
+        score = sum(0.35 for pat in versa_markers if re.search(pat, text))
+        if score >= 0.7:
+            return 1.0
+        elif score >= 0.35:
+            return 0.8
         return 0.0
 
     def parse(self, config_text: str, *, source_file: Optional[str] = None) -> SecurityBaselineModel:

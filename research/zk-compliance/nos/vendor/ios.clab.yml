@@ -1,0 +1,45 @@
+# nos/vendor/ios.clab.yml
+# Containerlab topology for Cisco IOL / IOSv Layer 4 behavioral validation
+#
+# Nodes:
+#   1. router: Cisco IOL (cisco_iol) or IOSv (vr-cisco_iosv)
+#   2. client: Linux netshoot container with TWO source IPs on management-side link:
+#              - 192.168.100.10/24 (Permitted by VTY access-class)
+#              - 192.168.100.20/24 (Denied by VTY access-class)
+#   3. syslog: Syslog receiver container writing incoming events to ./syslog-data/syslog.log
+
+name: ios-layer4
+
+mgmt:
+  network: clab-ios-mgmt
+  ipv4-subnet: 172.20.200.0/24
+
+topology:
+  nodes:
+    router:
+      kind: cisco_iol
+      image: cisco-iol:17.12.01
+      mgmt-ipv4: 172.20.200.2
+
+    client:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      mgmt-ipv4: 172.20.200.10
+      exec:
+        - ip link set eth1 up
+        - ip addr add 192.168.100.10/24 dev eth1
+        - ip addr add 192.168.100.20/24 dev eth1
+
+    syslog:
+      kind: linux
+      image: rsyslog/syslog_appliance_alpine:latest
+      mgmt-ipv4: 172.20.200.50
+      binds:
+        - ./syslog-data:/var/log
+      exec:
+        - ip link set eth1 up
+        - ip addr add 192.168.200.50/24 dev eth1
+
+  links:
+    - endpoints: ["router:eth1", "client:eth1"]
+    - endpoints: ["router:eth2", "syslog:eth1"]

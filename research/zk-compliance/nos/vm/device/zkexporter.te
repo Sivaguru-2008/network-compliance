@@ -1,0 +1,53 @@
+policy_module(zkexporter, 1.0.0)
+
+########################################
+#
+# The only domain allowed to use the TPM is the measured exporter's.
+#
+# The TPM device nodes get a type with NO attributes: not device_node, not
+# file_type. Every broad grant in the reference policy ("all devices", "all
+# files", the unconfined domains) is written against those attributes, so
+# none of them reaches zk_tpm_device_t. Only the rules below do.
+#
+
+gen_require(`
+	type device_t;
+	type udev_t;
+	type setfiles_t;
+	type sysadm_t;
+	type staff_t;
+	type unconfined_t;
+	role sysadm_r;
+	role staff_r;
+	role unconfined_r;
+')
+
+type zkexporter_t;
+type zkexporter_exec_t;
+application_domain(zkexporter_t, zkexporter_exec_t)
+role sysadm_r types zkexporter_t;
+role staff_r types zkexporter_t;
+role unconfined_r types zkexporter_t;
+
+# Operators may *run* the exporter (that is how an export is requested); the
+# exporter then runs in its own domain, with AT_SECURE, so the caller cannot
+# steer it with LD_PRELOAD and the like.
+domtrans_pattern(sysadm_t, zkexporter_exec_t, zkexporter_t)
+domtrans_pattern(staff_t, zkexporter_exec_t, zkexporter_t)
+domtrans_pattern(unconfined_t, zkexporter_exec_t, zkexporter_t)
+
+type zk_tpm_device_t;
+allow zk_tpm_device_t device_t:filesystem associate;
+
+# udev creates the nodes with our type at boot; restorecon (setfiles_t, run by
+# zk-lockdown.service) repairs them if they were created before the module.
+allow udev_t zk_tpm_device_t:chr_file { create getattr setattr relabelto unlink };
+allow setfiles_t zk_tpm_device_t:chr_file { getattr relabelto };
+
+allow zkexporter_t zk_tpm_device_t:chr_file { open read write ioctl getattr };
+
+# The exporter's other needs (python, vtysh to read the running state,
+# securityfs for the IMA log) are not the property under test; the domain is
+# permissive for them. Permissive does not widen any *other* domain's access,
+# so it does not affect who can open the TPM.
+permissive zkexporter_t;

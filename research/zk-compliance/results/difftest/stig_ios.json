@@ -1,0 +1,51 @@
+{
+  "classes": {
+    "fragment": {
+      "configs": 790,
+      "configs_all_agree": 790,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 11850,
+      "fields_agree": 11850,
+      "line_diffs": 0,
+      "verdicts": 11060,
+      "verdicts_agree": 11060
+    },
+    "full_config": {
+      "configs": 21,
+      "configs_all_agree": 21,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 315,
+      "fields_agree": 315,
+      "line_diffs": 0,
+      "verdicts": 294,
+      "verdicts_agree": 294
+    },
+    "real_production": {
+      "configs": 16,
+      "configs_all_agree": 16,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 240,
+      "fields_agree": 240,
+      "line_diffs": 0,
+      "verdicts": 224,
+      "verdicts_agree": 224
+    }
+  },
+  "reference": "reference_stig_cisco_ios.jsonl",
+  "rulepack": "rulepack_stig_cisco_ios.json",
+  "rules": 14,
+  "total": {
+    "configs": 827,
+    "configs_all_agree": 827,
+    "errors_agree": 0,
+    "errors_disagree": 0,
+    "fields": 12405,
+    "fields_agree": 12405,
+    "line_diffs": 0,
+    "verdicts": 11578,
+    "verdicts_agree": 11578
+  }
+}

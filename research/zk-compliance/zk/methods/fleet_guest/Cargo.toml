@@ -1,0 +1,19 @@
+[package]
+name = "zkaudit-fleet-guest"
+version = "0.1.0"
+edition = "2021"
+
+# Built separately for the zkVM target by risc0-build.
+[workspace]
+
+[dependencies]
+risc0-zkvm = { version = "3.0", default-features = false, features = ["std"] }
+zkaudit-core = { path = "../../core" }
+
+[patch.crates-io]
+sha2 = { git = "https://github.com/risc0/RustCrypto-hashes", tag = "sha2-v0.10.8-risczero.0" }
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3

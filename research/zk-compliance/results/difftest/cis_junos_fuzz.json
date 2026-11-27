@@ -1,0 +1,29 @@
+{
+  "classes": {
+    "fuzz": {
+      "configs": 2000,
+      "configs_all_agree": 1969,
+      "errors_agree": 31,
+      "errors_disagree": 0,
+      "fields": 31504,
+      "fields_agree": 31504,
+      "line_diffs": 0,
+      "verdicts": 25597,
+      "verdicts_agree": 25597
+    }
+  },
+  "reference": "reference_fuzz_juniper_junos.jsonl",
+  "rulepack": "rulepack_cis_juniper_junos.json",
+  "rules": 13,
+  "total": {
+    "configs": 2000,
+    "configs_all_agree": 1969,
+    "errors_agree": 31,
+    "errors_disagree": 0,
+    "fields": 31504,
+    "fields_agree": 31504,
+    "line_diffs": 0,
+    "verdicts": 25597,
+    "verdicts_agree": 25597
+  }
+}

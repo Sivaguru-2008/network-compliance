@@ -1,0 +1,15 @@
+# IMA measurement policy for the zkNetAudit device (loaded by systemd from
+# /etc/ima/ima-policy; replaces the boot-time ima_policy=critical_data rules).
+#
+# Rules are first-match. There are deliberately no dont_measure rules, so an
+# executable on tmpfs or a memfd is measured like any other (the built-in tcb
+# policy skips tmpfs, which would let root run an unmeasured tool from /dev/shm).
+measure func=BPRM_CHECK mask=MAY_EXEC
+measure func=MMAP_CHECK mask=MAY_EXEC
+measure func=MODULE_CHECK
+measure func=FIRMWARE_CHECK
+measure func=POLICY_CHECK
+# SELinux policy loads, boolean changes and enforcing-state changes: the kernel
+# measures the policy hash and the state string on each. This is what lets the
+# in-proof appraisal see the MAC policy and its lock.
+measure func=CRITICAL_DATA label=selinux

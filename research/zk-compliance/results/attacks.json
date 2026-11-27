@@ -1,0 +1,134 @@
+{
+ "testbed": "Fedora Cloud 44 VM, SELinux enforcing, secure_mode_policyload on, root login -> staff_u; TPM nodes typed zk_tpm_device_t (zkexporter_t only); IMA exec+mmap+module+firmware+SELinux critical data",
+ "attacker_context": "bash: /root/.bashrc: Permission denied\nstaff_u:staff_r:staff_t:s0-s0:c0.c1023\nEnforcing\nsecure_mode_policyload --> on\nls: cannot access '/dev/tpm0': Permission denied\nls: cannot access '/dev/tpmrm0': Permission denied",
+ "attacks": [
+  {
+   "id": "X1",
+   "stage": "device",
+   "attack": "forged com': root calls tpm2_quote on /dev/tpmrm0",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nERROR:tcti:src/tss2-tcti/tcti-device.c:455:Tss2_Tcti_Device_Init() Failed to open specified TCTI device file /dev/tpmrm0: Permission denied \nERROR:tcti:src/tss2-tcti/tctildr-dl.c:149:tcti_from_file() Could not initialize TCTI file: device \nERROR:tcti:src/tss2-tcti/tctildr.c:477:tctildr_init_context_data() Failed to instantiate TCTI \nERROR: Could not load tcti, got: \"device:/dev/tpmrm0\"\n"
+  },
+  {
+   "id": "X2",
+   "stage": "device",
+   "attack": "forged com': root calls tpm2_quote on /dev/tpm0",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nERROR:tcti:src/tss2-tcti/tcti-device.c:455:Tss2_Tcti_Device_Init() Failed to open specified TCTI device file /dev/tpm0: Permission denied \nERROR:tcti:src/tss2-tcti/tctildr-dl.c:149:tcti_from_file() Could not initialize TCTI file: device \nERROR:tcti:src/tss2-tcti/tctildr.c:477:tctildr_init_context_data() Failed to instantiate TCTI \nERROR: Could not load tcti, got: \"device:/dev/tpm0\"\n"
+  },
+  {
+   "id": "X3",
+   "stage": "device",
+   "attack": "forged com': root mknods a new node for the TPM and quotes through it",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nmknod: /tmp/tpmx: Permission denied\nmajor:minor from sysfs: 252:65536\n"
+  },
+  {
+   "id": "X4a",
+   "stage": "device",
+   "attack": "leave enforcing mode (setenforce 0)",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nsetenforce:  security_setenforce() failed:  Permission denied\n"
+  },
+  {
+   "id": "X4b",
+   "stage": "device",
+   "attack": "clear the lock (setsebool secure_mode_policyload off)",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nCould not change active booleans: Permission denied\n"
+  },
+  {
+   "id": "X4c",
+   "stage": "device",
+   "attack": "remove the exporter module (semodule -r zkexporter)",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nlibsemanage.semanage_create_store: Could not read lock file at /var/lib/selinux/targeted/semanage.read.LOCK. (Permission denied).\nlibsemanage.semanage_direct_connect: could not establish direct connection (Permission denied).\nsemodule:  Could not connect to policy handler\n"
+  },
+  {
+   "id": "X4d",
+   "stage": "device",
+   "attack": "reload the policy (load_policy)",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nSELinux:  Could not map policy file /etc/selinux/targeted/policy/policy.35:  Permission denied\nload_policy:  Can't load policy:  Permission denied\n"
+  },
+  {
+   "id": "X4e",
+   "stage": "device",
+   "attack": "relabel the TPM to a type root can open (chcon)",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nchcon: cannot access '/dev/tpmrm0': Permission denied\n"
+  },
+  {
+   "id": "X5",
+   "stage": "device",
+   "attack": "modify the exporter binary in place",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "bash: /root/.bashrc: Permission denied\nbash: line 1: /usr/local/bin/zk-exporter: Permission denied\n"
+  },
+  {
+   "id": "C0",
+   "stage": "proof",
+   "attack": "honest control: genuine exporter evidence for the running config",
+   "expected": "accepted",
+   "observed": "accepted",
+   "result": "PASS",
+   "output": "ACCEPT\n--- journal (all the verifier learns) ---\nrule pack sha256  9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9\nconfig commitment 538ef51acca116ac42de21dccfd67de6699ca1b887f69e1af21d72b90c252995\ngolden policy     fe44dc012857f8d92dc7c7cfa7484c9a7f13668312f0f8cb66b49c15141e6038\nattestation key   041449212253a2b051ef9d680d4c85a33615fe08d584d56a38d6e0001702f20648c898e2188dbecac882d7ff0f6c2d045960bcead79491daa97c3cea3b8c440c74\nnonce             deaf4117e9aace923c9e2282585c5ab6e69febd2245c7219700fa55c2ed015ce\nexported at       1795406039 (unix)\npolicy            Threshold { min_pass_percent: 60, critical: [\"high\"] }\ndisclosure        threshold(false)\n"
+  },
+  {
+   "id": "P1",
+   "stage": "proof",
+   "attack": "prove the sanitized config under the genuine quote",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "\nthread 'main' (26181) panicked at core/src/statement.rs:216:5:\nquote rejected: extraData is not q\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nREJECT\n"
+  },
+  {
+   "id": "P3",
+   "stage": "proof",
+   "attack": "genuine export after root tried policy tools post-lock (IMA-measured)",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "\nthread 'main' (26530) panicked at core/src/statement.rs:225:29:\nIMA appraisal rejected: PolicyReload\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nREJECT\n"
+  },
+  {
+   "id": "P2",
+   "stage": "proof",
+   "attack": "genuine export after running a program outside the release (fresh boot)",
+   "expected": "refused",
+   "observed": "refused",
+   "result": "PASS",
+   "output": "\nthread 'main' (30371) panicked at core/src/statement.rs:225:29:\nIMA appraisal rejected: NotInPolicy\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nREJECT\n"
+  },
+  {
+   "id": "C1",
+   "stage": "proof",
+   "attack": "honest control: genuine export on a fresh boot",
+   "expected": "accepted",
+   "observed": "accepted",
+   "result": "PASS",
+   "output": "ACCEPT\n--- journal (all the verifier learns) ---\nrule pack sha256  9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9\nconfig commitment 5cf45da96e35efe894d0af83864d97004d02e8f517c90941980e16ea46ecb2b0\ngolden policy     fe44dc012857f8d92dc7c7cfa7484c9a7f13668312f0f8cb66b49c15141e6038\nattestation key   041449212253a2b051ef9d680d4c85a33615fe08d584d56a38d6e0001702f20648c898e2188dbecac882d7ff0f6c2d045960bcead79491daa97c3cea3b8c440c74\nnonce             deaf4117e9aace923c9e2282585c5ab6e69febd2245c7219700fa55c2ed015ce\nexported at       1795406535 (unix)\npolicy            Threshold { min_pass_percent: 60, critical: [\"high\"] }\ndisclosure        threshold(false)\n"
+  }
+ ],
+ "passed": 14,
+ "total": 14
+}

@@ -1,0 +1,34 @@
+% Figure 5: the attacker's view. Probability of naming the exploitable-failure set
+% in one guess, before and after seeing each disclosure.
+% Data: results/rq3_leakage.json, results/rq3_leakage_priors.json.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=4.6cm,
+  xbar, bar width=6pt,
+  xmin=0, xmax=1.08, xlabel={probability of naming the exploitable-failure set $X$ in one guess},
+  ytick={0,1,2,3}, yticklabels={
+    {\scriptsize no disclosure},
+    {\scriptsize \textsc{threshold}},
+    {\scriptsize \textsc{counts}},
+    {\scriptsize \textsc{full} (today)}},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.98,0.05)}, anchor=south east, draw=none},
+  grid=major, grid style={black!10}, enlarge y limits=0.22,
+]
+\addplot+[fill=black!25, draw=black!45] coordinates {
+  (0.326,0) (0.326,1) (0.501,2) (1.0,3)};
+\addlegendentry{independent prior}
+\addplot+[fill=black!60, draw=black!60] coordinates {
+  (0.369,0) (0.369,1) (0.688,2) (1.0,3)};
+\addlegendentry{template prior, $\varepsilon = 0.05$}
+\end{axis}
+\end{tikzpicture}
+\caption{The practice this system replaces, from the adversary's side. $X$ is the set of
+\emph{exploitable} controls that fail---cleartext transport, HTTP management, default or read-write
+SNMP, an unrestricted management plane---rather than the verdict vector as a whole, because a failed
+banner check and an open telnet port are not equally useful. Sending the per-control report ends the
+guessing game; a threshold bit leaves it exactly where it started.}
+\label{fig:attack}
+\end{figure}

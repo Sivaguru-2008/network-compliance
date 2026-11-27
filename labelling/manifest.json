@@ -1,0 +1,15 @@
+{
+  "labeller_A": {
+    "file": "labeller_A.xlsx",
+    "seed": 42001,
+    "rows": 364
+  },
+  "labeller_B": {
+    "file": "labeller_B.xlsx",
+    "seed": 84002,
+    "rows": 364
+  },
+  "configs_count": 28,
+  "controls_count": 13,
+  "total_pairs": 364
+}

@@ -1,0 +1,632 @@
+[
+  {
+    "vendor": "A10 Networks",
+    "platform": "ACOS",
+    "posture": "insecure",
+    "file": "samples/a10/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "A10 Networks",
+    "platform": "ACOS",
+    "posture": "hardened",
+    "file": "samples/a10/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Alcatel-Lucent",
+    "platform": "AOS",
+    "posture": "insecure",
+    "file": "samples/alcatel/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Alcatel-Lucent",
+    "platform": "AOS",
+    "posture": "hardened",
+    "file": "samples/alcatel/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Arista",
+    "platform": "EOS",
+    "posture": "ambiguous",
+    "file": "samples/arista/ambiguous.conf",
+    "filename": "ambiguous.conf"
+  },
+  {
+    "vendor": "Arista",
+    "platform": "EOS",
+    "posture": "insecure",
+    "file": "samples/arista/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Arista",
+    "platform": "EOS",
+    "posture": "malformed",
+    "file": "samples/arista/malformed.conf",
+    "filename": "malformed.conf"
+  },
+  {
+    "vendor": "Arista",
+    "platform": "EOS",
+    "posture": "baseline",
+    "file": "samples/arista/sample.conf",
+    "filename": "sample.conf"
+  },
+  {
+    "vendor": "Arista",
+    "platform": "EOS",
+    "posture": "hardened",
+    "file": "samples/arista/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Arista",
+    "platform": "EOS",
+    "posture": "unknown-vendor",
+    "file": "samples/arista/unknown.conf",
+    "filename": "unknown.conf"
+  },
+  {
+    "vendor": "AWS",
+    "platform": "Security Groups",
+    "posture": "insecure",
+    "file": "samples/aws_security_group/insecure.json",
+    "filename": "insecure.json"
+  },
+  {
+    "vendor": "AWS",
+    "platform": "Security Groups",
+    "posture": "baseline",
+    "file": "samples/aws_security_group/sample.json",
+    "filename": "sample.json"
+  },
+  {
+    "vendor": "Azure",
+    "platform": "NSG",
+    "posture": "insecure",
+    "file": "samples/azure_nsg/insecure.json",
+    "filename": "insecure.json"
+  },
+  {
+    "vendor": "Azure",
+    "platform": "NSG",
+    "posture": "baseline",
+    "file": "samples/azure_nsg/sample.json",
+    "filename": "sample.json"
+  },
+  {
+    "vendor": "Barracuda",
+    "platform": "CloudGen",
+    "posture": "insecure",
+    "file": "samples/barracuda/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Barracuda",
+    "platform": "CloudGen",
+    "posture": "hardened",
+    "file": "samples/barracuda/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Cato Networks",
+    "platform": "SASE",
+    "posture": "insecure",
+    "file": "samples/cato/insecure.json",
+    "filename": "insecure.json"
+  },
+  {
+    "vendor": "Cato Networks",
+    "platform": "SASE",
+    "posture": "baseline",
+    "file": "samples/cato/sample.json",
+    "filename": "sample.json"
+  },
+  {
+    "vendor": "Check Point",
+    "platform": "Gaia",
+    "posture": "insecure",
+    "file": "samples/checkpoint_gaia/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Check Point",
+    "platform": "Gaia",
+    "posture": "hardened",
+    "file": "samples/checkpoint_gaia/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Cisco",
+    "platform": "IOS/IOS-XE",
+    "posture": "hardened",
+    "file": "samples/cisco/hardened_ios.conf",
+    "filename": "hardened_ios.conf"
+  },
+  {
+    "vendor": "Cisco",
+    "platform": "IOS/IOS-XE",
+    "posture": "insecure",
+    "file": "samples/cisco/insecure_ios.conf",
+    "filename": "insecure_ios.conf"
+  },
+  {
+    "vendor": "Cisco",
+    "platform": "ASA",
+    "posture": "insecure",
+    "file": "samples/cisco_asa/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Cisco",
+    "platform": "ASA",
+    "posture": "hardened",
+    "file": "samples/cisco_asa/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Extreme",
+    "platform": "EXOS",
+    "posture": "insecure",
+    "file": "samples/extreme/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Extreme",
+    "platform": "EXOS",
+    "posture": "hardened",
+    "file": "samples/extreme/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "F5",
+    "platform": "BIG-IP",
+    "posture": "insecure",
+    "file": "samples/f5/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "F5",
+    "platform": "BIG-IP",
+    "posture": "hardened",
+    "file": "samples/f5/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Forcepoint",
+    "platform": "NGFW",
+    "posture": "insecure",
+    "file": "samples/forcepoint/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Forcepoint",
+    "platform": "NGFW",
+    "posture": "hardened",
+    "file": "samples/forcepoint/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Fortinet",
+    "platform": "FortiOS",
+    "posture": "baseline",
+    "file": "samples/fortios/sample.conf",
+    "filename": "sample.conf"
+  },
+  {
+    "vendor": "Hillstone",
+    "platform": "StoneOS",
+    "posture": "insecure",
+    "file": "samples/hillstone/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Hillstone",
+    "platform": "StoneOS",
+    "posture": "hardened",
+    "file": "samples/hillstone/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "HPE Aruba",
+    "platform": "AOS",
+    "posture": "insecure",
+    "file": "samples/hpe_aruba/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "HPE Aruba",
+    "platform": "AOS",
+    "posture": "hardened",
+    "file": "samples/hpe_aruba/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "HPE Aruba",
+    "platform": "AOS-CX",
+    "posture": "insecure",
+    "file": "samples/hpe_aruba_aos_cx/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "HPE Aruba",
+    "platform": "AOS-CX",
+    "posture": "hardened",
+    "file": "samples/hpe_aruba_aos_cx/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "posture": "ambiguous",
+    "file": "samples/huawei_vrp/ambiguous.conf",
+    "filename": "ambiguous.conf"
+  },
+  {
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "posture": "insecure",
+    "file": "samples/huawei_vrp/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "posture": "malformed",
+    "file": "samples/huawei_vrp/malformed.conf",
+    "filename": "malformed.conf"
+  },
+  {
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "posture": "hardened",
+    "file": "samples/huawei_vrp/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Huawei",
+    "platform": "VRP",
+    "posture": "unknown-vendor",
+    "file": "samples/huawei_vrp/unknown.conf",
+    "filename": "unknown.conf"
+  },
+  {
+    "vendor": "Juniper",
+    "platform": "Junos",
+    "posture": "baseline",
+    "file": "samples/junos/sample.conf",
+    "filename": "sample.conf"
+  },
+  {
+    "vendor": "MikroTik",
+    "platform": "RouterOS",
+    "posture": "insecure",
+    "file": "samples/mikrotik_routeros/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "MikroTik",
+    "platform": "RouterOS",
+    "posture": "hardened",
+    "file": "samples/mikrotik_routeros/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Netgate",
+    "platform": "pfSense",
+    "posture": "insecure",
+    "file": "samples/netgate_pfsense/insecure.xml",
+    "filename": "insecure.xml"
+  },
+  {
+    "vendor": "Netgate",
+    "platform": "pfSense",
+    "posture": "baseline",
+    "file": "samples/netgate_pfsense/sample.xml",
+    "filename": "sample.xml"
+  },
+  {
+    "vendor": "Nokia",
+    "platform": "SR OS",
+    "posture": "insecure",
+    "file": "samples/nokia_sros/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Nokia",
+    "platform": "SR OS",
+    "posture": "hardened",
+    "file": "samples/nokia_sros/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Ruckus",
+    "platform": "FastIron",
+    "posture": "insecure",
+    "file": "samples/ruckus/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Ruckus",
+    "platform": "FastIron",
+    "posture": "hardened",
+    "file": "samples/ruckus/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Sangfor",
+    "platform": "NGAF",
+    "posture": "insecure",
+    "file": "samples/sangfor/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Sangfor",
+    "platform": "NGAF",
+    "posture": "hardened",
+    "file": "samples/sangfor/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "SONiC",
+    "platform": "SONiC",
+    "posture": "ambiguous",
+    "file": "samples/sonic/ambiguous.conf",
+    "filename": "ambiguous.conf"
+  },
+  {
+    "vendor": "SONiC",
+    "platform": "SONiC",
+    "posture": "insecure",
+    "file": "samples/sonic/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "SONiC",
+    "platform": "SONiC",
+    "posture": "malformed",
+    "file": "samples/sonic/malformed.conf",
+    "filename": "malformed.conf"
+  },
+  {
+    "vendor": "SONiC",
+    "platform": "SONiC",
+    "posture": "baseline",
+    "file": "samples/sonic/sample.conf",
+    "filename": "sample.conf"
+  },
+  {
+    "vendor": "SONiC",
+    "platform": "SONiC",
+    "posture": "hardened",
+    "file": "samples/sonic/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "SONiC",
+    "platform": "SONiC",
+    "posture": "unknown-vendor",
+    "file": "samples/sonic/unknown.conf",
+    "filename": "unknown.conf"
+  },
+  {
+    "vendor": "SonicWall",
+    "platform": "SonicOS",
+    "posture": "ambiguous",
+    "file": "samples/sonicwall/ambiguous.conf",
+    "filename": "ambiguous.conf"
+  },
+  {
+    "vendor": "SonicWall",
+    "platform": "SonicOS",
+    "posture": "baseline",
+    "file": "samples/sonicwall/external_oxidized_simulation.conf",
+    "filename": "external_oxidized_simulation.conf"
+  },
+  {
+    "vendor": "SonicWall",
+    "platform": "SonicOS",
+    "posture": "insecure",
+    "file": "samples/sonicwall/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "SonicWall",
+    "platform": "SonicOS",
+    "posture": "malformed",
+    "file": "samples/sonicwall/malformed.conf",
+    "filename": "malformed.conf"
+  },
+  {
+    "vendor": "SonicWall",
+    "platform": "SonicOS",
+    "posture": "baseline",
+    "file": "samples/sonicwall/official_example.conf",
+    "filename": "official_example.conf"
+  },
+  {
+    "vendor": "SonicWall",
+    "platform": "SonicOS",
+    "posture": "hardened",
+    "file": "samples/sonicwall/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "SonicWall",
+    "platform": "SonicOS",
+    "posture": "unknown-vendor",
+    "file": "samples/sonicwall/unknown.conf",
+    "filename": "unknown.conf"
+  },
+  {
+    "vendor": "Sophos",
+    "platform": "SFOS",
+    "posture": "insecure",
+    "file": "samples/sophos/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Sophos",
+    "platform": "SFOS",
+    "posture": "hardened",
+    "file": "samples/sophos/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Stormshield",
+    "platform": "SNS",
+    "posture": "ambiguous",
+    "file": "samples/stormshield/ambiguous.conf",
+    "filename": "ambiguous.conf"
+  },
+  {
+    "vendor": "Stormshield",
+    "platform": "SNS",
+    "posture": "baseline",
+    "file": "samples/stormshield/external_ini_format.conf",
+    "filename": "external_ini_format.conf"
+  },
+  {
+    "vendor": "Stormshield",
+    "platform": "SNS",
+    "posture": "insecure",
+    "file": "samples/stormshield/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Stormshield",
+    "platform": "SNS",
+    "posture": "malformed",
+    "file": "samples/stormshield/malformed.conf",
+    "filename": "malformed.conf"
+  },
+  {
+    "vendor": "Stormshield",
+    "platform": "SNS",
+    "posture": "baseline",
+    "file": "samples/stormshield/official_example.conf",
+    "filename": "official_example.conf"
+  },
+  {
+    "vendor": "Stormshield",
+    "platform": "SNS",
+    "posture": "hardened",
+    "file": "samples/stormshield/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Stormshield",
+    "platform": "SNS",
+    "posture": "unknown-vendor",
+    "file": "samples/stormshield/unknown.conf",
+    "filename": "unknown.conf"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "platform": "EdgeOS",
+    "posture": "insecure",
+    "file": "samples/ubiquiti/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Ubiquiti",
+    "platform": "EdgeOS",
+    "posture": "hardened",
+    "file": "samples/ubiquiti/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "Versa Networks",
+    "platform": "VersaOS",
+    "posture": "insecure",
+    "file": "samples/versa/insecure.conf",
+    "filename": "insecure.conf"
+  },
+  {
+    "vendor": "Versa Networks",
+    "platform": "VersaOS",
+    "posture": "hardened",
+    "file": "samples/versa/secure.conf",
+    "filename": "secure.conf"
+  },
+  {
+    "vendor": "WatchGuard",
+    "platform": "Fireware",
+    "posture": "ambiguous",
+    "file": "samples/watchguard/ambiguous.xml",
+    "filename": "ambiguous.xml"
+  },
+  {
+    "vendor": "WatchGuard",
+    "platform": "Fireware",
+    "posture": "baseline",
+    "file": "samples/watchguard/cli_export.conf",
+    "filename": "cli_export.conf"
+  },
+  {
+    "vendor": "WatchGuard",
+    "platform": "Fireware",
+    "posture": "insecure",
+    "file": "samples/watchguard/insecure.xml",
+    "filename": "insecure.xml"
+  },
+  {
+    "vendor": "WatchGuard",
+    "platform": "Fireware",
+    "posture": "malformed",
+    "file": "samples/watchguard/malformed.xml",
+    "filename": "malformed.xml"
+  },
+  {
+    "vendor": "WatchGuard",
+    "platform": "Fireware",
+    "posture": "baseline",
+    "file": "samples/watchguard/official_example.xml",
+    "filename": "official_example.xml"
+  },
+  {
+    "vendor": "WatchGuard",
+    "platform": "Fireware",
+    "posture": "hardened",
+    "file": "samples/watchguard/secure.xml",
+    "filename": "secure.xml"
+  },
+  {
+    "vendor": "WatchGuard",
+    "platform": "Fireware",
+    "posture": "unknown-vendor",
+    "file": "samples/watchguard/unknown.xml",
+    "filename": "unknown.xml"
+  },
+  {
+    "vendor": "Zscaler",
+    "platform": "ZIA",
+    "posture": "insecure",
+    "file": "samples/zscaler_zia/insecure.json",
+    "filename": "insecure.json"
+  },
+  {
+    "vendor": "Zscaler",
+    "platform": "ZIA",
+    "posture": "baseline",
+    "file": "samples/zscaler_zia/sample.json",
+    "filename": "sample.json"
+  },
+  {
+    "vendor": "Zscaler",
+    "platform": "ZPA",
+    "posture": "insecure",
+    "file": "samples/zscaler_zpa/insecure.json",
+    "filename": "insecure.json"
+  },
+  {
+    "vendor": "Zscaler",
+    "platform": "ZPA",
+    "posture": "baseline",
+    "file": "samples/zscaler_zpa/sample.json",
+    "filename": "sample.json"
+  }
+]

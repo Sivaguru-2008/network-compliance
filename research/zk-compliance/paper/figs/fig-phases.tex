@@ -1,0 +1,38 @@
+% Figure 3: where the cycles went, and what each optimisation removed.
+% Data: results/profile_frames_{before,after}_parser_opt.tsv, profile_after_O3_O4.tsv,
+% and the serde-transport baseline recorded in RESEARCH_DESIGN.md (bbrb_rtr.cfg, L0).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=5.4cm,
+  xbar stacked, xmin=0, xmax=2900000,
+  ytick={0,1,2}, yticklabels={
+    {\scriptsize +O3 pack, O4 hash: 499K},
+    {\scriptsize +O1 frames, O2 parser: 681K},
+    {\scriptsize baseline (serde codec): 2.69M}},
+  xlabel={guest cycles for one 8\,KB configuration},
+  scaled x ticks={real:1000000}, xtick scale label code/.code={},
+  xticklabel={\pgfmathprintnumber{\tick}M},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.5,-0.28)}, anchor=north, legend columns=3, draw=none},
+  grid=major, grid style={black!10},
+]
+% order of series: input, parse, rulepack, commit, evaluate+journal
+\addplot+[fill=black!55, draw=black!55] coordinates {(6937,0) (7014,1) (1247153,2)};
+\addplot+[fill=black!30, draw=black!30] coordinates {(394840,0) (403732,1) (1171720,2)};
+\addplot+[fill=black!12, draw=black!40] coordinates {(44728,0) (204536,1) (204536,2)};
+\addplot+[fill=black!70, draw=black!70] coordinates {(13033,0) (26608,1) (26608,2)};
+\addplot+[fill=white, draw=black!60] coordinates {(36162,0) (36137,1) (36151,2)};
+\legend{input decode, parse, rule pack, commitment, evaluate + journal}
+\end{axis}
+\end{tikzpicture}
+\caption{Optimising against measurement rather than intuition. Sending the rule pack and
+configuration as raw length-prefixed frames instead of through the zkVM's serialization codec removes
+$98\%$ of the input phase; bucketing configuration lines by the first letter of their first word makes
+parsing $2.9\times$ faster; compiling the rule pack to a binary encoding cuts its decode by $78\%$;
+hashing the configuration once serves both the commitment and the signature check. Two further
+optimizations \emph{increased} cost and were reverted (Section~\ref{sec:opt}). ECDSA verification
+(0.21M cycles, device-bound proofs only) is excluded so the three bars measure the same work.}
+\label{fig:phases}
+\end{figure}

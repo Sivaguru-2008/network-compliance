@@ -1,0 +1,23 @@
+[Date]
+
+Editor-in-Chief
+IEEE Transactions on Dependable and Secure Computing
+
+Dear Editor,
+
+I am submitting my manuscript, "Compliance Without Disclosure: Zero-Knowledge Attestation of Network Device Configurations," for consideration as a regular paper in IEEE Transactions on Dependable and Secure Computing.
+
+Operators of critical networks are routinely asked to prove that their routers and switches meet hardening baselines such as the CIS Benchmarks and DISA STIGs. Today this requires either disclosing configuration files, which contain credential hashes, access lists and topology, or relying on self-attestations that cannot be checked. The paper presents zkNetAudit, a system that proves a compliance verdict over raw Cisco IOS and Juniper Junos configuration text inside a zero-knowledge virtual machine, binds that proof to a TPM 2.0 quote and an in-proof appraisal of the Linux IMA log, and discloses only a policy-limited verdict.
+
+I believe the paper fits TDSC because it addresses dependability and security together: the soundness of an in-proof auditor, the provenance of the evidence it evaluates, and the confidentiality of what is disclosed. The main contributions are (1) in-proof parsing and three-valued evaluation of vendor CLI dialects, so that missing evidence can never become a false pass; (2) ZK-appraised remote attestation that hides the device's software inventory; (3) a four-layer validation methodology, motivated by a real specification bug that differential testing missed, including two independent oracles (a CiscoConfParse2 AST oracle and verdicts derived from Batfish's third-party parser, which agree with zkNetAudit on 372 of 374 decided IOS and Junos verdicts) and behavioral probing of a running NOS; and (4) a quantitative information-flow analysis of disclosure policies. All security claims are backed by executed attacks, and the full artifact reproduces every table and figure.
+
+This manuscript has not been published and is not under consideration elsewhere.  [If an earlier version appeared as a preprint or workshop paper, state it here and summarize what is new.]
+
+Suggested reviewers (optional): [names, affiliations, emails]
+
+Thank you for your consideration.
+
+Sincerely,
+Sivaguru
+Amrita Vishwa Vidyapeetham, Chennai, India
+sivagurumurugan1@gmail.com

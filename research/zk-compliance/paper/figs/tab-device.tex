@@ -1,0 +1,22 @@
+% Multi-NOS device-in-the-loop probe results summary across FRRouting and Arista cEOS.
+% Source: results/rq9_device_probe.tsv and results/rq9b_device_probe.tsv.
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Outcome Category & FRRouting & Arista cEOS & Total \\
+\midrule
+Exact Agreement & 7 & 5 & 12 \\
+Conservative Disagreement (Modeled) & 5 & 1 & 6 \\
+Unmodeled Vendor Dialect (Safe) & 0 & 4 & 4 \\
+ACL Harness Verification & 1 & 0 & 1 \\
+Export-Completeness Finding (A5) & 1 & 0 & 1 \\
+False Passes / False Assurance & \textbf{0} & \textbf{0} & \textbf{0} \\
+\midrule
+Total Behavioral Probes & 14 & 10 & 24 \\
+\bottomrule
+\end{tabular}
+\caption{Layer 4 behavioral probing across live network operating systems: 24 total probes (14 on FRRouting 10.5.1, 10 on Arista cEOS-lab 4.32.0F). In zero cases did the auditor certify a non-compliant runtime state as PASS. Disagreements are strictly conservative (6 under modeled syntax, 4 from unmodeled Arista \texttt{management} dialect). Full 24-probe per-command traces appear in Appendix~\ref{app:device-probes}.}
+\label{tab:device}
+\end{table}

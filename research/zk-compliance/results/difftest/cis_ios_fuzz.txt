@@ -1,0 +1,5 @@
+rule pack: CIS vCIS Cisco IOS Benchmark (v4.x control numbering) (13 rules)
+
+class            configs    configs agree     verdicts agree       fields agree line diffs   errors =/≠
+fuzz                2000      1791 (100.0%)     23283 (100.00%)     28656 (100.00%)          0    209/0
+TOTAL               2000      1791 (100.0%)     23283 (100.00%)     28656 (100.00%)          0    209/0

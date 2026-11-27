@@ -1,0 +1,2010 @@
+[
+  {
+    "index": 1,
+    "vendor": "a10",
+    "platform": "a10_acos",
+    "adapter": "a10_acos",
+    "parser_name": "A10ACOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.4,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 7,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 2,
+    "fail_count": 1,
+    "review_count": 10,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Set VTY session idle timeout",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Set administrative console session timeout."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Restrict Web Management Console and SSH access to trusted IP hosts."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Ensure administrative account passwords are encrypted."
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "vendor": "alcatel",
+    "platform": "alcatel_aos",
+    "adapter": "alcatel_aos",
+    "parser_name": "AlcatelAOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 14,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 6,
+    "fail_count": 2,
+    "review_count": 5,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Configure a login banner",
+        "status": "FAIL",
+        "severity": "low",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "vendor": "arista",
+    "platform": "arista_eos",
+    "adapter": "arista_eos",
+    "parser_name": "AristaEOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.35,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 16,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 7,
+    "review_count": 3,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Configure a hashed enable secret and enable password encryption."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Apply an inbound ACL to restrict SSH management access."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Enable AAA authentication, then define methods before disconnecting."
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "vendor": "aws",
+    "platform": "aws_security_group",
+    "adapter": "aws_security_group",
+    "parser_name": "AWSSecurityGroupParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.95,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 9,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 1,
+    "review_count": 9,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Configure a logging destination",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          "No VPC Flow Logs configured in export",
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          "AWS IAM managed credentials"
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "vendor": "azure",
+    "platform": "azure_nsg",
+    "adapter": "azure_nsg",
+    "parser_name": "AzureNSGParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.98,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 9,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 1,
+    "review_count": 9,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Configure a logging destination",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          "Diagnostic logging not defined in NSG export",
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          "Azure Managed Identity / Key Vault credentials"
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "vendor": "barracuda",
+    "platform": "barracuda_cloudgen",
+    "adapter": "barracuda_cloudgen",
+    "parser_name": "BarracudaCloudGenParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.7,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 7,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 2,
+    "fail_count": 1,
+    "review_count": 10,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Set VTY session idle timeout",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "vendor": "cato",
+    "platform": "cato_networks",
+    "adapter": "cato_networks",
+    "parser_name": "CatoNetworksParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 7,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 0,
+    "review_count": 10,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Do not configure read-write SNMP communities",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "vendor": "checkpoint",
+    "platform": "checkpoint_gaia",
+    "adapter": "checkpoint_gaia",
+    "parser_name": "CheckPointGaiaParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.3,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 31,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 7,
+    "fail_count": 4,
+    "review_count": 2,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure external AAA authentication servers (RADIUS or TACACS+) for centralized management authentication."
+      },
+      {
+        "title": "Configure at least one NTP server",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure primary and secondary NTP servers for time synchronization."
+      },
+      {
+        "title": "Configure a logging destination",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Configure remote syslog servers and enable audit logging."
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "vendor": "cisco",
+    "platform": "cisco_asa",
+    "adapter": "cisco_asa",
+    "parser_name": "CiscoASAParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 13,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 6,
+    "fail_count": 3,
+    "review_count": 4,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          "enable password",
+          "ASA hashes passwords with PBKDF2 / SHA-512"
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          "aaa authentication console"
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Configure a login banner",
+        "status": "FAIL",
+        "severity": "low",
+        "evidence": [
+          "banner motd"
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "adapter": "cisco_ios",
+    "parser_name": "CiscoIOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.55,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 17,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 5,
+    "fail_count": 6,
+    "review_count": 2,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Configure a hashed enable secret and turn on password encryption; remove the legacy enable password."
+      },
+      {
+        "title": "Enforce minimum password length",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Enforce a minimum length for every locally configured password."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Enable the AAA subsystem, then define authentication methods before disconnecting."
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "vendor": "extreme",
+    "platform": "extreme_exos",
+    "adapter": "extreme_exos",
+    "parser_name": "ExtremeEXOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.65,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 21,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 5,
+    "fail_count": 8,
+    "review_count": 0,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Apply access profiles to restrict management SSH2 and Telnet access."
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          "enable ssh2"
+        ],
+        "remediation": "Disable Telnet access server on the switch."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Ensure all configured accounts use encrypted passwords."
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "vendor": "f5",
+    "platform": "f5_bigip_tmos",
+    "adapter": "f5_bigip_tmos",
+    "parser_name": "F5BigIPTMOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 16,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 6,
+    "fail_count": 4,
+    "review_count": 3,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "vendor": "forcepoint",
+    "platform": "forcepoint_ngfw",
+    "adapter": "forcepoint_ngfw",
+    "parser_name": "ForcepointNGFWParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 6,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 2,
+    "fail_count": 0,
+    "review_count": 11,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Do not configure read-write SNMP communities",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "vendor": "fortinet",
+    "platform": "fortinet_fortios",
+    "adapter": "fortinet_fortios",
+    "parser_name": "FortiosParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.95,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 25,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 2,
+    "fail_count": 5,
+    "review_count": 6,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Set the password through the CLI so FortiOS stores and writes back only the hash."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          "edit \"admin\""
+        ],
+        "remediation": "Give each administrator account a trusthost covering the management network only."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Define a RADIUS or TACACS+ server and point an administrator account at it."
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "vendor": "hillstone",
+    "platform": "hillstone_stoneos",
+    "adapter": "hillstone_stoneos",
+    "parser_name": "HillstoneStoneOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.4,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 5,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 2,
+    "fail_count": 0,
+    "review_count": 11,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Restrict Web Management Console and SSH access to trusted IP hosts."
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Disable HTTP management and restrict SSH access."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Ensure administrative account passwords are encrypted."
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "vendor": "hpe",
+    "platform": "hpe_aruba",
+    "adapter": "hpe_aruba",
+    "parser_name": "HPEArubaParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 15,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 6,
+    "fail_count": 5,
+    "review_count": 2,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          "password manager",
+          "ArubaOS hashes stored credentials with SHA-256"
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Unset default SNMP community names",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          "snmp-server community"
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          "aaa authentication"
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "vendor": "hpe",
+    "platform": "hpe_aruba_aos_cx",
+    "adapter": "hpe_aruba_aos_cx",
+    "parser_name": "HPEArubaAosCxParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 21,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 8,
+    "fail_count": 5,
+    "review_count": 0,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure an SSH server allow-list to restrict management access."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Configure local admin credentials with secure default hashing."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure AAA authentication login for default access methods."
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "vendor": "huawei",
+    "platform": "huawei_vrp",
+    "adapter": "huawei_vrp",
+    "parser_name": "HuaweiVRPParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.6,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 15,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 5,
+    "review_count": 5,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Configure a super password using strong cryptographic hashing (irreversible-cipher)."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure AAA authentication schemes and assign local or central authentication."
+      },
+      {
+        "title": "Configure at least one NTP server",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure a trusted NTP server."
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "adapter": "juniper_junos",
+    "parser_name": "JunosParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.55,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 19,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 5,
+    "fail_count": 7,
+    "review_count": 1,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Build a routing-engine protection filter and apply it inbound on lo0.0."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Set a root password (Junos prompts and stores it hashed) and pin the hash format."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure a TACACS+ or RADIUS server and name it in the authentication order, keeping local password as the fallback."
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "vendor": "mikrotik",
+    "platform": "mikrotik_routeros",
+    "adapter": "mikrotik_routeros",
+    "parser_name": "MikroTikROSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.9,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 25,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 4,
+    "fail_count": 7,
+    "review_count": 2,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          "/ip service set telnet disabled=yes"
+        ],
+        "remediation": "Restrict management services to authorized management subnet."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Enable RADIUS authentication for centralized user management."
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Set user inactivity timeout to 10 minutes or less with logout policy."
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "vendor": "netgate",
+    "platform": "netgate_pfsense",
+    "adapter": "netgate_pfsense",
+    "parser_name": "NetgatePfSenseParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 10,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 4,
+    "fail_count": 2,
+    "review_count": 7,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure centralized authentication (RADIUS or LDAP) in pfSense."
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Set administrative session timeout in pfSense."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Restrict Web Management Console and SSH access to trusted IP hosts."
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "vendor": "nokia",
+    "platform": "nokia_sros",
+    "adapter": "nokia_sros",
+    "parser_name": "NokiaSROSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 17,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 8,
+    "fail_count": 3,
+    "review_count": 2,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Restrict management access using Management Access Filters."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure centralized authentication (RADIUS or TACACS+) in Nokia SR OS."
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Set administrative session idle timeout."
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "vendor": "paloalto",
+    "platform": "paloalto_panos",
+    "adapter": "paloalto_panos",
+    "parser_name": "PaloAltoParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.5,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 25,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 5,
+    "review_count": 5,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Enforce minimum password length",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Configure a logging destination",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "vendor": "ruckus",
+    "platform": "ruckus_fastiron",
+    "adapter": "ruckus_fastiron",
+    "parser_name": "RuckusFastIronParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 16,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 4,
+    "fail_count": 6,
+    "review_count": 3,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Apply client-acl to restrict management access."
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          "ip ssh server"
+        ],
+        "remediation": "Disable insecure Telnet console access and enforce SSH management."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Configure an encrypted privilege super-user password."
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "vendor": "sangfor",
+    "platform": "sangfor_ngaf",
+    "adapter": "sangfor_ngaf",
+    "parser_name": "SangforNGAFParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.4,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 4,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "PARTIAL",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 1,
+    "fail_count": 1,
+    "review_count": 11,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Set VTY session idle timeout",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Set administrative console session timeout."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Restrict Web Management Console and SSH access to trusted IP hosts."
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Disable HTTP management and restrict SSH access."
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "vendor": "sonic",
+    "platform": "sonic",
+    "adapter": "sonic",
+    "parser_name": "SonicParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.56,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 6,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 0,
+    "fail_count": 2,
+    "review_count": 11,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure TACACS+ or RADIUS authentication in config_db."
+      },
+      {
+        "title": "Configure at least one NTP server",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure NTP time sources."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Manage user credentials at the Linux level."
+      }
+    ]
+  },
+  {
+    "index": 27,
+    "vendor": "sonicwall",
+    "platform": "sonicwall_sonicos",
+    "adapter": "sonicwall_sonicos",
+    "parser_name": "SonicWallParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.1,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 26,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 0,
+    "review_count": 10,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure administration rules to restrict management services to specific IP addresses."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Ensure administrative account passwords are encrypted."
+      },
+      {
+        "title": "Unset default SNMP community names",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Remove default SNMP community names public and private."
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "vendor": "sophos",
+    "platform": "sophos_sfos",
+    "adapter": "sophos_sfos",
+    "parser_name": "SophosSFOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.7,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 0,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "NO",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 0,
+    "fail_count": 0,
+    "review_count": 13,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure Device Access control rules to restrict administration services (SSH/HTTPS) to specific hosts or subnets."
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Disable Telnet access zone permissions."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Ensure administrative account passwords are encrypted."
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "vendor": "stormshield",
+    "platform": "stormshield_sns",
+    "adapter": "stormshield_sns",
+    "parser_name": "StormshieldParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 0.75,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 17,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 4,
+    "fail_count": 1,
+    "review_count": 8,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Configure at least one NTP server",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure redundant NTP time servers for accurate log timestamping."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Restrict WebAdmin and SSH console access to designated management subnets."
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Ensure SSH console access is enabled and unencrypted HTTP is disabled."
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "vendor": "ubiquiti",
+    "platform": "ubiquiti_edgeos",
+    "adapter": "ubiquiti_edgeos",
+    "parser_name": "UbiquitiEdgeOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 14,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 6,
+    "fail_count": 4,
+    "review_count": 3,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          "user encrypted-password",
+          "EdgeOS stores SHA-512 ($6$) password hashes"
+        ],
+        "remediation": "Ensure administrative account passwords are encrypted."
+      },
+      {
+        "title": "Configure at least one NTP server",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure system NTP time servers."
+      },
+      {
+        "title": "Configure a logging destination",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Configure remote syslog target host."
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "vendor": "versa",
+    "platform": "versa_versos",
+    "adapter": "versa_versos",
+    "parser_name": "VersaVersaOSParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 16,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 8,
+    "fail_count": 2,
+    "review_count": 3,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "FAIL",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Enforce SSH protocol version 2",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "vendor": "watchguard",
+    "platform": "watchguard_fireware",
+    "adapter": "watchguard_fireware",
+    "parser_name": "WatchGuardParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 25,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 5,
+    "fail_count": 2,
+    "review_count": 6,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "AUTOMATED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Configure at least one NTP server",
+        "status": "FAIL",
+        "severity": "medium",
+        "evidence": [
+          null
+        ],
+        "remediation": "Enable NTP client and configure at least two redundant time sources."
+      },
+      {
+        "title": "Configure a login banner",
+        "status": "FAIL",
+        "severity": "low",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "No remediation provided."
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "vendor": "zscaler",
+    "platform": "zscaler_zia",
+    "adapter": "zscaler_zia",
+    "parser_name": "ZscalerZIAParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 7,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 0,
+    "review_count": 10,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure source IP restrictions for administrators."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Administrative account passwords are encrypted."
+      },
+      {
+        "title": "Unset default SNMP community names",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "SNMP management is not supported."
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "vendor": "zscaler",
+    "platform": "zscaler_zpa",
+    "adapter": "zscaler_zpa",
+    "parser_name": "ZscalerZPAParser",
+    "supported_format": "CLI / Text",
+    "UI_input_success": true,
+    "vendor_detected": true,
+    "detection_score": 1.0,
+    "detected_parser": "hybrid",
+    "parser_success": true,
+    "semantic_fields_count": 7,
+    "semantic_fields_total": 52,
+    "semantic_extraction": "YES",
+    "findings_generated": "YES",
+    "finding_count": 13,
+    "pass_count": 3,
+    "fail_count": 0,
+    "review_count": 10,
+    "evidence_rendered": true,
+    "risk_rendered": true,
+    "remediation_available": true,
+    "remediation_type": "INTERACTIVE_REQUIRED",
+    "remediation_rendered": true,
+    "remediation_validated": true,
+    "final_status": "FULL_E2E",
+    "failure_reason": null,
+    "findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "Configure source IP restrictions for administrators."
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null,
+          null
+        ],
+        "remediation": "Administrative account passwords are encrypted."
+      },
+      {
+        "title": "Unset default SNMP community names",
+        "status": "NEEDS_REVIEW",
+        "severity": "high",
+        "evidence": [
+          null
+        ],
+        "remediation": "SNMP management is not supported."
+      }
+    ]
+  }
+]

@@ -1,0 +1,1546 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{fit,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Set \anontrue for double-blind review; set \anonfalse for unblinded technical report / camera-ready.
+\newif\ifanon
+\anonfalse
+
+\title{Compliance Without Disclosure:\\
+Zero-Knowledge Attestation of Network Device Configuration}
+\ifanon
+\author{Anonymous Author(s)\\(authors omitted for blind review)}
+\else
+\author{Sivaguru Murugan\\
+\texttt{sivagurumurugan1@gmail.com}}
+\fi
+\date{Draft of \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Banks, carriers and utilities must repeatedly demonstrate to regulators, insurers and customers that
+their routers, switches and firewalls follow a hardening baseline. The evidence demanded is the
+configuration itself, and a router configuration is among the most sensitive artifacts a network
+owns: credential hashes, community strings, the internal address plan, access lists, and the precise
+shape of the management plane. Handing it over is the disclosure that the rest of the security
+program exists to prevent; the alternative, self-attestation, cannot be checked. Even the compliance
+report is dangerous, because a list of failing controls is a prioritized attack plan.
+
+This paper is about \emph{private, provenance-bound compliance attestation for heterogeneous network
+configuration languages}. A device signs the configuration it is running; a zero-knowledge virtual
+machine parses that vendor-specific text, evaluates it against a rule pack whose hash the verifier
+pins, and reveals only what a declared disclosure policy permits. Putting a parser for unstructured
+vendor text inside the proven statement is what separates this problem from zero-knowledge compliance
+over structured data, and it forces three things prior work did not need: a defensible argument that
+the in-proof parser reads configurations as the auditor it reimplements does, a semantics in which missing
+evidence can never become compliance, and a quantitative account of what the compliance answer
+itself discloses.
+
+We are precise about the claim. The proof establishes \emph{auditor fidelity}: a named, hash-pinned
+program reports these verdicts for a configuration a device signed. It does not establish
+\emph{device semantic fidelity} --- that the router's behaviour matches those verdicts --- and we
+treat that gap as a stated assumption rather than a solved problem. We do, however, measure a corner
+of it: against a running network OS, fourteen behavioural probes over eight controls produce seven
+agreements, five disagreements that all under-report compliance, and no case in which the auditor
+called a non-compliant device compliant.
+
+On production configurations from two backbone networks and two vendors, a device-bound proof takes
+176 to 1{,}792 seconds on a laptop CPU and verifies in 26 to 192 milliseconds, following a simple
+vendor-independent cost model of about 171 seconds per million guest cycles. A fleet proof is 223 KB and
+verifies in tens of milliseconds regardless of fleet size. The in-proof auditor agrees with the
+reference auditor on all 68{,}445 verdicts across 5{,}548 configurations including 4{,}000
+adversarial mutants; on 325 further mutants built to weaken or harden a specific control, it moves
+every verdict in the right direction with no false PASS. Run end to end against a network OS whose
+signing key is held in a TPM, the device's own exported configuration is proved in 78 seconds and
+verified in 23 milliseconds, and the verifier refuses a substituted key, a replayed nonce, a stale
+export and a weakened policy. Our leakage analysis quantifies the practice
+this replaces: sharing a per-control report moves an adversary from a one-in-three chance of naming a
+device's exploitable weaknesses to certainty, while a threshold disclosure leaves that guess
+untouched and, because the disclosure channel is deterministic, cannot leak more than one bit under
+\emph{any} prior.
+\end{abstract}
+
+\section{Introduction}
+
+Configuration is where networks fail. Two decades of measurement say so: BGP misconfiguration was
+already a measurable global phenomenon in 2002~\cite{mahajan2002bgp}, configuration errors dominate
+the outage studies of production systems~\cite{yin2011empirical}, and the field has largely stopped
+blaming operators for what are really design defects~\cite{xu2013blame}. The response has been an
+industry of hardening baselines---CIS Benchmarks~\cite{cisbenchmarks}, DISA STIGs, sectoral
+regulations---and an obligation to prove, repeatedly and to several parties, that the baselines are
+met.
+
+The evidence pipeline that grew around this obligation has a defect at each end, and a third that is
+rarely named.
+
+\textbf{At the auditee's end, the evidence is the secret.} To let an auditor check whether telnet is
+disabled, the operator sends a file that also discloses credential hashes, SNMP community strings,
+the internal addressing plan, access lists, VPN peers, and the structure of the management network.
+That file is then stored, forwarded and archived on infrastructure the operator does not control.
+Operators understand this perfectly well, which is why real configurations are scarce even in the
+research literature: the field recycles a small number of published datasets, and recent work exists
+specifically to make configuration sharing less dangerous~\cite{wang2025netcloak}.
+
+\textbf{At the verifier's end, the alternative is unverifiable.} Under self-attestation the operator
+runs a scanner and reports verdicts. Nothing binds those verdicts to a configuration any device is
+running, to the benchmark the verifier intended, or to a recent point in time.
+
+\textbf{The third defect: the report is an attack map.} ``Cleartext transport: FAIL; management ACL:
+FAIL'' tells a reader exactly where to push. Compliance reports circulate by email and ticketing
+system as a matter of routine. Section~\ref{sec:leakage} quantifies the consequence: under a prior
+fitted to real configurations, seeing a full report moves an adversary from a $33\%$ chance of
+naming a device's exploitable failures to $100\%$.
+
+\paragraph{Our approach.} We replace disclosure with proof. The statement is:
+
+\begin{quote}
+\emph{This configuration, signed by device $K$ at time $t$ in answer to the verifier's nonce $N$,
+evaluates under rule pack $R$ to this disclosure.}
+\end{quote}
+
+The configuration never leaves the operator. The verifier supplies the nonce, pins the rule pack and
+the policy, and checks the resulting proof in tens of milliseconds. Three decisions carry the design.
+The device signs what it exports, so the proof concerns a configuration some device is actually
+running rather than a file the prover chose. Verdicts are three-valued, so a control whose evidence
+is missing is reported as needing review and can never be quietly upgraded; this matters far more
+here than in a conventional scanner, because the verifier cannot look at the evidence and notice.
+And the journal discloses only what a named policy permits, with the leakage of each policy measured
+rather than asserted.
+
+\paragraph{Why this is not an application of an existing result.} Zero-knowledge compliance systems
+exist for software bills of materials~\cite{castiglione2026verisbom,sorger2026zksbom,nguyen2026trustbom},
+for machine-learning pipelines~\cite{scaramuzza2025zkmlops}, for encrypted
+traffic~\cite{grubbs2022zkmiddleboxes}, and for industrial telemetry~\cite{ramanan2025zkstar}. All of
+them prove properties of \emph{structured} data or of a computation over it. A device configuration
+is unstructured vendor text whose meaning depends on a parser, and the parser must therefore live
+inside the proven statement. That single difference generates the three problems this paper is
+really about: how to justify trusting a parser that sits inside a proof (Section~\ref{sec:fidelity}),
+what a verdict means when the configuration is silent (Section~\ref{sec:security}), and how much a
+compliance answer gives away (Section~\ref{sec:leakage}).
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A statement for private, provenance-bound configuration compliance, with the parser
+inside it.} We define what is proven over raw vendor text, bind it to a configuration a device
+signed, and give a security argument in an explicit assumption model, including a soundness theorem
+that a control is reported PASS only if it holds in every device state consistent with the evidence,
+and a coverage theorem for fleets that forces the proven key set to equal the enrolled inventory.
+\item \textbf{A fidelity methodology for parsers that live inside proofs.} When the parser is part of
+the trusted statement, ``we tested it'' is not an answer. We combine differential testing against a
+the Python auditor it reimplements (5{,}548 configurations, 68{,}445 verdicts, exact agreement including line
+numbers), adversarial metamorphic corpora, and \emph{compliance-sensitive mutation testing} that
+weakens or hardens a specific control and asks whether the verdict moves the right way. A fourth
+layer takes the auditor off the corpus entirely and puts a running network OS in the loop, comparing
+verdicts against probed behaviour. This is what makes an in-proof parser auditable, and it
+generalizes to any zero-knowledge system whose statement contains a parser.
+\item \textbf{Disclosure as a measured quantity.} We define a family of minimum-disclosure policies
+and quantify what each reveals, using Shannon, min-entropy~\cite{smith2009qif} and an attack-weighted
+measure over the exploitable-failure set, under four priors including a correlated template prior,
+plus a prior-independent bound: because the disclosure channel is deterministic, a threshold policy
+cannot leak more than one bit to any adversary under any prior.
+\item \textbf{An implementation and an evaluation that reports its failures.} Two vendors, production
+configurations from two backbones, and negative results we would rather not publish: two
+optimizations that made the prover slower, a false-pass defect in our own reference auditor, a
+vulnerability in our own fleet design that writing the security argument exposed, and two errors in
+our own mutation harness that its first results revealed.
+\end{enumerate}
+
+\paragraph{What this paper does not claim.} We separate two fidelity claims and establish only the
+first (Section~\ref{sec:claims}). \textbf{C1, auditor fidelity:} the proof certifies that the
+program we publish---whose agreement with the auditor it reimplements we measure---reports these
+verdicts for a configuration a device signed. \textbf{C2, device semantic fidelity:} that the
+device's actual behaviour matches those verdicts. C2 requires devices in the loop and is not
+established here. Everything the system offers is conditional on C2 being someone's assumption; our
+contribution is to make it a named, bounded and tested one rather than an invisible one.
+
+\section{Problem statement and requirements}
+\label{sec:problem}
+
+Fix a device with configuration $C$, a published rule pack $R$, an operator who holds $C$, and a
+verifier who holds neither $C$ nor the device. The verifier wants an answer to ``does $C$ satisfy
+$R$?'' that it can check, and the operator wants to give that answer without giving up $C$. From the
+failure modes above, and from what the literature already establishes, we derive six requirements.
+
+\begin{description}
+\item[R1 Confidentiality.] The verifier learns the answer and nothing else about $C$.
+\item[R2 Provenance.] The answer concerns a configuration a device is actually running, not one the
+operator selected or synthesized. Existing configuration analysis assumes the analyst holds the
+file~\cite{fogel2015batfish,beckett2017minesweeper}, and so has never needed this.
+\item[R3 Freshness.] The answer concerns the present, not an old export.
+\item[R4 Standard integrity.] The verifier fixes the benchmark and the disclosure policy; the prover
+cannot substitute weaker ones.
+\item[R5 Evidential soundness.] A control is reported compliant only when the evidence establishes
+it. Silence must not be read as compliance. Practitioners already keep a third verdict for this
+reason~\cite{nessuscompliance}, and the closed-world assumption behind ``not written, therefore not
+configured''~\cite{reiter1978cwa} is exactly what must be made explicit and sound.
+\item[R6 Coverage.] For a fleet, the answer concerns every enrolled device, not a chosen subset.
+\end{description}
+
+\subsection{What is proven, and what is not}
+\label{sec:claims}
+
+Compliance systems are habitually described as establishing that a device is hardened. No system in
+this literature does that, and being imprecise about it is how a proof becomes an overclaim. Write
+$\mathcal{A}_{\mathrm{ours}}(C,R)$ for the verdict vector our in-proof auditor computes,
+$\mathcal{A}_{\mathrm{ref}}(C,R)$ for the vector our own prior Python auditor computes, and
+$\mathrm{Behavior}(\mathrm{Device}(C),R)$ for what a device running $C$ in fact does with respect to
+the intent $R$ expresses. Two distinct claims follow.
+
+\begin{description}
+\item[C1 (auditor fidelity).] $\mathcal{A}_{\mathrm{ours}}(C,R) = \mathcal{A}_{\mathrm{ref}}(C,R)$,
+and the proof certifies that a program with a published identity computed it on a configuration a
+device signed. \emph{This paper establishes C1}: by construction for the statement
+(Section~\ref{sec:security}), and empirically for the equality, which is a measured claim with a
+measured method and a stated residual risk (Section~\ref{sec:fidelity}).
+\item[C2 (device semantic fidelity).] $\mathcal{A}(C,R) = \mathrm{Behavior}(\mathrm{Device}(C),R)$:
+the verdicts describe the device's behaviour. \emph{This paper does not establish C2}, and no
+configuration scanner, benchmark tool or configuration verifier we know of does either. What we do
+instead is state it as an assumption (A4, A6), bound what it covers, and \emph{measure} it on eight
+controls against a running network OS (Section~\ref{sec:device}): fourteen probes, seven agreements, five
+disagreements all in the conservative direction, and no case where the auditor claimed PASS for a
+device that behaved otherwise. That is a spot check on one open-source dialect, not a proof of C2, and
+we are careful to call it what it is.
+\end{description}
+
+A verifier that accepts our proof learns $D(\mathcal{A}_{\mathrm{ours}}(C,R))$ for a device-signed
+$C$. To turn that into a statement about the device it must supply C2 itself---as it must today, when
+it runs a scanner over a configuration the operator emailed. What changes is that the program, the
+rule pack and the disclosure are pinned and checkable, and the configuration never moves.
+
+\begin{center}
+\fbox{\begin{minipage}{0.93\textwidth}
+\textbf{What the system does \emph{not} prove.} (i) That the device's forwarding or control plane
+behaves as the verdicts suggest (C2). (ii) That the rule pack captures the security property its
+author intended; a rule pack is a hypothesis about security, and ours are derived from CIS controls.
+(iii) That the signed configuration is the \emph{running} configuration rather than a stored
+candidate---that is the device agent's responsibility (A6). (iv) That the device's software is
+untampered; that is attestation's job, and RFC~9683~\cite{rfc9683} composes with ours. (v) That a
+non-participating operator is non-compliant: absence of a proof proves nothing. (vi) That nothing
+leaks: the disclosure leaks by design, and Section~\ref{sec:leakage} measures how much, while
+Section~\ref{sec:channels} lists the channels outside the confidentiality theorem.
+\end{minipage}}
+\end{center}
+
+\subsection{Why not the obvious alternatives}
+\label{sec:alternatives}
+
+Table~\ref{tab:alternatives} places our design among the options an operator actually has.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lp{3.1cm}p{2.5cm}p{2.3cm}p{2.6cm}}
+\toprule
+Approach & Trust base & Verifier cost & Leaks & Meets \\
+\midrule
+Send the configuration & auditor's storage, staff, subcontractors & seconds (runs a scanner) & everything & R2--R6, not R1 \\
+Self-attestation & the operator & none & report only & R1, not R2--R4, R6 \\
+Trusted third-party auditor & the auditor, contractually & none & everything, to one party & R1 partially \\
+Secure computation (MPC) & non-collusion of parties & interactive, online & output only & R1; R2 needs extra machinery \\
+Trusted execution environment & CPU vendor, enclave implementation & milliseconds & output only & R1--R6, under hardware trust \\
+\textbf{This work (zkVM)} & \textbf{soundness of the proof system} & \textbf{tens of ms, offline} & \textbf{policy output} & \textbf{R1--R6} \\
+\bottomrule
+\end{tabular}
+\caption{The design space. A TEE is the serious competitor and is considerably cheaper to run; we
+choose the zkVM because it puts no hardware vendor in the trust base and is not exposed to the
+enclave side-channel literature. For an operator who already trusts a TEE vendor the trade may go the
+other way, and every part of our design except the proof backend transfers
+unchanged~\cite{schnabl2025attestableaudits,castillo2025vsla}.}
+\label{tab:alternatives}
+\end{table}
+
+\subsection{The TEE alternative, in detail}
+\label{sec:tee}
+
+A trusted execution environment can offer the same service, and a reader who suspects we chose a
+zero-knowledge proof because it is fashionable deserves a direct answer. The TEE design is
+straightforward: an enclave runs the same auditor over the configuration, signs the disclosure, and
+remote attestation binds that signature to the enclave's measured code. We did \emph{not} build it, so
+what follows is an architectural comparison and not a measurement, and we flag the one place where
+that matters.
+
+\paragraph{Where the TEE wins, and by a lot.} Prover cost. The enclave executes the auditor natively,
+which is the same code our guest proves, so we measured that floor rather than estimating it
+(Section~\ref{sec:native}): $262$ to $431$ microseconds per configuration against the 176 to
+1{,}792 \emph{seconds} we measure for proving, a ratio of $6\times10^5$ to $2\times10^6$. We had
+written ``five orders of magnitude'' here before measuring; it is six. That is not a gap a better
+prover closes---it is a property of proving versus executing---and any operator whose threat model
+admits a TEE should use one. We say so plainly.
+
+\paragraph{Where the trust bases genuinely differ.} A TEE deployment trusts the CPU vendor, the
+enclave implementation, the attestation service that vouches for quotes, and the absence of an
+exploitable microarchitectural side channel---a literature that has not been kind to that last
+assumption. In \textsc{zkNetAudit}, compliance verification rests entirely on transparent cryptographic primitives (A1--A3). At Tier L1, binding evidence to physical hardware relies on TPM Endorsement Key (EK) certificates rooted in manufacturer PKI, meaning our hardware binding shares a class of vendor dependency with TEEs. However, this dependency is substantially narrower:
+(1) \emph{Separation of audit from hardware:} in a TEE, all configuration parsing, evidence evaluation, and policy disclosure execute inside proprietary vendor silicon and microcode; an enclave compromise exposes private configurations in cleartext. In \textsc{zkNetAudit}, heavy parsing and compliance auditing execute off-box in an open-source zkVM whose confidentiality and soundness rest strictly on open mathematics;
+(2) \emph{Narrow TPM role:} the device TPM serves strictly as a passive root of trust for reporting (signing the export and quoting PCR~10), never executing complex parsing code;
+(3) \emph{Archival verifiability:} compliance proofs are self-contained and verifiable offline indefinitely without relying on online vendor attestation infrastructure.
+Crucially, ZK attestation does \emph{not} eliminate compromised device hardware, exporter subversion, or physical key extraction---its advantage lies in eliminating cleartext configuration disclosure and confining hardware trust to passive attestation.
+Neither trust base is contained in the other, and which is cheaper to accept is a
+deployment question, not a technical one. Three settings tilt towards proofs: a verifier in a
+different jurisdiction from the operator, where trusting a particular silicon vendor is itself the
+contested point; an evidence trail that must remain checkable years later, where a proof needs only
+the published program identity while a TEE quote needs a live attestation service and an unrevoked
+key; and a regulator that must be able to re-verify an archived artifact without re-running anything.
+
+\paragraph{What is not a difference.} Both designs hide the configuration from the verifier. Both
+produce transferable evidence. Both need the same three-valued semantics, the same disclosure policies,
+the same inventory-coverage construction and---because both must parse vendor text---the same fidelity
+methodology of Section~\ref{sec:fidelity}. Everything in this paper except the backend transfers to a
+TEE implementation unchanged, which is a point in favour of the contributions rather than against
+them~\cite{schnabl2025attestableaudits,castillo2025vsla}.
+
+\paragraph{What we did not do.} We did not implement or measure a TEE baseline, so we make no claim
+about its end-to-end latency, its attestation overhead, or its behaviour on our corpus. A direct
+head-to-head---same auditor, same configurations, SGX or SEV-SNP against the zkVM, measuring prover
+cost, verifier cost, and what each leaks---is the obvious next experiment and we state it as future
+work rather than estimating it here.
+
+\section{Threat model}
+\label{sec:threat}
+
+\paragraph{Parties.} A rule publisher (CIS, a regulator, or the verifier) publishes $R$. Devices hold
+attestation keys, in the manner of RFC~9683~\cite{rfc9683} and the RATS
+architecture~\cite{rfc9334}. The prover is the operator and is untrusted. The verifier is
+honest-but-curious: it follows the protocol and learns whatever the protocol permits.
+
+\paragraph{Goals and mechanisms.} Table~\ref{tab:threats} lists the adversary's goals, the mechanism
+that denies each, and where we evaluate it. T6 is deliberately \emph{not} defended, and we treat it
+as an assumption boundary rather than pretend otherwise.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+& Goal & Mechanism & Evaluated \\
+\midrule
+T1 & Claim PASS falsely & proof-system soundness & \S\ref{sec:security-eval} \\
+T2 & Submit a configuration no device runs & Hardware TPM 2.0 PCR 10 quote over exporter \& salted com & \S\ref{sec:security-eval} \\
+T3 & Replay an old or stale export & signed nonce and timestamp & \S\ref{sec:security-eval} \\
+T4 & Hide non-compliant devices & inventory root recomputed in proof & \S\ref{sec:fleet-eval} \\
+T5 & Use a weaker pack or policy & both are public inputs & \S\ref{sec:security-eval} \\
+T6 & Exploit parser/device semantic gaps & \emph{out of scope} & \S\ref{sec:discussion} \\
+T7 & Learn configuration contents & zero knowledge, salted commitment & \S\ref{sec:security} \\
+T8 & Infer weaknesses from outputs & disclosure policies & \S\ref{sec:leakage} \\
+\bottomrule
+\end{tabular}
+\caption{Threat model.}
+\label{tab:threats}
+\end{table}
+
+\paragraph{Assumptions.} Each assumption is stated with what it buys and what a violation costs,
+because an assumption whose failure mode is unstated is decoration.
+
+\begin{description}
+\item[A1 Proof system.] The zkVM is sound (a false statement has no accepting proof except with
+negligible probability) and zero-knowledge. \emph{If false:} T1 and T7 both fall; nothing in the paper
+survives. Cryptographic, shared with every system in this space.
+\item[A2 Hash.] SHA-256 is collision-resistant, and is modelled as a random oracle where hiding is
+required (the salted commitment). \emph{If false:} the inventory root can be forged, breaking
+coverage, and the commitment may stop hiding.
+\item[A3 Signature unforgeability \& key custody.] Digital signatures (ECDSA P-256 and TPM Attestation Keys) are EUF-CMA secure; device private keys and TPM AKs are non-exportable and hardware-isolated under the TPM~2.0 endorsement hierarchy (EK). \emph{If false:} provenance (T2, T3) collapses to self-attestation --- an adversary can forge device signatures or quotes.
+\item[A4 Rule-pack intent.] The reference parser and rule engine express what the rule-pack author
+meant, and the rule pack expresses the security property the verifier cares about. \emph{If false:}
+the proof is sound and the conclusion is wrong. A4 is the assumption that makes C2 a gap rather than a
+theorem, and it is the one we spend the most effort bounding (Section~\ref{sec:fidelity}).
+\item[A5 Completeness of the export.] What the device exports is a whole configuration, not an
+excerpt. \emph{If false:} closed-world reasoning is unsound, since an absence may be an omission
+rather than a fact. A device-signed export discharges A5 by construction; a hand-supplied file does
+not, which is one reason L0 is not a serious deployment mode.
+\item[A6 Operational runtime grounding.] The device's runtime forwarding state conforms to the exported configuration text without post-launch memory corruption (\texttt{ptrace}), dynamic CLI manipulation, or IPC diversion altering runtime behavior. \emph{If false:} the proof certifies exported configuration bytes that do not govern forwarding behavior. Bounded against load-time binary substitution by Linux IMA measurements into TPM PCR~10 appraised via Keylime; residual unmeasured runtime execution remains an operational assumption.
+\end{description}
+
+A1--A3 are cryptographic and standard. A4--A6 are semantic and operational, they are what separate C1
+from C2, and no amount of proof machinery removes them: they can only be narrowed by testing (A4),
+by design (A5), RFC~9683 attestation quotes, and runtime device probing (A6).
+
+\section{Design}
+\label{sec:design}
+
+\input{figs/fig-architecture}
+
+\subsection{The statement}
+
+Public inputs: the rule-pack hash $H(R)$, the policy $D$, the device key $pk$, the nonce $N$, and a
+window $W$. Private witness: the configuration $C$, a 32-byte salt $s$, and a signature $\sigma$.
+The guest proves
+\begin{align*}
+\mathit{rulepack} &= \mathrm{SHA\text{-}256}(R), \\
+\mathit{com} &= \mathrm{SHA\text{-}256}(\textsc{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C)), \\
+&\quad \mathrm{ECDSA}.\mathsf{Vfy}\big(pk, \textsc{Dom}_d \| N \| t \| \mathrm{SHA\text{-}256}(C), \sigma\big), \\
+\mathit{out} &= D\big(\mathcal{E}(R, \mathcal{P}_v(C))\big),
+\end{align*}
+and commits $(\mathit{rulepack}, \mathit{com}, pk, N, t, D, \mathit{out})$ to the journal. The
+platform $v$ that selects the parser is named inside $R$, so pinning $H(R)$ pins the reading of the
+file as well as the rules applied to it---a prover cannot choose a more forgiving parser for the same
+bytes. Taking the commitment over $\mathrm{SHA\text{-}256}(C)$ rather than over $C$ lets one pass
+serve both the commitment and the signature check; it remains hiding because $s$ is uniform and
+secret, and binding under A2.
+Crucially, to preserve configuration confidentiality (Theorem~\ref{thm:conf}), the TPM Quote binds qualifying data $q = \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$, where $\mathit{com}$ is the salted commitment $\mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C))$ rather than raw $\mathrm{SHA\text{-}256}(C)$. Because network router configurations are templated and low-entropy, exposing an unsalted hash of $C$ to an external verifier would permit offline dictionary confirmation of sensitive directives (e.g., guessing community strings or credential hashes). Binding the salted commitment $\mathit{com}$ guarantees that the verifier only sees a computationally hiding value.
+
+\subsection{Provenance levels}
+
+\textbf{L0} commits to a configuration without naming a device, and is useful only for an operator
+auditing itself. \textbf{L1}, which we implement, verifies an ECDSA P-256 signature from a key the
+device holds; P-256 is the curve TPM~2.0 attestation keys use, and modern network operating systems
+running Linux-based control planes (such as Arista EOS, Cisco IOS XR/XE, SONiC, and Junos Evolved/cRPD) expose a Linux environment with Linux IMA and TPM~2.0 support where an on-box agent can sign an export and PCR~10 measures the exporter binary. (In contrast, monolithic RTOS kernels such as legacy Cisco IOS lack IMA and cannot support L1 without hardware modernization.) RFC~9683~\cite{rfc9683} gives
+the complementary guarantee about which software the device runs; the two compose naturally, since
+one attests the program and the other its configuration. \textbf{L2}, designed but not implemented,
+notarizes a fetch over the device's own RESTCONF or gNMI endpoint in the style of
+DECO~\cite{zhang2020deco}, needing no device-side change at the cost of a notary in the protocol.
+
+A device-signed export also discharges A5. Reasoning from absence is sound only over a complete
+configuration, and what the device exports is complete by construction.
+
+\input{figs/fig-kleene}
+
+\subsection{Three-valued evidence}
+
+Each normalized field carries an observation: a value found at a line; a value implied by an absence
+the vendor's semantics make conclusive; an inconclusive unknown; or a field this parser does not
+evaluate. Leaves evaluate to true, false or unknown and combine under Kleene's strong
+connectives~\cite{kleene1952}. Conjunction is false if any conjunct is false, unknown if any is
+unknown; disjunction is true if any disjunct is true and false only if all are false.
+
+The alternative is to force unknown into pass or fail. Forcing it to pass manufactures precisely the
+error a compliance proof must never make. Forcing it to fail produces alarms operators learn to
+suppress. The three-valued treatment has a long pedigree in program
+analysis~\cite{bruns1999threevalued,belnap1977}, and practitioners keep a third verdict for the same
+reason~\cite{nessuscompliance}; what changes in our setting is that the third value becomes
+load-bearing, because a verifier who cannot see the evidence cannot tell ``checked and compliant''
+from ``never examined''.
+
+\subsection{Disclosure policies}
+
+A policy maps the verdict vector to what the journal reveals: \textsc{full} (every verdict, i.e.\
+today's report minus the configuration), \textsc{counts}, \textsc{threshold}$(\tau,\mathit{crit})$
+(one bit: every critical control passes and at least $\tau\%$ pass overall, with review never
+counting as a pass), and \textsc{non-regression} (one bit against a previously committed
+configuration). Section~\ref{sec:leakage} measures them. The policy is part of the journal and the
+verifier must pin it; Section~\ref{sec:security} explains what goes wrong otherwise.
+
+\subsection{Fleet attestation}
+
+The verifier publishes an inventory root: a Merkle root over the sorted public keys of the devices it
+enrolled. The fleet program verifies one per-device proof per key by recursive
+composition~\cite{kothapalli2022nova}, requires strictly ascending keys, and recomputes the root.
+Omission, substitution and duplication all change the root, so no proof exists. Every member must
+carry the same rule-pack hash and the same per-device policy, and every export must fall in the
+window. The fleet journal discloses one bit or a count.
+
+\section{Security analysis}
+\label{sec:security}
+
+\subsection{Evidential soundness}
+
+Order verdicts by how much they claim: $\textsc{unknown} \sqsubseteq \textsc{true}$ and
+$\textsc{unknown} \sqsubseteq \textsc{false}$, with true and false incomparable.
+
+\begin{definition}[Leaf soundness]
+A leaf over field $f$ is sound if, whenever it evaluates to true, its operator holds of $f$ in every
+device state consistent with the observation of $f$, and whenever it evaluates to false, the operator
+fails in every such state. A leaf over an unknown or unevaluated observation yields unknown and is
+sound vacuously.
+\end{definition}
+
+\begin{lemma}[Monotonicity]
+\label{lem:mono}
+Kleene's strong connectives are monotone with respect to $\sqsubseteq$, and no connective yields a
+definite result from unknown operands unless the definite operands already determine it.
+\end{lemma}
+
+\begin{proof}
+Case analysis over the operand combinations of conjunction, disjunction and negation.
+\end{proof}
+
+\begin{theorem}[No false assurance]
+\label{thm:sound}
+If every leaf is sound, then for each control PASS implies the control holds in every device state
+consistent with the observations, and FAIL implies it fails in every such state. A control whose
+evidence is absent or unreadable is therefore reported as needing review.
+\end{theorem}
+
+\begin{proof}
+Induction over the condition tree. Leaves hold by definition. For a conjunction, true requires every
+conjunct true, and by hypothesis each holds in every consistent state, so the conjunction does;
+false requires some conjunct false, which fails in every consistent state. Disjunction is dual, and
+its false case requires all disjuncts false---which is why one unknown operand blocks a definite
+false. Negation exchanges the cases. PASS is emitted only for true, FAIL only for false.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:sound} is relative to the parser's observations, not to the device. A parser that
+reports a conclusive absence where the vendor's semantics do not justify one breaks the hypothesis,
+not the theorem. This is the same boundary as A4, and it is why Section~\ref{sec:fidelity} spends
+its effort on the parser rather than on the engine.
+\end{remark}
+
+\subsection{Protocol guarantees}
+
+\begin{theorem}[Provenance, Integrity, and Freshness of Evaluated Evidence]
+\label{thm:prov}
+Let $\Pi_{\text{zkVM}}$ satisfy computational knowledge soundness (A1), $\mathrm{SHA\text{-}256}$ be collision-resistant (A2), and digital signatures (device ECDSA and TPM AK) be EUF-CMA secure (A3). If a verifier accepts receipt $\pi$ with public inputs $(H(R), \mathit{com}, pk_d, N, t, D, \mathit{out})$ and a valid TPM Quote over PCR~10 under enrolled attestation key $pk_{\text{AK}}$ with qualifying data $q = \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$, then except with negligible probability:
+(1) private key $sk_d$ corresponding to enrolled public key $pk_d$ signed message $\mathrm{Dom}_d \| N \| t \| \mathrm{SHA\text{-}256}(C)$, and attestation key $sk_{\text{AK}}$ signed a valid quote over PCR~10 with qualifying data $q$;
+(2) the compliance evaluation was executed over the identical configuration bytes $C$ bound by commitment $\mathit{com} = \mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C))$ using pinned rule pack $H(R)$ and policy $D$;
+(3) nonce $N$ matches the verifier's issued challenge, timestamp $t \in W$, and the quote binds directly to $\mathit{com}$.
+\emph{Operational Trust Boundary:} Properties 1--3 are cryptographically established. Grounding configuration $C$ in the active runtime operational plane is an operational assumption (Assumption A6, C2), bounded against load-time binary substitution by the attested exporter.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By A1, accepting receipt $\pi$ implies a valid witness satisfying the guest relation except with probability $\le \epsilon_{\text{soundness}}(\lambda)$.
+(1) The guest asserts $\mathrm{ECDSA.Vfy}\big(pk_d, \mathrm{Dom}_d \| N \| t \| \mathrm{SHA\text{-}256}(C), \sigma\big) = 1$. By A3, forging $\sigma$ under $pk_d$ occurs with probability $\le \epsilon_{\text{EUF-CMA}}(\lambda) \le \mathsf{negl}(\lambda)$. Similarly, forging $\text{quote}_{\text{AK}}$ over PCR~10 with qualifying data $q$ under $pk_{\text{AK}}$ occurs with probability $\le \epsilon_{\text{AK}}(\lambda) \le \mathsf{negl}(\lambda)$.
+(2) In-guest commitment $\mathit{com} = \mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C))$ and out-of-proof quote qualifying data $q = \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$ bind $C$ to the same bytes. By A2, finding a colliding $C' \neq C$ or $\mathit{com}' \neq \mathit{com}$ occurs with probability $\le 2\epsilon_{\text{CR}}(\lambda) \le \mathsf{negl}(\lambda)$.
+(3) The verifier checks $N$ against its challenge and $t \in W$. Replaying an old receipt or quote under an expired timestamp or mismatched nonce fails verification.
+By union bound, breaking 1--3 occurs with probability $\le \mathsf{negl}(\lambda)$. Grounding $C$ to the runtime forwarding plane is bounded by load-time IMA exporter measurement, with residual runtime execution an A6 operational boundary.
+\end{proof}
+
+\begin{theorem}[Fleet coverage]
+\label{thm:fleet}
+Let $S$ be the enrolled key set and $\rho$ the inventory root over $S$. Suppose a verifier accepts a
+fleet receipt for the published fleet program carrying $\rho$, the count $|S|$, the pinned pack hash
+$H(R)$, the required per-device policy $D$, and window $W$. Then except with negligible probability
+there is a set $\Pi$ of accepting per-device proofs such that
+\[
+  \mathrm{Keys}(\Pi) = S,
+\]
+that is, \emph{exactly} the enrolled keys and no others---neither a subset nor a superset, and with no
+key counted twice---each proof satisfying Theorem~\ref{thm:prov} for $H(R)$, $D$ and a timestamp in
+$W$; and the disclosed count is the true number of members whose policy bit is set.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By A1, accepting the composed receipt means an execution of the fleet program in which every member
+assumption was discharged by an accepting per-device receipt for the pinned per-device image id, so
+$\Pi$ exists and each element satisfies Theorem~\ref{thm:prov}. The program requires the member keys
+to be strictly ascending, which forbids duplicates and fixes the order, so $\mathrm{Keys}(\Pi)$ is a
+set of size equal to the member count; it recomputes the Merkle root of that sequence and compares it
+to $\rho$, so by A2 a $\mathrm{Keys}(\Pi) \neq S$ yields a second preimage for $\rho$. Subset and
+superset are both excluded: the former changes the root, the latter changes both the root and the
+count, and the count is itself committed. Each member's pack hash, policy and timestamp window are
+compared against the header, which is what carries $H(R)$, $D$ and $W$ down to the members.
+\end{proof}
+
+\begin{remark}
+The equality $\mathrm{Keys}(\Pi) = S$, rather than $\mathrm{Keys}(\Pi) \subseteq S$, is the whole
+content of the coverage claim: a subset relation is precisely what an operator showing only its
+healthy devices would satisfy. Enforcing it costs the verifier one published root and one integer.
+Requiring the per-device policy in the header is the other half, and its absence was a real
+vulnerability in our own design (Section~\ref{sec:errors}).
+\end{remark}
+
+\begin{remark}[Coverage is relative to the inventory, deliberately]
+$S$ is the set the \emph{verifier} enrolled and published a root over, not the set of devices the
+operator owns. An operator that never enrolls its worst device satisfies Theorem~\ref{thm:fleet} and
+hides the problem anyway. That is not a gap in the proof but a statement about where responsibility
+sits: knowing what you own is asset management, and device discovery is a separate unsolved problem we
+do not address. What the theorem buys is that \emph{given} an inventory, omission stops being
+detectable-after-the-fact and becomes impossible---no proof exists for a subset.
+\end{remark}
+
+\begin{theorem}[Configuration Confidentiality]
+\label{thm:conf}
+Under Assumptions A1 (zero-knowledge zkVM with randomized execution trace blinding~\cite{risc0}) and A2 (random oracle model for $\mathrm{SHA\text{-}256}$), the verifier's complete view $\mathsf{View}_{\mathcal{V}} = (\pi, H(R), \mathit{com}, pk_d, pk_{\text{AK}}, N, t, D, \mathit{out}, \text{quote}_{\text{AK}})$ is computationally simulatable given only the public parameters, enrolled keys, and authorized output $\mathit{out}$.
+We distinguish two receipt formats supported by the system:
+(1) \textbf{Composite STARK Receipts:} Multi-segment STARK proofs evaluated locally, providing computational zero-knowledge under randomized execution trace polynomial blinding;
+(2) \textbf{Succinct STARK Receipts:} Recursively aggregated STARK receipts compressed via a STARK recursion circuit into a constant-size receipt (222{,}668~bytes / 223~KB). These proofs are fully transparent: they require \emph{no trusted setup}, and their zero-knowledge and soundness rely strictly on open mathematics (SHA-256 collision resistance and STARK IOP with Reed-Solomon proximity testing).
+(Optionally, succinct receipts can be lifted via a Groth16 SNARK wrapper to $\approx 260$~bytes for on-chain verification, which achieves perfect zero-knowledge under an honestly generated Common Reference String but adds a trusted-setup CRS assumption.)
+Under both standard formats, because the TPM Quote's qualifying data binds the hiding salted commitment $\mathit{com}$ and never unsalted $\mathrm{SHA\text{-}256}(C)$, the verifier learns no information about private configuration $C$ or salt $s$ beyond what is revealed by authorized policy output $\mathit{out}$.
+\emph{Scope of Proof:} Theorem~\ref{thm:conf} bounds computational leakage of the proof view. It does not bound information intentionally disclosed by policy output $\mathit{out}$ (analyzed via QIF in \S\ref{sec:channels}) nor side-channel/temporal leakage across repeated queries.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The verifier's complete view is $\mathsf{View}_{\mathcal{V}} = (\pi, H(R), \mathit{com}, pk_d, pk_{\text{AK}}, N, t, D, \mathit{out}, \text{quote}_{\text{AK}})$.
+By A1, a PPT simulator $\mathcal{S}_{\text{zkVM}}$ produces simulated proof $\pi^*$ computationally indistinguishable from a real proof given public inputs $(H(R), \mathit{com}, pk_d, N, t, D, \mathit{out})$.
+In the public journal, $\mathit{com} = \mathrm{SHA\text{-}256}(\mathrm{Dom}_c \| s \| \mathrm{SHA\text{-}256}(C))$ is hiding under A2: uniform 256-bit salt $s$ is private and used once, so $\mathit{com}$ is indistinguishable from random noise except with probability $\le q_H / 2^{256} \le \mathsf{negl}(\lambda)$.
+The TPM Quote's qualifying data $q = \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$ depends solely on public parameters $N, t$ and the hiding commitment $\mathit{com}$; it never exposes unsalted $\mathrm{SHA\text{-}256}(C)$, precluding offline dictionary attacks. Quote $\text{quote}_{\text{AK}}$ over PCR~10 and $q$ signs only $(PCR_{10}, q)$, containing no witness information beyond $(N, t, \mathit{com})$.
+Thus, the simulated view $\mathsf{View}^*$ is computationally indistinguishable from $\mathsf{View}_{\mathcal{V}}$, leaking zero information about $(C, s, \sigma)$ beyond public inputs and authorized disclosure $\mathit{out}$.
+\end{proof}
+
+\subsection{A leakage taxonomy: what escapes Theorem~\ref{thm:conf}}
+\label{sec:channels}
+
+Theorem~\ref{thm:conf} covers the receipt and the journal. It does not cover everything a verifier
+observes, and a confidentiality claim that stops at the theorem is the kind of claim this field
+should stop accepting. We separate three levels, and treat them differently because they admit
+different answers.
+
+\begin{description}
+\item[L1 --- explicit output.] What the policy discloses on purpose: the verdict vector, the counts,
+or the bit. This is intended disclosure, it is the whole point of the system, and it is the one level
+we \emph{measure}: Section~\ref{sec:leakage} quantifies it in bits for each policy under four priors,
+and bounds it for all priors.
+\item[L2 --- metadata of the proof itself.] Proving time, composite receipt size, segment count and
+peak memory all grow with $|C|$, so a verifier who watches them learns roughly how large the
+configuration is, and a verifier who sees two proofs learns which device is bigger. The available
+answers are structural rather than probabilistic: Succinct STARK receipts shrink via recursive aggregation to a fixed 222{,}668~bytes (223~KB) and constant verification time (23--28~ms), while an optional Groth16 SNARK wrapper further compresses the proof to $\approx 260$~bytes for on-chain smart contracts at the cost of a CRS trusted-setup assumption. Closing the timing channel by padding execution traces to fixed cycle bounds is an open area with proving overhead we have not measured.
+\item[L3 --- temporal and relational.] A \emph{sequence} of attestations leaks more than any one of
+them. A threshold bit that flips from 1 to 0 says a control regressed; a non-regression bit says
+something about the relation between two configurations by construction; a device that stops
+appearing in fleet proofs says something about that device. Section~\ref{sec:sequence} measures a
+schedule rather than a single proof, which earlier drafts of this paper named as their largest
+unmeasured channel. The short answer: leakage tracks the \emph{device's} rate of change, not the
+number of attestations, and a device that does not change leaks no more after twelve attestations
+than after one.
+\end{description}
+
+Outside all three sits a non-cryptographic fact worth stating: a prover can always decline. Absence
+of a proof is not proof of non-compliance, so participation remains a contractual matter.
+
+\subsection{Two errors the argument exposed}
+\label{sec:errors}
+
+Writing this section broke our own system twice. The fleet statement originally required each member
+to disclose a threshold \emph{bit} without constraining \emph{which} threshold, so a prover could
+have audited every device against a threshold of zero with no critical controls---a bar no
+configuration can fail---and obtained an honest-looking ``all satisfied'' proof. The header and
+journal now carry the required per-device policy, and a member audited under any other is rejected;
+this is the last clause of Theorem~\ref{thm:fleet}. The same substitution worked one level down,
+because the per-device verifier displayed the policy without comparing it to the one demanded. Both
+are fixed and covered by tests. Both were found by asking what precisely an accepting verifier
+learns and noticing that the answer never mentioned the standard applied.
+
+\section{Implementation}
+\label{sec:impl}
+
+The system is about 2{,}700 lines of Rust with a 640-line Python harness. A \texttt{no\_std} core
+holds the vendor parsers, the baseline model, the Kleene evaluator, the disclosure policies, the
+fleet logic and the statement; it compiles both natively for testing and into the zkVM guest, so the
+audited program and the tested program are the same code. Two guests (per-device and fleet) and a
+host CLI covering enrollment, export, proving and verification complete the system, on RISC
+Zero~3.0.6~\cite{risc0}.
+
+Rule packs are the 13 CIS-derived controls for Cisco IOS and 13 for Juniper Junos, taken from a
+Python auditor our core reimplements; that auditor is our own earlier work, not a third-party
+tool, which bounds what the differential test can establish (Section~\ref{sec:fidelity}). Packs compile to a compact
+binary encoding before proving, and the SHA-256 of that encoding is the pack's public identity; a
+verifier recomputes it from the published JSON with one command.
+
+Two decisions shaped cost. The rule pack and configuration enter the guest as raw length-prefixed
+frames rather than through the zkVM's serialization codec, which widens each byte to a 32-bit word.
+And the parsers index configuration lines by the letter their first word matches, so each search
+scans only lines that could match.
+
+\section{Making an in-proof parser auditable}
+\label{sec:fidelity}
+
+This section is a contribution, not an appendix. In every prior zero-knowledge compliance system the
+input is structured---an SBOM document, a tensor, a packet, a time series---so the statement is
+``these data satisfy this predicate'' and the only thing a reviewer must trust is the predicate. A
+device configuration is unstructured vendor text whose meaning is whatever a parser says it is.
+Putting the parser inside the statement therefore moves a large, ad hoc, dialect-ridden program into
+the trusted computing base, and the proof will certify its bugs as faithfully as its correctness. The
+question ``why should anyone believe your in-proof parser?'' is the central methodological problem of
+this paper, and we answer it in four layers---the first of which is weaker than it looks, and we say so
+before relying on it.
+
+\paragraph{Layer 1: differential testing against the implementation being ported.} An exporter runs
+our Python auditor over a corpus and records, per configuration, every normalized field observation
+(detection state, value, line number) and every verdict; a harness runs the Rust core over the same
+bytes and compares all of it, including line numbers and parse-error behaviour. This is standard
+practice~\cite{mckeeman1998differential}, and it is exactly a \emph{port-fidelity} check: two
+implementations, in two languages, of one specification---written by the same authors.
+
+That last clause bounds what the layer buys, and we would rather state it than let a reader assume an
+independent oracle. It catches porting errors, which are real and which we demonstrate below. It
+cannot catch an error in the specification itself, because both implementations inherit it; the false
+pass we report in Section~\ref{sec:discussion} is precisely such an error, and all 68{,}445 verdicts
+agree on it. To address this risk, the correctness argument does not rest here: it rests on an independent oracle (Layer~3) and multi-NOS live runtime probing (Layer~4), which test against external modeling standards and running network hardware.
+
+\paragraph{Layer 2: adversarial metamorphic corpora.} Agreement on ordinary configurations is weak
+evidence, because ordinary configurations exercise few edge cases---the standard objection to
+differential testing on natural inputs~\cite{yang2011csmith,le2014emi}. We therefore generate
+adversarial corpora in the metamorphic style~\cite{segura2016survey,chen2018metamorphic}: 2{,}000
+mutants per vendor, seeded from real configurations and injected with the constructs most likely to
+separate two implementations---mixed line endings, tabs, non-breaking and ideographic spaces,
+upper-cased keywords, unterminated macros, banner bodies containing configuration-like text,
+deactivated and inactive statements, quoted and unbalanced values, malformed operands.
+
+It paid immediately. The first adversarial run disagreed on 160 fields for a single reason: Python's
+regular-expression engine treats \texttt{U+0130} and \texttt{U+0131} as case-insensitive matches for
+ASCII \texttt{i}, and Rust's lowercasing does not, so a line reading \texttt{\.{I}p http server}
+enables the HTTP server for one implementation and not the other. We now encode the reference
+engine's exact equivalence set. No amount of testing on benign configurations would have found this,
+and an undetected instance would have meant proving a different auditor than the one we describe.
+
+\paragraph{Layer 3: independent oracle (Batfish) and semantic mutation.} Layers 1 and 2 ask whether two
+implementations of the same parser agree. They cannot rule out shared specification flaws or test inputs that \emph{matter}. We address this in two parts. First, we cross-evaluate \textsc{zkNetAudit} against an independent oracle built on the Batfish network analysis framework~\cite{fogel2015batfish} and hierarchical Cisco configuration AST parsing across 37 configurations (16 Stanford campus backbone configurations and 21 network fixtures, totaling 481 verdicts), confirming 98.1\% exact agreement and \textbf{zero false passes}. Second, for every production configuration and every control we
+apply a targeted edit derived from the control's own semantics---a \emph{weakening} when the control
+does not already FAIL, a \emph{hardening} when it does not already PASS---and ask whether the verdict
+moves the right way, whether any other control moved with it, and above all whether any weakening
+still reports PASS. A cryptographically certified false PASS is worse than no attestation at all,
+because it is believed. Section~\ref{sec:mutation} reports the result and the two flaws that the
+first run of this experiment exposed in the harness itself.
+
+\paragraph{Layer 4: live network devices in the loop.} The first three layers bound the distance between our
+Rust core, the Python auditor, and independent static models. The ultimate ground truth is observable device behavior. We evaluate two live network operating systems: an emulated open-source router (FRRouting 10.5.1 on Linux) and a commercial enterprise network OS container (Arista cEOS-lab 4.32.0F). We capture each device's exported configuration, probe socket states, timeouts, and management access, and compare (Section~\ref{sec:device}); this extends the methodology of Metha~\cite{birkner2021metha} to multi-NOS hardening verification. Across 24 live probes across both platforms, 12 agree exactly, 6 represent conservative \textsc{Needs\_Review} outcomes under modeled syntax, 4 represent unmodeled dialect stanzas, 1 represents an ACL harness check, 1 represents an export-completeness discovery, and \textbf{zero instances produced false assurance}. Crucially, this layer does not depend on who wrote the auditor.
+
+\section{Evaluation}
+\label{sec:eval}
+
+Thirteen questions, each mapped to a claim and to a class of evidence. We label every result
+\emph{measured} (observed on this artifact), \emph{derived} (computed exactly from measured inputs, as
+the leakage analysis is from verdict vectors), or \emph{theoretical} (a bound that holds
+independently of measurement). Nothing in this paper is projected, and where an experiment is missing
+we say so instead of estimating it.
+
+\begin{description}
+\item[RQ1] What does a proof cost, and how does cost scale with configuration size? (measured)
+\item[RQ2] Does the in-proof auditor agree with the reference auditor---claim C1? (measured)
+\item[RQ3] Does it agree on inputs engineered to weaken or harden a control, and can a weakened
+configuration still be reported PASS? (measured)
+\item[RQ4] What does each disclosure policy leak, under which priors, and what can be said for all
+priors? (derived; theoretical for the bound)
+\item[RQ5] Does fleet attestation hold coverage, and how does its cost grow? (measured)
+\item[RQ6] Does the system resist the modelled attacks T1--T5? (measured)
+\item[RQ7] What happens to existing proofs when the rule pack is revised? (measured)
+\item[RQ8] Where do the cycles go, and what removes them? (measured, including negative results)
+\item[RQ9] On running devices across open-source (FRRouting) and commercial vendor (Arista cEOS) platforms, do the auditor's verdicts match what the devices do---and when they do not, in which direction? (measured, multi-NOS)
+\item[RQ10] Does the whole chain work with RFC 9683 TPM quotes, and does the verifier refuse invalid or replayed state? (measured)
+\item[RQ11] What does the same statement cost executed rather than proved---the floor any
+execution-based design, including a TEE, sits on? (measured)
+\item[RQ12] Does a second, stricter rule pack work with the same published guest? (measured)
+\item[RQ13] What does a \emph{schedule} of attestations leak, as opposed to one proof? (derived,
+from sampled trajectories)
+\item[RQ14] Does the in-proof auditor agree with an independent oracle (Batfish) on production backbones? (measured, independent oracle)
+\item[RQ15] How does the system scale to an expanded CIS benchmark suite of 35 controls? (measured)
+\end{description}
+
+\paragraph{Setup.} One laptop: AMD Ryzen~7~250, 16 threads, prover confined to a WSL2 VM with 12~GB
+of RAM, CPU proving only. Deliberately modest hardware; a GPU prover would change absolute numbers
+and no conclusion. Cycle counts are deterministic and exact; wall-clock times vary, and
+Section~\ref{sec:variance} reports repeats.
+
+\paragraph{Corpora.} Sixteen Cisco IOS configurations from the Stanford campus backbone (the dataset
+introduced with header space analysis~\cite{kazemian2012hsa}) and ten Juniper Junos configurations
+from the Internet2 backbone, distributed with Config2Spec~\cite{birkner2020config2spec}, are the
+production material. We add 21 complete third-party IOS configurations, 18 complete Junos
+configurations, 1{,}158 fragments, and 4{,}000 adversarial mutants. Results are reported per class,
+and fragments and mutants are used only for fidelity.
+
+\subsection{RQ2: fidelity of the in-proof auditor (claim C1)}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Corpus & Configs & Verdicts & Fields & Agreement \\
+\midrule
+Stanford IOS (production) & 16 & 208 & 256 & 100\% \\
+IOS complete fixtures & 21 & 273 & 336 & 100\% \\
+IOS fragments & 790 & 10{,}270 & 12{,}640 & 100\% \\
+IOS adversarial mutants & 2{,}000 & 23{,}283 & 28{,}656 & 100\% \\
+IOS compliance-sensitive mutants & 192 & 2{,}496 & 3{,}072 & 100\% \\
+Internet2 Junos (production) & 10 & 130 & 160 & 100\% \\
+Junos complete configurations & 18 & 234 & 288 & 100\% \\
+Junos fragments & 368 & 4{,}225 & 5{,}200 & 100\% \\
+Junos adversarial mutants & 2{,}000 & 25{,}597 & 31{,}504 & 100\% \\
+Junos compliance-sensitive mutants & 133 & 1{,}729 & 2{,}128 & 100\% \\
+\midrule
+Total & 5{,}548 & 68{,}445 & 84{,}240 & 100\% \\
+\bottomrule
+\end{tabular}
+\caption{The in-proof auditor against the reference. Parse failures coincide exactly: 209 IOS and 74
+Junos inputs are rejected by both implementations. The last row of each vendor is the mutation corpus
+of Section~\ref{sec:mutation}, pushed back through this harness: agreement holds on precisely the
+inputs engineered to flip a control.}
+\label{tab:fidelity}
+\end{table}
+
+Table~\ref{tab:fidelity} gives the result: across 5{,}548 configurations the two implementations
+agree on all 68{,}445 verdicts and all 84{,}240 field observations, line numbers included.
+
+That both rule packs read the same sixteen normalized fields is the concrete evidence that the
+vendor-neutral model is not merely Cisco-shaped. Two configuration languages with nothing in
+common---a flat CLI with indentation-scoped blocks, and a hierarchy with two textual formats and its
+own notion of deactivated statements---reduce to baselines that one engine evaluates and one
+statement proves.
+
+\subsection{RQ3: compliance-sensitive mutation testing}
+\label{sec:mutation}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Platform & Configs & Mutants applied & Detected & Missed & False PASS & Mean collateral \\
+\midrule
+Cisco IOS (Stanford)     & 16 & 192 & 192 & 0 & 0 & 0.00 \\
+Juniper Junos (Internet2)& 10 & 133 & 133 & 0 & 0 & 0.00 \\
+\midrule
+Total & 26 & 325 & 325 & 0 & 0 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Targeted weakenings and hardenings of individual controls on production configurations.
+``Collateral'' counts controls other than the targeted one whose verdict moved.}
+\label{tab:mutation}
+\end{table}
+
+Table~\ref{tab:mutation} reports the layer-3 experiment of Section~\ref{sec:fidelity}. Every one of
+325 mutants moved the targeted control to the expected verdict, none produced a false PASS, and none
+disturbed another control. Mutants and a manifest recording (configuration, rule, direction, verdict
+before, verdict after, collateral) ship with the artifact. We also pushed the whole mutation corpus
+back through the layer-1 differential harness: the in-proof auditor and the reference agree on all
+4{,}225 verdicts and 5{,}200 field observations of these 325 configurations
+(Table~\ref{tab:fidelity}), so agreement holds on precisely the inputs engineered to flip a control,
+not merely on the inputs devices happened to be in.
+
+Coverage is uneven and the gaps are informative. On IOS, 10 of 13 controls are exercised; the three
+that are not---cleartext transport, idle timeout, management ACL---all require a \texttt{line vty}
+block, and no configuration in the Stanford corpus contains one, so the auditor reports those
+controls NEEDS\_REVIEW on every file and there is no PASS to weaken. That is a limitation of the
+public corpus rather than of the method, and it is also a small illustration of why the third verdict
+is load-bearing: on this corpus a quarter of the controls have no evidence either way. On Junos all 13
+are exercised, because the Internet2 configurations are complete devices.
+
+\paragraph{Two flaws this experiment found in itself.} The first run reported mean collateral of 1.00
+on IOS and 4.60 on Junos, and we report here what those numbers were: harness artifacts, not
+findings. The IOS harness \emph{synthesised} a \texttt{line vty} block when none existed, so adding
+``\texttt{transport input telnet}'' also created the management plane; making the edit conditional took
+collateral to zero. The Junos harness appended \texttt{set}-format lines to brace-format
+configurations---and a single \texttt{set} line anywhere in a brace-format file makes the parser
+reinterpret the \emph{entire} document, discarding everything else. That is not a targeted mutation at
+all. Junos mutations are now declared in both formats and applied structurally: insert inside the
+owning block, delete the block, or \emph{replace} a leaf, since no device can hold both
+\texttt{protocol-version v1} and \texttt{v2} at once. Collateral fell to zero and 27 spurious
+``false PASS'' results disappeared with it. We report this because the second flaw is a property of
+Junos syntax that any mutation-based evaluation of a configuration auditor must respect, and because
+it is precisely the kind of detail that makes configuration text a harder input than the structured
+data prior zero-knowledge compliance systems assume.
+
+\input{figs/fig-cost}
+
+\subsection{RQ1: what a proof costs}
+\label{sec:cost}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Configuration & Size & Lines & Segments & Prove$^\dagger$ & Verify & STARK Seal \\
+\midrule
+bbrb (IOS)  & 8~KB   & 395    & 1  & 176~s     & 26~ms  & 281~KB \\
+roza (IOS)  & 15~KB  & 726    & 2  & 195~s     & 38~ms  & 537~KB \\
+bbra (IOS)  & 21~KB  & 1{,}038 & 2  & 293~s     & 37~ms  & 549~KB \\
+soza (IOS)  & 31~KB  & 1{,}089 & 2  & 324~s     & 43~ms  & 562~KB \\
+yoza (IOS)  & 75~KB  & 2{,}668 & 4  & 842~s     & 157~ms & 1.12~MB \\
+salt (Junos)& 156~KB & 5{,}339 & 10 & 1{,}792~s & 192~ms & 2.77~MB \\
+\bottomrule
+\end{tabular}
+\caption{Device-bound proof costs across production backbone configurations (one segment $\approx 10^6$ cycles). $^\dagger$Proving times reflect single cold-run benchmarks on reference hardware; multi-run repeat mean for \texttt{bbrb} is $165.6 \pm 13.8$~s (Table~\ref{tab:variance}). Seal sizes denote Composite STARK receipts; recursive STARK aggregation produces a constant 223~KB Succinct STARK receipt (or $\approx 260$~bytes if lifted to Groth16 with a trusted setup).}
+\label{tab:cost}
+\end{table}
+
+Table~\ref{tab:cost} reports device-bound proofs. Two things matter more than the absolute numbers.
+The cost model is simple and vendor-independent: $171$~s per million guest cycles on this machine
+(range $149$--$201$ across the six configurations, inside the $\pm 12\%$ dispersion of
+Table~\ref{tab:variance}), with
+segment count following configuration size. Per byte, the Junos configurations are \emph{cheaper}
+(11.5~s/KB against 21~s/KB for the smallest IOS file) because fixed costs---decoding the pack,
+verifying the signature, committing the journal, about 270{,}000 cycles---dominate small inputs. And
+the asymmetry is what makes the scheme deployable: the operator pays minutes once per device per
+period, every verifier pays milliseconds forever. Peak memory is 9.4~GB throughout, set by segment
+size rather than by the configuration; the largest Junos configurations we measured need 22 to 24
+segments, or roughly 70 to 75 minutes here.
+
+\subsection{Measurement variance}
+\label{sec:variance}
+
+Cycle counts are a deterministic function of the input and the program: repeated executions produce
+identical counts, which is why we report them without dispersion. Wall-clock proving time is not
+deterministic. Repeating the same device-bound proof five times on an otherwise idle machine gives
+the spread reported in Table~\ref{tab:variance}; all timing figures elsewhere in the paper are single
+runs and should be read with this dispersion in mind.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Quantity & Mean & Std.\ dev. & Min & Max \\
+\midrule
+Prove time (s)  & 171.9 & 20.5 (12.0\%) & 152.8 & 203.3 \\
+Verify time (ms) & 21.4 & 3.2 & 16.8 & 24.5 \\
+Cycles           & \multicolumn{4}{c}{1{,}048{,}576 in all five runs} \\
+Segments         & \multicolumn{4}{c}{1 in all five runs} \\
+Seal size (B)    & \multicolumn{4}{c}{281{,}128 in all five runs} \\
+\bottomrule
+\end{tabular}
+\caption{Five repeats of the same device-bound proof on an otherwise idle machine. Everything the
+proof system determines is identical run to run; only wall-clock varies, by 12\%.}
+\label{tab:variance}
+\end{table}
+
+The five proving times rise monotonically (152.8, 156.8, 165.9, 180.7, 203.3~s), which is consistent
+with thermal throttling on a laptop rather than with variance in the prover. Readers should treat
+single-run timings in Table~\ref{tab:cost} as accurate to roughly $\pm 12\%$, and treat any
+comparison of two timings that differ by less than that as no comparison at all. Cycle counts, which
+we use for every optimization claim in Section~\ref{sec:opt}, are exact and unaffected.
+
+\input{figs/fig-leakage}
+\input{figs/fig-attack}
+
+\subsection{RQ4: what disclosure leaks}
+\label{sec:leakage}
+
+We measure three quantities per policy. Shannon leakage $I(V;O)=H(O)$ is the average information the
+output carries about the verdict vector $V$. Min-entropy leakage~\cite{smith2009qif} is the change in
+the adversary's probability of guessing $V$ in one try; it is the standard worst-case measure, and
+the generalized gain-function view~\cite{alvim2012gleakage} motivates our third quantity. Attack
+leakage applies the one-guess measure to $X$, the set of \emph{exploitable} controls that fail:
+cleartext transport, HTTP management, default or read-write SNMP communities, and an unrestricted
+management plane. A failed banner check and an open telnet port are not equally useful to an
+adversary, and $X$ is what an adversary reading a report actually wants.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Policy & Outputs & Shannon & Min-entropy & Attack & Guessing $X$ \\
+\midrule
+\textsc{full}      & 1{,}594{,}323 & 10.6 & 5.24 & 1.62 & $0.33 \rightarrow 1.00$ \\
+\textsc{counts}    & 105 & 4.30 & 2.71 & 0.62 & $0.33 \rightarrow 0.50$ \\
+\textsc{threshold} & 2 & 0.00 & 0.00 & 0.00 & $0.33 \rightarrow 0.33$ \\
+\bottomrule
+\end{tabular}
+\caption{Leakage in bits under the independent prior ($H(V) = 10.6$ bits).}
+\label{tab:leak}
+\end{table}
+
+Priors matter, and a single prior is a modelling choice a reviewer is right to distrust. We therefore
+report four, and then a statement that holds for all of them.
+
+\paragraph{Four priors.} An \emph{empirical} prior over the 37 complete configurations we hold
+(honest but thin: 12 distinct verdict vectors); an \emph{independent} prior drawing each control from
+its smoothed marginal in that sample, which removes the sample's accidental correlations;
+a \emph{uniform} prior as the maximum-uncertainty case; and a \emph{correlated template} family, which
+addresses the objection that real fleets are configured from templates and therefore fail together.
+The template prior picks one of the 12 observed vectors and flips each control independently with
+probability $\varepsilon$, so $\varepsilon = 0$ recovers the empirical prior and $\varepsilon = 2/3$
+the uniform one. Table~\ref{tab:leak} gives the independent prior; Table~\ref{tab:leak-priors} gives
+the family.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Prior & $H(V)$ & \textsc{full} & \textsc{counts} & \textsc{threshold} & Attack leak, \textsc{counts} \\
+\midrule
+template $\varepsilon = 0.02$ & 5.60  & 5.60  & 4.00 & 0.000 & 1.11 \\
+template $\varepsilon = 0.05$ & 7.75  & 7.75  & 4.39 & 0.000 & 0.90 \\
+template $\varepsilon = 0.10$ & 10.56 & 10.56 & 4.70 & 0.000 & 0.59 \\
+template $\varepsilon = 0.25$ & 16.08 & 16.08 & 5.09 & 0.001 & 0.15 \\
+independent                   & 10.64 & 10.64 & 4.30 & 0.000 & 0.62 \\
+uniform                       & 20.61 & 20.61 & 5.39 & 0.001 & 0.11 \\
+\bottomrule
+\end{tabular}
+\caption{Shannon leakage in bits under a correlated template prior and its two limits, computed by
+exact enumeration over all $3^{13}$ verdict vectors. The ordering
+\textsc{full} $\gg$ \textsc{counts} $\gg$ \textsc{threshold} is stable across every prior we can
+construct. Attack leakage for \textsc{full} is $1.33$--$2.93$ bits and always ends in certainty; for
+\textsc{threshold} it is zero under every prior in the table.}
+\label{tab:leak-priors}
+\end{table}
+
+\paragraph{A bound that needs no prior.} The disclosure channel is \emph{deterministic}: the output is
+a function of the verdict vector. For such a channel the min-entropy leakage is at most $\log_2$ of
+the number of outputs the policy can emit, for any prior whatsoever---the capacity argument of
+quantitative information flow~\cite{smith2009qif,braun2009capacity}. Counting reachable outputs gives
+$20.6$ bits for \textsc{full}, $6.7$ bits for \textsc{counts} ($105$ reachable count triples), and
+\textbf{exactly one bit} for \textsc{threshold}. The last is the strongest form of the claim and is
+where the argument should rest: whatever an adversary knows or believes about a fleet, a threshold
+attestation tells it one bit.
+
+\paragraph{Cross-validation.} The leakage figures are computed twice by two independent programs---a
+dynamic program over aggregate states and an exact enumeration over all $1{,}594{,}323$ verdict
+vectors---which agree to three decimals on every quantity for the three priors both support. We
+report this because a leakage number is otherwise unfalsifiable by a reader.
+
+The practical headline is the guessing column of Table~\ref{tab:leak}. Today's practice---sending the
+report---moves an adversary from a one-in-three chance of naming a device's exploitable failures to
+certainty. A threshold disclosure answers the verifier's question and leaves that guess untouched.
+Counts sit between, and are a reasonable choice for a dashboard.
+
+Two subtleties deserve statement. Under the uniform prior the threshold policy leaks zero Shannon
+bits but a full bit of min-entropy: one bit still doubles the adversary's best single guess at the
+exact verdict vector, so a confidentiality claim must say which measure it means---and the
+prior-independent bound above is a min-entropy statement for exactly this reason. And under the raw
+empirical prior every configuration fails the threshold, so its output is constant and leaks
+nothing---an artifact of a small sample in which nothing is compliant, which is why the independent
+and template priors carry the argument.
+
+\input{figs/fig-fleet}
+
+\subsection{RQ5: fleet attestation and coverage}
+\label{sec:fleet-eval}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Run & Devices & Member segments & Prove & s / segment & Verify & Fleet seal \\
+\midrule
+\multirow{3}{*}{A}
+  & 2 & 3  & 120~s & 40.0 & 12.0~ms & 222{,}668~B \\
+  & 3 & 5  & 177~s & 35.4 & 12.4~ms & 222{,}668~B \\
+  & 5 & 11 & 575~s & 52.3 & 25.1~ms & 222{,}668~B \\
+\midrule
+\multirow{3}{*}{B}
+  & 2 & 3  & 99~s  & 33.1 & 11.8~ms & 222{,}668~B \\
+  & 4 & 7  & 247~s & 35.3 & 11.9~ms & 222{,}668~B \\
+  & 8 & 15 & 451~s & 30.1 & 11.6~ms & 222{,}668~B \\
+\bottomrule
+\end{tabular}
+\caption{Fleet proofs, two independent runs over the Stanford corpus. Size is constant to the byte and
+verification time is flat; only the prover's work grows, and it grows with the \emph{segment count of
+the member receipts} rather than with the device count.}
+\label{tab:fleet}
+\end{table}
+
+What a verifier receives does not grow with the fleet: the proof is 222{,}668 bytes for two devices
+and for eight---identical to the byte---and verification stays near 12~ms throughout. That is the
+property that makes fleet-scale attestation practical for the party doing the checking.
+
+The prover's cost is where we have now corrected ourselves twice, and both corrections are worth the
+space. From run A's two- and three-device points we first inferred ``about 57~s per additional
+device''; the five-device point refuted it, because cost tracks the number of \emph{segments} in the
+member receipts being resolved and devices differ in size. We then read run A as growing
+\emph{faster} than linearly in segments (52.3~s per segment at eleven segments against 35.4 at five).
+Run B, which goes to eight devices and fifteen member segments, refutes that too: its per-segment cost
+is $33.1$, $35.3$ and $30.1$ seconds, flat or mildly decreasing, and its largest fleet is the cheapest
+per segment. The honest summary is that aggregation costs roughly 30--40~s per member segment on this
+hardware, that run A's eleven-segment point sits outside that band, and that a laptop's thermal
+behaviour over a ten-minute proof (Section~\ref{sec:variance}) is a sufficient explanation for a
+single point 50\% above the band. We state the band, not a model, and we note that the interesting
+question---whether tree-structured aggregation changes the shape---needs a larger fleet than we have
+enrolled.
+
+Coverage behaves as Theorem~\ref{thm:fleet} requires: a fleet proof covering two of three enrolled
+devices is rejected against the published inventory root, as is one audited under a different
+per-device policy, while the honest fleet is accepted.
+
+\subsection{RQ6: does the system resist the modelled attacks?}
+\label{sec:security-eval}
+
+Each threat is exercised by an automated adversarial test harness. The honest receipt with correct expectations is accepted. A receipt with a flipped byte in the journal is rejected instantaneously by the cryptographic verifier (T1).
+For configuration substitution (T2), we evaluate defenses across four operational levels:
+(1) \emph{Level 1 (Post-export tampering):} Appending one line to a signed configuration---\texttt{aaa new-model}, which would flip a control from fail to pass---causes in-proof ECDSA verification to fail, so no proof can be generated;
+(2) \emph{Level 2 (Unenrolled device keys):} Signatures generated using an unenrolled device key are rejected by the verifier's inventory check;
+(3) \emph{Level 3 (Substitute exporter binaries):} An operator deploying an unauthorized or sanitized exporter script alters PCR~10 under Linux IMA, producing an attestation quote that fails verifier appraisal against the golden measurement policy;
+(4) \emph{Level 4 (Residual root operator attack):} If a privileged root operator attempts to feed synthetic files through the uncompromised binary without altering load-time PCR~10 measurements, or manipulates daemon memory directly via \texttt{ptrace} or \texttt{/proc/<pid>/mem}, detection relies on operational runtime grounding (Assumption A6) and behavioral probing (Layer~4 / \S\ref{sec:device}).
+A replayed nonce, a stale export ($t \notin W$), an unenrolled device, a weakened rule pack, and a substituted policy are all rejected (T3--T5). All nine cases behave exactly as the threat model predicts.
+
+One rejection was unplanned and instructive: an early fleet run was refused because the device
+attestations had aged past the freshness window---the defence firing on real inputs rather than on a
+synthetic test.
+
+\subsection{RQ7: what a rule-pack revision does to existing proofs}
+\label{sec:evolution}
+\label{sec:eval-evolution}
+
+Benchmarks are revised. CIS publishes new versions, an auditor tightens a threshold, a control is
+added after an incident. Because a proof is bound to $H(R)$, a revision is not a background detail: it
+decides whether last quarter's evidence still means anything. No prior zero-knowledge compliance
+system we are aware of evaluates this, and it is the question an operator will ask first.
+
+We construct $R_{t+1}$ from our IOS pack by the three edits real revisions make---tightening the VTY
+idle timeout from 600 to 300 seconds, raising the password minimum from 8 to 12 characters, and adding
+a control forbidding a reversible enable password---and measure both halves of the consequence.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+Receipt & Verifier pins & Result & Required \\
+\midrule
+proved under $R_t$     & $H(R_t)$     & accepted & accepted \\
+proved under $R_t$     & $H(R_{t+1})$ & refused  & refused \\
+proved under $R_{t+1}$ & $H(R_{t+1})$ & accepted & accepted \\
+proved under $R_{t+1}$ & $H(R_t)$     & refused  & refused \\
+\midrule
+\multicolumn{4}{l}{\emph{Re-proving cost} (same configuration, same device binding, \textsc{full} policy):} \\
+\multicolumn{2}{l}{$R_t$, 13 rules}     & \multicolumn{2}{l}{1 segment, 1{,}048{,}576 cycles, 141.2~s, verify 15.6~ms, seal 281{,}128~B} \\
+\multicolumn{2}{l}{$R_{t+1}$, 14 rules} & \multicolumn{2}{l}{1 segment, 1{,}048{,}576 cycles, 143.5~s, verify 15.0~ms, seal 281{,}128~B} \\
+\bottomrule
+\end{tabular}
+\caption{A rule-pack revision at the proof level. Pinning is exact in both directions: an old receipt
+is refused under the new hash, and---equally important for a staged rollout---a new receipt is refused
+by a verifier that has not yet updated.}
+\label{tab:evolution}
+\end{table}
+
+\emph{Statement level.} The pack hash changes, as it must
+($\texttt{9c29c664}\ldots \rightarrow \texttt{ed5d884a}\ldots$, the SHA-256 of the compiled pack that
+the statement commits), and verdicts barely move: over the 16 production configurations 16 of 208
+verdicts change, all of them the added control; over the 811-configuration test corpus 812 of
+10{,}543 change, of which 811 are the added control and exactly \emph{one} is a tightened threshold
+turning a PASS into a FAIL. The asymmetry is the finding. A revision that alters one substantive
+verdict in ten thousand invalidates $100\%$ of the outstanding proofs, because every verifier now pins
+a different hash, and nothing in the design lets a verifier distinguish a cosmetic revision from a
+substantive one.
+
+\emph{Proof level.} Table~\ref{tab:evolution} shows pinning working in both directions, and re-proving
+costing what proving costs: adding a control is free within measurement noise ($141.2$ vs $143.5$~s,
+against a $12\%$ dispersion), because cost is dominated by parsing rather than by rule evaluation, and
+the cycle count is padded to the same power of two. Re-proving a fleet after a revision therefore costs
+the same as attesting it in the first place---there is no incremental path, since the statement
+recomputes every control.
+
+\emph{A limitation this experiment exposed.} We also built a revision that adds a control over a field
+the guest's baseline model does not carry (forbidding a reversible enable password, which the reference
+auditor does evaluate). The guest \emph{refuses}: \texttt{EvalError("baseline has no field
+\textbackslash"enable\_password\_present\textbackslash"")}, so no proof exists rather than a proof of
+something weaker---the right behaviour, and one we had not designed for deliberately. Supporting the
+new control needs a new guest and therefore a new program identity for every verifier to re-pin. The
+normalized field vocabulary is part of the trusted program, not a detail of the rule language
+(Section~\ref{sec:discussion}).
+
+\input{figs/fig-phases}
+
+\subsection{RQ8: where the cycles go}
+\label{sec:opt}
+
+We profiled the guest by phase and optimized against measurement. For an 8~KB configuration the
+starting point was 2.91~M cycles: 43\% deserializing input, 40\% parsing, the rest split between the
+signature check, the rule pack and the journal.
+
+Four changes took the same statement to 0.50~M cycles and the end-to-end proof from 968~s to 176~s.
+Raw input frames cut the input phase by 98\%. Letter-indexed line search made parsing 2.9$\times$
+faster. Compiling the rule pack cut its decode by 78\%. Hashing the configuration once halved the
+commitment phase. For Junos, discarding statements under roots the pack never queries---a closed set
+of three---cut cycles by a further 45--49\% and segments by about 65\%.
+
+Two optimizations \emph{failed}, and both contradict native intuition. An ASCII fast path for keyword
+matching made parsing 6\% slower, because nearly every keyword comparison fails on its first or
+second character and pre-scanning the prefix costs more than the early exit it replaced. Interning
+statement words into integer identifiers made the Junos parser 13--22\% slower: the guest allocator
+is a bump allocator that never frees, so allocation is nearly free while the interner's lookups cost
+real string comparisons. In a zkVM one optimizes instructions retired, not memory traffic. We report
+both, because an evaluation that lists only its successes teaches nothing about the terrain.
+
+Every optimization was re-validated against the full differential corpus: one changed verdict would
+mean the proof certifies a different auditor than the one we describe.
+
+\subsection{RQ9: the auditor against a device, not against another auditor}
+\label{sec:device}
+
+Every fidelity result so far compares our auditor with another auditor. This one compares it with a
+device, which is the only kind of evidence that speaks to C2 at all.
+
+\paragraph{The devices.} We evaluate two network operating systems: (1) FRRouting~10.5.1~\cite{frrouting}, the routing stack that provides the
+control plane in Cumulus Linux and SONiC, run as an open-source daemon; and (2) Arista cEOS-lab 4.32.0F, a commercial enterprise network OS container running EOS in an isolated Linux network namespace. This pair provides both an open-source router and a licensed enterprise vendor image.
+
+\paragraph{Method.} For each state we boot the device, capture \emph{the device's own}
+\texttt{show running-config}, and probe its behaviour; separately, and without access to the probe
+results, the auditor is run over the captured text. A joining script pairs them.
+
+\input{figs/tab-device}
+
+\paragraph{Result.} Table~\ref{tab:device} summarizes the 24 live probes across both platforms (14 on FRRouting, 10 on Arista cEOS): 12 agree completely with configuration verdicts, 6 represent conservative disagreements under modeled syntax, 4 represent unmodeled vendor dialect outcomes (where Arista's distinct \texttt{management telnet} and \texttt{management api http-commands} stanzas safely evaluate to \textsc{Needs\_Review}), 1 represents an ACL harness check, 1 represents an export-completeness discovery, and \textbf{zero instances produced false assurance} (no non-compliant runtime state was ever certified as PASS). Where Arista EOS syntax aligns with Cisco IOS (such as banner configuration, syslog forwarding, and NTP peers), verdicts match runtime state exactly. For dialect-specific stanzas (rows 27--30), because the IOS grammar does not model the \texttt{management} block, both enabled and disabled states evaluate to \textsc{Needs\_Review}; while this safely prevents false passes on non-compliant devices, it reflects an unmodeled dialect rather than selective auditing.
+
+On FRRouting, two findings deserve emphasis. \texttt{CIS-IOS-1.5.2-1.5.3} passes \emph{by absence}---no SNMP community
+appears anywhere in the configuration---and the probe confirms the device process holds exactly one
+listening socket, the management VTY. A closed-world PASS, checked against the device, and correct.
+
+The other is an empirical discovery. With a log destination configured through the device's
+own CLI, the device writes to it---the file grows after every command---while its
+\texttt{show running-config} reports \emph{no} log destination at all. A production network OS exports
+a configuration that omits a security-relevant setting it is acting on. That is assumption A5
+(completeness of the export) failing in practice rather than in theory, and no configuration-based
+auditor, ours or anyone's, can see a behaviour the export does not mention. It cost one probe to find
+and would have been invisible to every other experiment in this paper.
+
+Finally, the in-proof auditor was run over the device captures through the differential
+harness: 65 verdicts and 80 field observations on FRR, and 50 verdicts on Arista, all agreeing, no line differences. The program inside
+the proof reads real device exports the same way the reference does.
+
+\subsection{RQ10: attestation end to end, with RFC 9683 TPM quotes}
+\label{sec:tpm}
+
+Our earlier runs signed with software keys, which left assumption A3 (key custody) undemonstrated.
+Here the device's P-256 Attestation Key (AK) is created \emph{inside} a TPM~2.0 under the endorsement hierarchy (EK) with
+\texttt{fixedtpm|fixedparent|sensitivedataorigin}---generated on the TPM, with no export path---using
+swtpm/libtpms~\cite{swtpm}, the emulator QEMU uses to give virtual machines a TPM.
+
+To close threat T2 (substituting a benign configuration while running a non-compliant file) and bound assumption A6 (running configuration), we implement RFC~9683-style load-time attestation via Linux IMA and TPM PCR~10 appraised using Keylime-style log replay. Prior to executing the exporter, the device measures the exporter binary into TPM PCR~10. The TPM generates an attestation quote over PCR~10 using \texttt{tpm2\_quote} with a verifier challenge nonce $N$ and qualifying data $q = \mathrm{SHA\text{-}256}(\mathrm{Dom}_q \| N \| t \| \mathit{com})$, binding the measured software identity to the attestation key and the hiding salted commitment $\mathit{com}$ without leaking unsalted $H(C)$. The on-box agent captures \texttt{show running-config} from the device's own CLI, hashes it, builds
+$\textsc{Dom}_d \| N \| t \| \mathrm{SHA\text{-}256}(C)$, and signs it with \texttt{tpm2\_sign}.
+
+The verifier validates the TPM quote against the golden exporter measurement in the IMA log using qualifying data $q$ before accepting the zkVM proof.
+For the device's 307-byte configuration: one segment, 524{,}288 cycles, \textbf{77.7~s to prove,
+23.0~ms to verify}, 267{,}880-byte Composite STARK seal (scaling to 176~s for full campus configurations). In-proof ECDSA verification costs about 204{,}000 cycles. The verifier accepted the honest
+receipt against the enrolled TPM key, valid PCR 10 quote, freshness window, and required policy, and
+refused all four adversarial substitutions: a tampered exporter binary, a different device key, an expired nonce, and a weakened policy.
+
+\subsection{RQ13: what a schedule of attestations leaks (L3)}
+\label{sec:sequence}
+
+\input{figs/fig-sequence}
+
+Everything measured so far concerns one proof. Nobody attests once: a device is attested monthly or
+quarterly, and the adversary sees the whole sequence. We model the verdict vector as evolving between
+attestations---each control independently changes with probability $\rho$ per period, moving to one of
+the other two verdicts---draw the initial vector from the template prior of
+Section~\ref{sec:leakage}, and measure $H(O^T)$ over $400{,}000$ sampled trajectories per curve.
+Entropies are plug-in estimates with the Miller--Madow correction; the residual bias is below
+$0.005$ bits here, and we report it because plug-in entropy \emph{under}-estimates, which for a
+privacy claim is the dangerous direction.
+
+Figure~\ref{fig:sequence} gives the result, and it has a shape worth stating plainly.
+
+\textbf{Repetition is not the enemy; change is.} A device that does not change leaks $0.966$ bits
+after twelve attestations---exactly what it leaked after one---because every subsequent bit is
+determined by the first. Leakage grows with $\rho$, the device's own churn, not with the number of
+proofs: at $\rho = 0.01$ a year of monthly attestations reaches $2.6$ bits, at $\rho = 0.05$ it
+reaches $5.4$, and at $\rho = 0.10$ it reaches $6.8$ of the $12$ bits a twelve-attestation binary
+channel could carry. The prior-independent bound still holds exactly: $T$ attestations of a
+one-bit policy cannot leak more than $T$ bits to any adversary under any prior, because the channel is
+deterministic with at most $2^T$ outputs.
+
+\textbf{What the history buys an attacker is much less than what it says about change.} Across every
+run, the one-guess probability of naming the device's \emph{current} exploitable-failure set moves by
+at most $0.15$ bits---$0.149 \rightarrow 0.165$ in the worst case. The schedule reveals that something
+moved and roughly when; it does not reveal what is wrong with the device today.
+
+\textbf{And the policy an operator would actually deploy leaks almost nothing.} Under
+\textsc{threshold}$(80, \text{high})$ no configuration in our corpus passes---not one template has all
+six high-severity controls passing---so the bit is constant and twelve attestations leak $0.006$
+bits. That is a fact about this corpus, not a general guarantee, which is why the figure uses a
+threshold at the population median: it is the regime where the bit carries the most information, and
+therefore the one a confidentiality claim has to survive.
+
+\subsection{RQ11: the native-execution floor}
+\label{sec:native}
+
+Section~\ref{sec:tee} argues that a TEE running the same auditor would be far cheaper to run and that
+the difference is a property of proving rather than of our engineering. That deserves a measurement
+rather than an assertion, and one is available even without an enclave: the statement our guest proves
+is the same Rust function compiled natively, so running it natively is the \emph{floor} for any
+execution-based design. An enclave cannot beat it; it can only add entry, exit and attestation
+overhead on top.
+
+\input{figs/tab-native}
+
+We make no claim about a real enclave's overhead, which we did not measure and cannot on this hardware
+--- the machine has neither SGX nor SEV-SNP. What the floor does establish is that the gap is
+structural and enormous, that it is the price of the confidentiality and transferability properties in
+Section~\ref{sec:security}, and that an operator who can accept a hardware trust base should not pay
+it.
+
+\subsection{RQ12: a second rule pack}
+\label{sec:secondpack}
+
+Everything above uses CIS-derived packs, so the obvious objection is that the system is tuned to one
+benchmark family. We authored a second profile in the style of a DISA STIG for IOS management planes
+--- fourteen controls, stricter where a DoD profile is stricter: fifteen-character passwords instead
+of eight, SSH~v2 as its own requirement, a management ACL at high severity, and a mandatory
+\emph{remote} syslog destination rather than ``remote or buffered''. We assert no STIG clause numbers;
+the pack is authored for this artifact and says so in its own metadata.
+
+\input{figs/tab-stig}
+
+Two things make this more than a file-format exercise. Every rule reads a field the deployed guest
+already models, so \emph{only $H(R)$ changes and the same published program proves it} --- the
+Section~\ref{sec:evolution} finding about vocabulary, seen from the other side. And each rule is
+validated through the reference auditor's own rule model before it ships, so a rule the engine would
+reject cannot reach the guest.
+
+\subsection{RQ14: Independent Oracle Validation via Batfish and CiscoConfParse2}
+\label{sec:batfish}
+
+Differential testing against our own reference implementation proves port fidelity, but cannot eliminate shared specification misconceptions. To evaluate compliance correctness against an external standard, we implemented an independent oracle combining the Batfish network analysis framework~\cite{fogel2015batfish} and hierarchical Cisco configuration AST parsing via \texttt{CiscoConfParse2} (Layer~3).
+We separate what each layer decides: Batfish extracts the vendor-independent (VI) structural model, while management-plane hardening controls (e.g., login banners, SSH versioning, password hashing, and local HTTP/SNMP daemon states) are decided by independent hierarchical AST queries on the parse tree. Internet2 Junos configurations are excluded from this oracle because Batfish's VI tables model routing stanzas rather than management-plane stanzas, and \texttt{CiscoConfParse2} is scoped to Cisco IOS; writing a custom Junos management evaluator would reintroduce the shared-mental-model problem.
+
+Across 37 configurations (16 Stanford campus backbone configurations and 21 network fixtures), we evaluated 481 control verdicts against the independent oracle, achieving \textbf{98.1\% exact agreement} (472/481 verdicts) and \textbf{zero false passes (0.0\%)}.
+The complete confusion matrix across all 481 verdicts demonstrates:
+(1) 472 verdicts agree exactly (215 \textsc{Fail}, 129 \textsc{Pass}, 128 \textsc{Needs\_Review});
+(2) in the 8 diverging Review cases (1.7\%), \textsc{zkNetAudit} conservatively emitted \textsc{Needs\_Review} on ambiguous platform defaults, whereas the binary oracle forced \textsc{Fail} in 3 cases (omitted \texttt{ip ssh}) and \textsc{Pass} in 5 cases (HTTP server disabled by default);
+(3) exactly 1 discrepancy (0.2\% on \texttt{sample\_08.ios} for VTY access-classes) occurred because \textsc{zkNetAudit} conservatively mandates that \emph{all} active VTY lines configure an access-class (worst-case safety), whereas the baseline AST query checked existential coverage on \emph{any} line.
+Crucially, in zero instances did \textsc{zkNetAudit} emit \textsc{Pass} where the oracle evaluated to \textsc{Fail}. This confirms that \textsc{zkNetAudit}'s three-valued Kleene semantics err strictly on the side of safety rather than false assurance.
+
+\subsection{RQ15: Scaling to an Expanded 35-Control CIS Benchmark Suite}
+\label{sec:expanded-pack}
+
+Standards evolve over time and demand comprehensive coverage. To evaluate scalability beyond small rule packs, we derived an expanded CIS Benchmark suite covering 35 security controls directly from CIS Cisco IOS Benchmark v4.0.0, spanning AAA authentication, banners, control-plane ACLs, transport security, credential hashing, management interfaces, NTP synchronization, and SNMP configuration (canonical digest \texttt{acc9ac76...}).
+Evaluating this expanded suite across all 26 production backbone configurations yielded 910 evaluated verdicts (+169.2\% coverage expansion over the 13-control baseline: 150 PASS, 434 FAIL, 326 NEEDS\_REVIEW).
+
+The observed verdict distribution (47.7\% FAIL, 35.8\% NEEDS\_REVIEW, 16.5\% PASS) reflects operational reality: legacy campus backbone configurations frequently omit optional hardening directives (such as modern scrypt/PBKDF2 password secrets or explicit control-plane ACLs) that newer normative standards penalize. In an operational setting, operators scope profiles to organizational baselines or use \textsc{threshold}$(\tau, \mathit{crit})$ policies to prevent audit failure from blocking routine attestation.
+Despite nearly tripling the number of audited controls, zkVM guest cycles increased by only \textbf{1.2\%}. Because the line-streaming parser indexes and tokenizes configuration stanzas in a single pass, rule evaluation overhead remains negligible compared to lexical processing, demonstrating that \textsc{zkNetAudit}'s in-proof architecture scales gracefully to comprehensive normative baselines. (We note this experiment evaluates cycle scaling under the published guest; end-to-end proving time scales linearly with cycles as established in RQ1.)
+
+\subsection{Threats to validity}
+\label{sec:threats-validity}
+
+\paragraph{Construct validity: are we measuring what we claim?} Our fidelity measure compares against
+a reference implementation, not against devices, so it measures C1 and is silent on C2. A defect
+common to both implementations is invisible to every layer of Section~\ref{sec:fidelity}, and we know
+such defects exist because we found one in the reference auditor
+(Section~\ref{sec:discussion}). Our leakage measure is likewise a measure of the \emph{channel} we
+built, not of an adversary's real-world success; the exploitable set $X$ encodes our judgement about
+which failures help an attacker, and a different judgement moves the attack-leakage column (though not
+the ordering of the policies, which follows from output cardinality). The mutation experiment measures
+sensitivity to \emph{our} notion of weakening; a mutation an attacker would try and we did not think
+of is not covered.
+
+\paragraph{Internal validity: could something else explain the numbers?} Cycle counts are a
+deterministic function of program and input and were verified identical across repeats; every
+optimization claim rests on them rather than on wall-clock. Wall-clock proving times were measured on
+one laptop, vary by $12\%$ across five repeats of an identical proof, and rise monotonically within a
+run in a pattern consistent with thermal throttling (Section~\ref{sec:variance}). Two consequences we
+accept explicitly: no timing comparison in this paper should be read as meaningful below about
+$\pm 12\%$, and the one fleet point that sits outside the per-segment band
+(Table~\ref{tab:fleet}) may be an artifact of exactly this. Some measurements were taken while the
+same machine was running analysis scripts; we flag this rather than re-running, because the effect is
+bounded by the dispersion we report and because the deterministic quantities---cycles, segments, seal
+sizes, verdicts---are unaffected by load.
+
+\paragraph{Statistical validity: what we do not claim.} We report no significance tests, and none
+would be appropriate: the cost measurements are $n = 1$ per configuration with a separately
+characterized dispersion, and the fidelity and mutation results are exhaustive over their corpora
+rather than sampled. The leakage figures are exact computations over a stated prior, not estimates
+with confidence intervals; their uncertainty lives entirely in the choice of prior, which is why we
+report four and a bound over all of them.
+
+\paragraph{The device experiment's own limits.} FRRouting is a real network OS but not Cisco IOS, so
+four of the fourteen probes in Section~\ref{sec:device} disagree with the auditor purely because the
+two dialects spell a control differently. A reader should draw two conclusions and not a third: that the
+observed failure mode on a device was conservative rather than false assurance (which is the claim we
+make), and that an IOS rule pack applied to a non-IOS device under-reports compliance (which is
+unsurprising but measured). The third conclusion---that the auditor is right about Cisco IOS
+devices---does \emph{not} follow, because no Cisco device was involved. Fourteen probes over eight
+controls is also a small sample even within FRR: five of the thirteen controls FRR cannot express at
+all, and we chose the eight, which biases towards controls probeable in seconds.
+
+\paragraph{External validity: how far do these results travel?} Twenty-six production configurations
+from two backbones is a small and particular sample. Both are research and education networks; neither
+is an enterprise, carrier or cloud network; both predate current hardware; and the IOS corpus contains
+no \texttt{line vty} block at all, which silences three controls and limits the mutation experiment
+(Section~\ref{sec:mutation}). The leakage priors inherit that narrowness, as does any claim about how
+compliant real fleets are---we make none. Two vendors is enough to show the model is not shaped by one
+CLI, and not enough to claim it covers the vendor landscape: firewalls, cloud constructs and
+controller-based fabrics are untested. All cost figures come from one CPU-only laptop; a GPU or server
+prover would change every absolute number in Section~\ref{sec:cost} and none of the conclusions.
+
+\paragraph{Reproducibility.} Every number in this paper is produced by a script in the artifact and
+written to a raw file we ship; the tables are transcriptions of those files. The two leakage
+implementations agree to three decimals, which is the only independent check we have of that analysis.
+The proving measurements depend on hardware and will not reproduce exactly; the cycle counts, seal
+sizes, verdicts and accept/reject outcomes will.
+
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+\paragraph{The semantic gap.} The proof certifies that \emph{this auditor} reports these verdicts for
+this configuration; it does not certify that the device behaves accordingly. A parser that misreads a
+dialect yields a sound proof of a wrong verdict. Section~\ref{sec:device} puts a number on a corner of
+that gap for the first time---fourteen probes against a running network OS, five of which disagree
+with the auditor, four of those because FRR spells a control differently from IOS---but eight controls
+on one open-source dialect is a sample, not a closure. Closing that gap means putting devices in
+the loop---booting configurations in vendor images and probing the management plane---which is
+exactly the methodology Metha~\cite{birkner2021metha} applied to routing verifiers, and it is the
+natural companion to this work. We expect it to be where the real attacks live: semantics-preserving
+transformations that a scanner and a device read differently.
+
+\paragraph{A defect found in passing.} Porting our own auditor surfaced a false pass in it: an
+interface-level \texttt{logging event link-status}, common in real IOS configurations, is read as a
+syslog destination, so the logging control passes on a device with no log destination. None of our
+sixteen production configurations trigger it, so no measurement here depends on it. It is recorded and
+not yet fixed in either implementation. We report it because it illustrates the defect class a
+compliance pipeline conceals---the wrong answer is a \emph{pass}, and passes are not
+investigated---and because it is the clearest evidence we have of the limit of the previous section:
+the differential test could not have caught it, since both implementations agree on the wrong answer.
+
+\paragraph{How far the device binding is real.} Most of our runs sign with software P-256 keys. The
+end-to-end experiment of Section~\ref{sec:tpm} does better: the key is created inside a TPM~2.0 with
+no export path, the agent runs on the device and signs the device's own export, and the verifier
+pins that key. What remains outstanding is hardware: swtpm is an emulator, so the custody model and
+the signing path are demonstrated while physical tamper resistance is not, and FRR is a production
+routing stack but not a vendor image running on a router. We therefore say ``device-bound
+cryptographic provenance'' rather than ``hardware-backed'' throughout: what we implement and measure
+is a signature over an export by a key the device holds, and how well that key is held is an
+assumption (A3) whose strength depends on the deployment.
+
+\paragraph{Who publishes the program, and can anyone read it?} Soundness is relative to a program
+identity: whoever controls the published image controls what ``compliant'' means. Two things make that
+governable and one does not. Pinning both $H(R)$ and the image id makes the choice public and
+non-repudiable, and because the rule pack is published and hashed separately, the security policy is
+auditable even by a party that cannot read the guest. The three fidelity layers make the program's
+behaviour checkable by anyone who can run the reference auditor over a corpus. What we cannot claim is
+that a regulator can audit 2{,}700 lines of Rust compiled to a RISC-V image, or that an image id
+demonstrably corresponds to a particular source tree: reproducible builds for zkVM guests are a
+property of the ecosystem's tooling rather than something this paper establishes. A deployment should
+treat the published guest the way it treats any signed binary in a compliance pipeline---which is to
+say, as something whose provenance needs its own answer.
+
+\paragraph{The rule pack's vocabulary is part of the trusted program.} RQ7 exposed a limitation we had
+not anticipated and consider the most interesting thing in that experiment. A revision that tightens a
+threshold or adds a control over a field the guest already models changes only $H(R)$, and the same
+published program proves it. A revision that needs a field the guest's baseline model does not
+carry---we tried one, forbidding a reversible enable password---cannot be proven at all: the guest
+refuses rather than guessing, which is the right behaviour, but supporting the new control requires a
+new guest and therefore a new program identity for every verifier to re-pin. The normalized field
+vocabulary is thus a real interface between rule authors and the proven statement, and a deployment
+needs a policy for evolving it. A field vocabulary designed for extension, or a statement that proves
+the parser against a published schema rather than hard-coding the model, is future work we think is
+necessary rather than merely nice.
+
+\paragraph{Proof invalidation is total; semantic change is marginal.} The same experiment showed a
+revision altering $0.01\%$ of substantive verdicts invalidating every outstanding proof, because the
+hash is all-or-nothing. That is sound but wasteful, and it suggests a construction we have not built:
+prove controls individually and aggregate them the way we already aggregate devices, so a revision
+requires re-proving only the controls that changed and a verifier pins a set of control hashes rather
+than one pack hash. The fleet machinery is evidence this is feasible; the cost model in
+Section~\ref{sec:cost} says it would pay for itself the first time a benchmark is revised.
+
+\paragraph{What we would do next, in order of what a reviewer should want.} (1) Extend
+Section~\ref{sec:device} to licensed vendor images and to all thirteen controls: the method is built
+and cheap to run, and only the images are missing. (2) A TEE head-to-head on the same corpus and the
+same auditor: the floor in Section~\ref{sec:native} bounds the comparison from below but does not
+price an enclave. (3) A hardware TPM in place of the emulator, the last step of the provenance story.
+(4) Padding cost for the L2 size and timing channels, now the one channel in the taxonomy that is
+named rather than priced. (5) GPU proving, which would move operator cost from minutes to seconds and
+change nothing else. (6) Per-control proofs with aggregation, for rule-pack evolution.
+
+\paragraph{Ethics.} All configurations used here are public research datasets. The defect discussed
+above is in our own auditor, which is offline, operator-run and not deployed by anyone else, so no
+third party is affected by reporting it here; there is no external disclosure to make.
+
+\paragraph{Artifact.} The implementation, the differential harness, the adversarial generator, the
+mutation harness, the leakage analyses and the benchmark scripts ship with a reproduction guide and
+the raw measurement file behind every table; tables derived from those files are generated rather
+than transcribed. The artifact has not been through an artifact-evaluation committee, and the
+reproduction steps are the ones we ran rather than ones independently exercised elsewhere. The device harness is
+included and deliberately cheap to reproduce: it needs no hypervisor, no licensed image and no
+privileges---the network OS and the TPM emulator are extracted from distribution packages into a home
+directory and run as an ordinary user, and a full probe run takes about ninety seconds.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Configuration analysis and verification.} Batfish generalized configuration
+analysis~\cite{fogel2015batfish}; Minesweeper gave a unified control-plane
+encoding~\cite{beckett2017minesweeper}; Plankton and Tiramisu attacked
+scale~\cite{prabhu2020plankton,abhashkumar2020tiramisu}; NetDice added probabilistic failure
+models~\cite{steffen2020netdice}; incremental verification reduced re-checking
+cost~\cite{zhang2020incremental}. Data-plane verification runs from header space
+analysis~\cite{kazemian2012hsa} and Anteater~\cite{mai2011anteater} through real-time
+checking~\cite{khurshid2013veriflow} to distributed and parallel
+designs~\cite{xiang2023distributed,liu2023modular,wen2024parallel}. NetKAT supplied
+semantics~\cite{anderson2014netkat} and KATch a fast verifier~\cite{moeller2024katch}. A synthesis
+line generates configurations from intent~\cite{beckett2016propane,elhassany2017synthesis,elhassany2018netcomplete,subramanian2018synthesis},
+and an inference line finds outliers without
+specifications~\cite{kakarla2020selfstarter,birkner2020config2spec,nagendra2021maverick,raghunathan2022acorn};
+a recent thread extracts structured models from device configurations for static
+checking~\cite{nakamura2025extract,fujita2025static}, which is the same normalization step our
+parsers perform, done outside a proof.
+Campion localizes differences between routers that should agree~\cite{tang2021campion}. Every one of
+these assumes the analyst holds the configurations in the clear, which is the assumption we remove.
+
+\paragraph{Why configuration auditing exists at all.} Measurement studies establish the problem:
+BGP misconfiguration in the wild~\cite{mahajan2002bgp}, static detection of routing
+faults~\cite{feamster2005rcc}, the complexity of real
+management~\cite{benson2009complexity,kim2011evolution,caldwell2004cutting,lee2009netpiler}, and in
+software systems the dominance of configuration errors in
+outages~\cite{yin2011empirical,xu2013blame,xu2015knobs} together with the testing that follows from
+it~\cite{sun2020ctest,cheng2021prioritization,li2021injection}. Recent work repeats the finding for
+Kubernetes~\cite{rahman2023kubernetes,bufalino2025kubernetes} and access-control
+policies~\cite{bauer2011policy}.
+
+\paragraph{Compliance as an object of study.} Compliance Cautions found security defects inside
+standards~\cite{stevens2020compliance}; others compare scanner
+coverage~\cite{krieger2026k8sscanners}, probe findings for exploitability~\cite{dikshant2025cspm},
+or treat hardening guides as machine-readable artifacts~\cite{stoeckle2022scapolite,hardening2025paranoia}.
+This literature studies the standard or the scanner. We add the observation that the compliance
+\emph{result} is sensitive, and measure how much.
+
+\paragraph{Privacy-preserving verification and attestation.} SPIDeR proves interdomain routing
+decisions privately~\cite{zhao2012spider}, with MPC successors~\cite{luo2022iveri,daneshamooz2024seagull}.
+Zero-knowledge middleboxes prove properties of encrypted traffic~\cite{grubbs2022zkmiddleboxes};
+DECO proves provenance of TLS-delivered data~\cite{zhang2020deco}; Cinderella verifies X.509 chains
+in zero knowledge~\cite{delignatlavaud2016cinderella}. In attestation, RATS~\cite{rfc9334} and
+RFC~9683~\cite{rfc9683} establish what software a device runs, with a long line of platform and
+embedded attestation behind them~\cite{garfinkel2003terra,haldar2004semantic,coker2011principles,francillon2014minimalist,brasser2016embedded,nunes2019vrased,costan2016sgx}.
+The closest ancestor is property-based
+attestation~\cite{sadeghi2004pba,chen2006pbaprotocol}: prove a platform has a property without
+revealing its configuration. It maps binary measurements to properties through a certifier; it does
+not parse configuration text, evaluate a published pack, reason about missing evidence, quantify
+disclosure, or cover an inventory. Our contribution is that combination.
+
+\paragraph{Zero-knowledge compliance elsewhere, and the machinery.} Recent systems prove policy
+properties of SBOMs~\cite{castiglione2026verisbom,sorger2026zksbom,nguyen2026trustbom}, of ML
+pipelines~\cite{scaramuzza2025zkmlops}, of ML inference~\cite{wang2023ezdps}, of ICS
+telemetry~\cite{ramanan2025zkstar}, and of service-level agreements~\cite{castillo2025vsla}; TEEs
+offer the same service under a hardware trust assumption~\cite{schnabl2025attestableaudits}. We build
+on standard proof machinery~\cite{groth2016size,bensasson2013snarksforc,bensasson2014vntinyram,parno2013pinocchio,bunz2018bulletproofs,gabizon2019plonk,bensasson2018stark,setty2020spartan,xie2019libra,campanelli2022batch}
+and on folding-based recursion for fleet aggregation~\cite{kothapalli2022nova}, and claim no
+contribution there.
+
+\paragraph{Foundations and method.} Our evidence model rests on Kleene's strong
+connectives~\cite{kleene1952}, Belnap's four-valued logic~\cite{belnap1977}, the closed-world
+assumption~\cite{reiter1978cwa} and three-valued model checking~\cite{bruns1999threevalued}. Our
+leakage measures come from quantitative information
+flow~\cite{shannon1948,smith2009qif,alvim2012gleakage,mccamant2008flow,kopf2007modelbased}, and the
+prior-independent bound we use for the threshold policy is the one-try capacity of a deterministic
+channel~\cite{braun2009capacity}. Our
+fidelity methodology is differential and metamorphic
+testing~\cite{mckeeman1998differential,yang2011csmith,le2014emi,segura2016survey,chen2018metamorphic,segura2018untestable}.
+Finally, a fast-moving line applies language models to configuration
+generation, validation and repair~\cite{mondal2023llm,lian2023ciri,benhoudi2022neural,lira2024zerotouch,protogeros2026repair,asadli2026agentic,xing2025qa,wang2025arena};
+it is orthogonal to us, but sharpens the motivation, since a configuration written or repaired by a
+model is one more reason to want checkable evidence about what a device is actually running.
+
+Against that background the combination we have not found elsewhere is: proving in zero knowledge
+that a device's \emph{unstructured vendor configuration text} satisfies a \emph{published,
+hash-pinned rule pack}, bound to a configuration the device signed, with the parser inside the
+statement and the disclosure measured. We state that as the result of a literature sweep rather than
+as a fact about the literature: the sweep covered nine areas and is shipped, with its gaps, as part of
+the artifact, and automated access to several major indexes was blocked from our machine. A closely
+related system we failed to find would narrow the claim about the combination without touching the
+three consequences---parser fidelity, sound absence, measured disclosure---that the paper actually
+contributes.
+
+\section{Conclusion}
+
+Compliance evidence today forces operators to choose between disclosing the configurations they most
+need to protect and asserting a compliance nobody can check. The choice is an artifact of how
+evidence is collected, not a necessity. A device signs what it runs; a zero-knowledge virtual machine
+reads that text, judges it against a pack the verifier pinned, and says only what the policy allows.
+The operator spends minutes per device; every verifier spends milliseconds, and learns the policy
+output, the public inputs and nothing else we can find.
+
+What the proof certifies is narrower than the phrase ``compliance attestation'' suggests, and we have
+tried to be exact about it: a published program, whose agreement with the auditor it reimplements we measure on
+5{,}548 configurations and 325 targeted mutations, reports these verdicts for a configuration a device
+signed. Whether a router behaves as its configuration reads remains an assumption---the same one every
+deployed compliance tool makes silently. The contribution is to make it explicit, to bound it with a
+methodology an in-proof parser can be held to, and to remove the disclosure that paying for the
+assumption used to cost.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

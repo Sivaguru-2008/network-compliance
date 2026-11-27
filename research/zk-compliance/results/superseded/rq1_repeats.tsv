@@ -1,0 +1,6 @@
+run	config	segments	total_cycles	prove_s	verify_ms	seal_bytes
+1	bbrb	1	1048576	152.77	24.5	281128
+2	bbrb	1	1048576	156.84	20.7	281128
+3	bbrb	1	1048576	165.94	20.7	281128
+4	bbrb	1	1048576	180.65	24.3	281128
+5	bbrb	1	1048576	203.27	16.8	281128

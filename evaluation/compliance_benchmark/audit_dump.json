@@ -1,0 +1,1040 @@
+[
+  {
+    "case_id": "cisco_base_compliant_aaa_enabled",
+    "target_rule": "aaa_enabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_secure_vty_transport",
+    "target_rule": "secure_vty_transport",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_vty_idle_timeout",
+    "target_rule": "vty_idle_timeout",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_enable_secret_encrypted",
+    "target_rule": "enable_secret_encrypted",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_no_default_snmp_community",
+    "target_rule": "no_default_snmp_community",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_http_server_disabled",
+    "target_rule": "http_server_disabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_ssh_version_2",
+    "target_rule": "ssh_version_2",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_logging_enabled",
+    "target_rule": "logging_enabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_management_acl",
+    "target_rule": "management_acl",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_login_banner",
+    "target_rule": "login_banner",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_password_min_length",
+    "target_rule": "password_min_length",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_ntp_configured",
+    "target_rule": "ntp_configured",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_base_compliant_no_write_snmp_community",
+    "target_rule": "no_write_snmp_community",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_aaa_enabled",
+    "target_rule": "aaa_enabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_secure_vty_transport",
+    "target_rule": "secure_vty_transport",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_vty_idle_timeout",
+    "target_rule": "vty_idle_timeout",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_enable_secret_encrypted",
+    "target_rule": "enable_secret_encrypted",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_no_default_snmp_community",
+    "target_rule": "no_default_snmp_community",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_http_server_disabled",
+    "target_rule": "http_server_disabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_ssh_version_2",
+    "target_rule": "ssh_version_2",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_logging_enabled",
+    "target_rule": "logging_enabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_management_acl",
+    "target_rule": "management_acl",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_login_banner",
+    "target_rule": "login_banner",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_password_min_length",
+    "target_rule": "password_min_length",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_ntp_configured",
+    "target_rule": "ntp_configured",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_base_compliant_no_write_snmp_community",
+    "target_rule": "no_write_snmp_community",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "COMPLIANT",
+    "mutation_applied": "none (hardened compliant base)",
+    "expected_status": "PASS",
+    "actual_status": "PASS",
+    "classification": "TN",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_viol_aaa_enabled",
+    "target_rule": "aaa_enabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Replaced 'aaa new-model' with 'no aaa new-model'",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " aaa new-model",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "junos_viol_aaa_enabled",
+    "target_rule": "aaa_enabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Removed authentication-order and tacplus-server blocks",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system tacplus-server 10.20.30.45 secret <shared-secret>",
+        "set system tacplus-server 10.20.30.45 source-address 10.20.0.1",
+        "set system authentication-order [ tacplus password ]",
+        "commit confirmed 5",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_secure_vty_transport",
+    "target_rule": "secure_vty_transport",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Changed 'transport input ssh' to 'transport input telnet ssh'",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " line vty 0 15",
+        "  transport input ssh",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "cisco_unknown_secure_vty_transport",
+    "target_rule": "secure_vty_transport",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "UNKNOWN_ABSENT",
+    "mutation_applied": "Real Stanford config lacking line vty management definitions",
+    "expected_status": "NEEDS_REVIEW",
+    "actual_status": "NEEDS_REVIEW",
+    "classification": "NR_CORRECT",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_viol_secure_vty_transport",
+    "target_rule": "secure_vty_transport",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Added 'telnet;' service under system services",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "delete system services telnet",
+        "delete system services ftp",
+        "delete system services finger",
+        "delete system services xnm-clear-text",
+        "set system services ssh protocol-version v2",
+        "commit confirmed 5",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_vty_idle_timeout",
+    "target_rule": "vty_idle_timeout",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Changed exec-timeout to 15 minutes (900 seconds > 600 limit)",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " line vty 0 15",
+        "  exec-timeout 10 0",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "cisco_unknown_vty_idle_timeout",
+    "target_rule": "vty_idle_timeout",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "UNKNOWN_ABSENT",
+    "mutation_applied": "Real Stanford config lacking line vty exec-timeout",
+    "expected_status": "NEEDS_REVIEW",
+    "actual_status": "NEEDS_REVIEW",
+    "classification": "NR_CORRECT",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_viol_vty_idle_timeout",
+    "target_rule": "vty_idle_timeout",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Set login class idle-timeout to 20 minutes (1200 seconds > 600)",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system login class secure-ops idle-timeout 10",
+        "set system login class secure-ops permissions all",
+        "set system login user netops class secure-ops",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "junos_absent_vty_idle_timeout",
+    "target_rule": "vty_idle_timeout",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Real Internet2 config lacking system login idle-timeout (evaluates to 0 seconds)",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system login class secure-ops idle-timeout 10",
+        "set system login class secure-ops permissions all",
+        "set system login user netops class secure-ops",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_enable_secret_encrypted",
+    "target_rule": "enable_secret_encrypted",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Replaced hashed enable secret with plaintext enable password and disabled password-encryption",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " enable secret <strong-password>",
+        " no enable password",
+        " service password-encryption",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "junos_viol_enable_secret_encrypted",
+    "target_rule": "enable_secret_encrypted",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Configured plain-text-password under root-authentication",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system login password format sha512",
+        "set system root-authentication plain-text-password",
+        "# Junos prompts for the password and writes it back as encrypted-password",
+        "commit and-quit"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "cisco_viol_no_default_snmp_community",
+    "target_rule": "no_default_snmp_community",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Added default community 'public'",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " no snmp-server community public",
+        " no snmp-server community private",
+        " access-list 99 permit <nms-subnet> <wildcard>",
+        " snmp-server community <unique-string> RO 99",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "junos_viol_no_default_snmp_community",
+    "target_rule": "no_default_snmp_community",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Defined SNMP community 'public'",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "delete snmp community public",
+        "delete snmp community private",
+        "set snmp community <non-default-string> authorization read-only",
+        "set snmp community <non-default-string> clients 10.20.30.0/24",
+        "set snmp community <non-default-string> clients 0.0.0.0/0 restrict",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_http_server_disabled",
+    "target_rule": "http_server_disabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Explicitly enabled 'ip http server'",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " no ip http server",
+        " no ip http secure-server",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "cisco_unknown_http_server_disabled",
+    "target_rule": "http_server_disabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "UNKNOWN_ABSENT",
+    "mutation_applied": "Real Stanford config lacking ip http server statement",
+    "expected_status": "NEEDS_REVIEW",
+    "actual_status": "NEEDS_REVIEW",
+    "classification": "NR_CORRECT",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_viol_http_server_disabled",
+    "target_rule": "http_server_disabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Enabled web-management http service under system services",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "delete system services web-management http",
+        "set system services web-management https system-generated-certificate",
+        "set system services web-management https interface ge-0/0/1.0",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_ssh_version_2",
+    "target_rule": "ssh_version_2",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Configured 'ip ssh version 1'",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " ip domain name <your.domain>",
+        " crypto key generate rsa modulus 2048",
+        " ip ssh version 2",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "cisco_unknown_ssh_version_2",
+    "target_rule": "ssh_version_2",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "UNKNOWN_ABSENT",
+    "mutation_applied": "Real Stanford config lacking ip ssh version statement",
+    "expected_status": "NEEDS_REVIEW",
+    "actual_status": "NEEDS_REVIEW",
+    "classification": "NR_CORRECT",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_viol_ssh_version_2",
+    "target_rule": "ssh_version_2",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Set SSH protocol-version v1",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system services ssh protocol-version v2",
+        "set system services ssh root-login deny",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "junos_unknown_ssh_version_2",
+    "target_rule": "ssh_version_2",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "UNKNOWN_ABSENT",
+    "mutation_applied": "Real Internet2 config with SSH enabled but no protocol-version specified",
+    "expected_status": "NEEDS_REVIEW",
+    "actual_status": "NEEDS_REVIEW",
+    "classification": "NR_CORRECT",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_viol_logging_enabled",
+    "target_rule": "logging_enabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Replaced logging configuration with 'no logging on'",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " logging on",
+        " logging buffered 64000 informational",
+        " logging host <syslog-server-ip>",
+        " logging trap informational",
+        " service timestamps log datetime msec show-timezone",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "junos_viol_logging_enabled",
+    "target_rule": "logging_enabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Removed all syslog host and file definitions",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system syslog host 10.20.30.40 any notice",
+        "set system syslog host 10.20.30.40 authorization info",
+        "set system syslog file messages any notice",
+        "set system syslog file interactive-commands interactive-commands any",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_management_acl",
+    "target_rule": "management_acl",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Removed 'access-class 99 in' from VTY line definitions",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " access-list 99 remark MANAGEMENT-HOSTS",
+        " access-list 99 permit 10.20.30.0 0.0.0.255",
+        " line vty 0 15",
+        "  access-class 99 in",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "cisco_unknown_management_acl",
+    "target_rule": "management_acl",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "UNKNOWN_ABSENT",
+    "mutation_applied": "Real Stanford config lacking line vty blocks",
+    "expected_status": "NEEDS_REVIEW",
+    "actual_status": "NEEDS_REVIEW",
+    "classification": "NR_CORRECT",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "junos_viol_management_acl",
+    "target_rule": "management_acl",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Removed input firewall filter from lo0.0 interface",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set firewall family inet filter PROTECT-RE term MGMT from source-address 10.20.30.0/24",
+        "set firewall family inet filter PROTECT-RE term MGMT from protocol tcp",
+        "set firewall family inet filter PROTECT-RE term MGMT from destination-port ssh",
+        "set firewall family inet filter PROTECT-RE term MGMT then accept",
+        "set firewall family inet filter PROTECT-RE term ESSENTIAL from protocol [ ospf vrrp icmp ]",
+        "set firewall family inet filter PROTECT-RE term ESSENTIAL then accept",
+        "set firewall family inet filter PROTECT-RE term DEFAULT then discard",
+        "set interfaces lo0 unit 0 family inet filter input PROTECT-RE",
+        "commit confirmed 5",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_login_banner",
+    "target_rule": "login_banner",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Removed login banner and motd definitions",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " banner login ^C",
+        "Authorised access only. Activity is logged and monitored.",
+        "^C",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "junos_viol_login_banner",
+    "target_rule": "login_banner",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Removed login message from system login configuration",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system login message \"Authorised access only. Activity is logged and monitored.\"",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_password_min_length",
+    "target_rule": "password_min_length",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Reduced security passwords min-length to 4 (< 8)",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " security passwords min-length 8",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "junos_viol_password_min_length",
+    "target_rule": "password_min_length",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Set system login password minimum-length to 6 (< 8)",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system login password minimum-length 8",
+        "set system login password format sha512",
+        "set system login password change-type character-sets",
+        "set system login password minimum-character-changes 4",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "junos_unknown_password_min_length",
+    "target_rule": "password_min_length",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "UNKNOWN_ABSENT",
+    "mutation_applied": "Real Internet2 config lacking explicit password minimum-length",
+    "expected_status": "NEEDS_REVIEW",
+    "actual_status": "NEEDS_REVIEW",
+    "classification": "NR_CORRECT",
+    "remediation_outcome": null
+  },
+  {
+    "case_id": "cisco_viol_ntp_configured",
+    "target_rule": "ntp_configured",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Removed all ntp server configuration statements",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " ntp server 10.20.30.41",
+        " ntp server 10.20.30.42",
+        " clock timezone UTC 0 0",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "junos_viol_ntp_configured",
+    "target_rule": "ntp_configured",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Removed all ntp server configuration blocks",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "set system ntp server 10.20.30.41",
+        "set system ntp server 10.20.30.42",
+        "set system time-zone UTC",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  },
+  {
+    "case_id": "cisco_viol_no_write_snmp_community",
+    "target_rule": "no_write_snmp_community",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Configured read-write SNMP community with RW privilege",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure terminal",
+        " no snmp-server community <rw-string> RW",
+        " snmp-server community <new-ro-string> RO 99",
+        " end",
+        "copy running-config startup-config"
+      ],
+      "re_status": "FAIL",
+      "passed": false
+    }
+  },
+  {
+    "case_id": "junos_viol_no_write_snmp_community",
+    "target_rule": "no_write_snmp_community",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_type": "VIOLATION",
+    "mutation_applied": "Configured SNMP community with 'authorization read-write'",
+    "expected_status": "FAIL",
+    "actual_status": "FAIL",
+    "classification": "TP",
+    "remediation_outcome": {
+      "attempted": true,
+      "commands": [
+        "configure",
+        "delete snmp community <rw-string>",
+        "set snmp community <new-ro-string> authorization read-only",
+        "set snmp community <new-ro-string> clients 10.20.30.0/24",
+        "set snmp community <new-ro-string> clients 0.0.0.0/0 restrict",
+        "commit and-quit"
+      ],
+      "re_status": "PASS",
+      "passed": true
+    }
+  }
+]

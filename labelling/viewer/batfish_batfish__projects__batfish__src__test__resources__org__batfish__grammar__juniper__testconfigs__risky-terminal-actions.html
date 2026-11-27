@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions - Junos Configuration Viewer</title>
+<style>
+  :root {
+    --bg-main: #0d1117;
+    --bg-card: #161b22;
+    --border: #30363d;
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --hl-bg: #1f6feb33;
+    --gutter-bg: #161b22;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .btn-back {
+    background: #21262d;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .btn-back:hover { background: #30363d; }
+  .title-group h1 {
+    margin: 0;
+    font-size: 16px;
+    font-family: monospace;
+    color: #f0f6fc;
+  }
+  .meta-tag {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .search-box {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    color: #f0f6fc;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    width: 240px;
+  }
+  .search-box:focus { outline: 1px solid var(--accent); }
+  .notification-banner {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1f6feb;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    font-size: 13px;
+    z-index: 1000;
+  }
+  .code-table-container {
+    overflow-x: auto;
+    padding: 10px 0;
+  }
+  table.code-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  tr.code-line:target {
+    background: var(--hl-bg);
+  }
+  tr.code-line.active-select {
+    background: var(--hl-bg);
+  }
+  td.line-num {
+    width: 60px;
+    min-width: 60px;
+    text-align: right;
+    padding-right: 12px;
+    user-select: none;
+    color: var(--text-muted);
+    background: var(--gutter-bg);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td.line-num a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+  }
+  td.line-num a:hover {
+    color: var(--accent);
+  }
+  td.code-text {
+    padding-left: 15px;
+    white-space: pre;
+    color: #e6edf3;
+  }
+  td.code-text code {
+    font-family: inherit;
+  }
+  .match-highlight {
+    background-color: #f2994a55;
+    border-bottom: 2px solid #f2994a;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="index.html" class="btn-back">&larr; Config Index</a>
+    <div class="title-group">
+      <h1>batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions</h1>
+      <span class="meta-tag">Test Fixture &bull; 89 lines &bull; 5,711 bytes &bull; <code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__risky-terminal-actions</code></span>
+    </div>
+  </div>
+  <div class="header-right">
+    <input type="text" id="searchInput" class="search-box" placeholder="Filter lines (regex supported)...">
+    <input type="number" id="jumpInput" class="search-box" style="width: 110px;" placeholder="Jump to line #">
+  </div>
+</header>
+
+<div class="notification-banner" id="notifBanner"></div>
+
+<div class="code-table-container">
+  <table class="code-table" id="codeTable">
+    <tbody>
+      <tr id="L1" class="code-line"><td class="line-num" data-line="1"><a href="#L1">1</a></td><td class="code-text"><code>#</code></td></tr><tr id="L2" class="code-line"><td class="line-num" data-line="2"><a href="#L2">2</a></td><td class="code-text"><code>set system host-name risky-terminal-actions</code></td></tr><tr id="L3" class="code-line"><td class="line-num" data-line="3"><a href="#L3">3</a></td><td class="code-text"><code>#</code></td></tr><tr id="L4" class="code-line"><td class="line-num" data-line="4"><a href="#L4">4</a></td><td class="code-text"><code># === ESSENTIAL RISKY CASES (should generate RISKY warnings) ===</code></td></tr><tr id="L5" class="code-line"><td class="line-num" data-line="5"><a href="#L5">5</a></td><td class="code-text"><code>#</code></td></tr><tr id="L6" class="code-line"><td class="line-num" data-line="6"><a href="#L6">6</a></td><td class="code-text"><code># Risky Case 1: Unconditional reject followed by other terms</code></td></tr><tr id="L7" class="code-line"><td class="line-num" data-line="7"><a href="#L7">7</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-REJECT term UNCONDITIONAL-REJECT then reject</code></td></tr><tr id="L8" class="code-line"><td class="line-num" data-line="8"><a href="#L8">8</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-REJECT term UNREACHABLE-TERM1 from protocol bgp</code></td></tr><tr id="L9" class="code-line"><td class="line-num" data-line="9"><a href="#L9">9</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-REJECT term UNREACHABLE-TERM1 then accept</code></td></tr><tr id="L10" class="code-line"><td class="line-num" data-line="10"><a href="#L10">10</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-REJECT term UNREACHABLE-TERM2 from community TEST-COMM</code></td></tr><tr id="L11" class="code-line"><td class="line-num" data-line="11"><a href="#L11">11</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-REJECT term UNREACHABLE-TERM2 then reject</code></td></tr><tr id="L12" class="code-line"><td class="line-num" data-line="12"><a href="#L12">12</a></td><td class="code-text"><code>#</code></td></tr><tr id="L13" class="code-line"><td class="line-num" data-line="13"><a href="#L13">13</a></td><td class="code-text"><code># Risky Case 2: Unconditional accept followed by other terms</code></td></tr><tr id="L14" class="code-line"><td class="line-num" data-line="14"><a href="#L14">14</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-ACCEPT term UNCONDITIONAL-ACCEPT then accept</code></td></tr><tr id="L15" class="code-line"><td class="line-num" data-line="15"><a href="#L15">15</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-ACCEPT term UNREACHABLE-TERM from protocol ospf</code></td></tr><tr id="L16" class="code-line"><td class="line-num" data-line="16"><a href="#L16">16</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-ACCEPT term UNREACHABLE-TERM then reject</code></td></tr><tr id="L17" class="code-line"><td class="line-num" data-line="17"><a href="#L17">17</a></td><td class="code-text"><code>#</code></td></tr><tr id="L18" class="code-line"><td class="line-num" data-line="18"><a href="#L18">18</a></td><td class="code-text"><code># Risky Case 3: Unconditional next policy followed by other terms</code></td></tr><tr id="L19" class="code-line"><td class="line-num" data-line="19"><a href="#L19">19</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-NEXT-POLICY term UNCONDITIONAL-NEXT-POLICY then next policy</code></td></tr><tr id="L20" class="code-line"><td class="line-num" data-line="20"><a href="#L20">20</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-NEXT-POLICY term UNREACHABLE-TERM from protocol bgp</code></td></tr><tr id="L21" class="code-line"><td class="line-num" data-line="21"><a href="#L21">21</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-NEXT-POLICY term UNREACHABLE-TERM then accept</code></td></tr><tr id="L22" class="code-line"><td class="line-num" data-line="22"><a href="#L22">22</a></td><td class="code-text"><code>#</code></td></tr><tr id="L23" class="code-line"><td class="line-num" data-line="23"><a href="#L23">23</a></td><td class="code-text"><code>#</code></td></tr><tr id="L24" class="code-line"><td class="line-num" data-line="24"><a href="#L24">24</a></td><td class="code-text"><code># === ESSENTIAL SAFE CASES (should NOT generate warnings) ===</code></td></tr><tr id="L25" class="code-line"><td class="line-num" data-line="25"><a href="#L25">25</a></td><td class="code-text"><code>#</code></td></tr><tr id="L26" class="code-line"><td class="line-num" data-line="26"><a href="#L26">26</a></td><td class="code-text"><code># Safe Case 1: Only conditional terms</code></td></tr><tr id="L27" class="code-line"><td class="line-num" data-line="27"><a href="#L27">27</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-CONDITIONAL term CONDITIONAL-REJECT from protocol bgp</code></td></tr><tr id="L28" class="code-line"><td class="line-num" data-line="28"><a href="#L28">28</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-CONDITIONAL term CONDITIONAL-REJECT then reject</code></td></tr><tr id="L29" class="code-line"><td class="line-num" data-line="29"><a href="#L29">29</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-CONDITIONAL term CONDITIONAL-ACCEPT from community TEST-COMM</code></td></tr><tr id="L30" class="code-line"><td class="line-num" data-line="30"><a href="#L30">30</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-CONDITIONAL term CONDITIONAL-ACCEPT then accept</code></td></tr><tr id="L31" class="code-line"><td class="line-num" data-line="31"><a href="#L31">31</a></td><td class="code-text"><code>#</code></td></tr><tr id="L32" class="code-line"><td class="line-num" data-line="32"><a href="#L32">32</a></td><td class="code-text"><code># Safe Case 2: Unconditional terminal as last term (not risky)</code></td></tr><tr id="L33" class="code-line"><td class="line-num" data-line="33"><a href="#L33">33</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-LAST-TERMINAL term CONDITIONAL-FIRST from protocol ospf</code></td></tr><tr id="L34" class="code-line"><td class="line-num" data-line="34"><a href="#L34">34</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-LAST-TERMINAL term CONDITIONAL-FIRST then accept</code></td></tr><tr id="L35" class="code-line"><td class="line-num" data-line="35"><a href="#L35">35</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-LAST-TERMINAL term UNCONDITIONAL-LAST then reject</code></td></tr><tr id="L36" class="code-line"><td class="line-num" data-line="36"><a href="#L36">36</a></td><td class="code-text"><code>#</code></td></tr><tr id="L37" class="code-line"><td class="line-num" data-line="37"><a href="#L37">37</a></td><td class="code-text"><code># Safe Case 3: Single-term policy (boundary condition)</code></td></tr><tr id="L38" class="code-line"><td class="line-num" data-line="38"><a href="#L38">38</a></td><td class="code-text"><code>set policy-options policy-statement SINGLE-TERM term ONLY-TERM then accept</code></td></tr><tr id="L39" class="code-line"><td class="line-num" data-line="39"><a href="#L39">39</a></td><td class="code-text"><code>#</code></td></tr><tr id="L40" class="code-line"><td class="line-num" data-line="40"><a href="#L40">40</a></td><td class="code-text"><code># Safe Case 4: Unconditional &quot;then&quot; non-mutating terms are ok</code></td></tr><tr id="L41" class="code-line"><td class="line-num" data-line="41"><a href="#L41">41</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-MUTATING term UNCONDITIONAL-MUTATING then metric 1</code></td></tr><tr id="L42" class="code-line"><td class="line-num" data-line="42"><a href="#L42">42</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-MUTATING term REACHABLE-TERM from protocol bgp</code></td></tr><tr id="L43" class="code-line"><td class="line-num" data-line="43"><a href="#L43">43</a></td><td class="code-text"><code>set policy-options policy-statement SAFE-MUTATING term REACHABLE-TERM then accept</code></td></tr><tr id="L44" class="code-line"><td class="line-num" data-line="44"><a href="#L44">44</a></td><td class="code-text"><code>#</code></td></tr><tr id="L45" class="code-line"><td class="line-num" data-line="45"><a href="#L45">45</a></td><td class="code-text"><code># Community definitions for testing</code></td></tr><tr id="L46" class="code-line"><td class="line-num" data-line="46"><a href="#L46">46</a></td><td class="code-text"><code>set policy-options community TEST-COMM members 65001:100</code></td></tr><tr id="L47" class="code-line"><td class="line-num" data-line="47"><a href="#L47">47</a></td><td class="code-text"><code>#</code></td></tr><tr id="L48" class="code-line"><td class="line-num" data-line="48"><a href="#L48">48</a></td><td class="code-text"><code># === SPECIAL CASE: EXACTLY ONE UNCONDITIONAL TERMINAL TERM AFTER ANOTHER ===</code></td></tr><tr id="L49" class="code-line"><td class="line-num" data-line="49"><a href="#L49">49</a></td><td class="code-text"><code>#</code></td></tr><tr id="L50" class="code-line"><td class="line-num" data-line="50"><a href="#L50">50</a></td><td class="code-text"><code># Acceptable Case 1: Exactly one unconditional terminal term after another unconditional terminal term</code></td></tr><tr id="L51" class="code-line"><td class="line-num" data-line="51"><a href="#L51">51</a></td><td class="code-text"><code># (ACCEPT followed by REJECT)</code></td></tr><tr id="L52" class="code-line"><td class="line-num" data-line="52"><a href="#L52">52</a></td><td class="code-text"><code>set policy-options policy-statement ACCEPTABLE-ACCEPT-REJECT term FIRST-UNCONDITIONAL-ACCEPT then accept</code></td></tr><tr id="L53" class="code-line"><td class="line-num" data-line="53"><a href="#L53">53</a></td><td class="code-text"><code>set policy-options policy-statement ACCEPTABLE-ACCEPT-REJECT term SECOND-UNCONDITIONAL-REJECT then reject</code></td></tr><tr id="L54" class="code-line"><td class="line-num" data-line="54"><a href="#L54">54</a></td><td class="code-text"><code>#</code></td></tr><tr id="L55" class="code-line"><td class="line-num" data-line="55"><a href="#L55">55</a></td><td class="code-text"><code># Acceptable Case 2: Exactly one unconditional terminal term after another unconditional terminal term</code></td></tr><tr id="L56" class="code-line"><td class="line-num" data-line="56"><a href="#L56">56</a></td><td class="code-text"><code># (REJECT followed by NEXT POLICY)</code></td></tr><tr id="L57" class="code-line"><td class="line-num" data-line="57"><a href="#L57">57</a></td><td class="code-text"><code>set policy-options policy-statement ACCEPTABLE-REJECT-NEXTPOLICY term FIRST-UNCONDITIONAL-REJECT then reject</code></td></tr><tr id="L58" class="code-line"><td class="line-num" data-line="58"><a href="#L58">58</a></td><td class="code-text"><code>set policy-options policy-statement ACCEPTABLE-REJECT-NEXTPOLICY term SECOND-UNCONDITIONAL-NEXTPOLICY then next policy</code></td></tr><tr id="L59" class="code-line"><td class="line-num" data-line="59"><a href="#L59">59</a></td><td class="code-text"><code>#</code></td></tr><tr id="L60" class="code-line"><td class="line-num" data-line="60"><a href="#L60">60</a></td><td class="code-text"><code># Unacceptable Case: Three is just too many unconditional terms</code></td></tr><tr id="L61" class="code-line"><td class="line-num" data-line="61"><a href="#L61">61</a></td><td class="code-text"><code>set policy-options policy-statement TOO-MANY-TERMINAL term FIRST-UNCONDITIONAL-REJECT then reject</code></td></tr><tr id="L62" class="code-line"><td class="line-num" data-line="62"><a href="#L62">62</a></td><td class="code-text"><code>set policy-options policy-statement TOO-MANY-TERMINAL term SECOND-UNCONDITIONAL-NEXTPOLICY then next policy</code></td></tr><tr id="L63" class="code-line"><td class="line-num" data-line="63"><a href="#L63">63</a></td><td class="code-text"><code>set policy-options policy-statement TOO-MANY-TERMINAL term THIRD-UNCONDITIONAL-ACCEPT then accept</code></td></tr><tr id="L64" class="code-line"><td class="line-num" data-line="64"><a href="#L64">64</a></td><td class="code-text"><code>#</code></td></tr><tr id="L65" class="code-line"><td class="line-num" data-line="65"><a href="#L65">65</a></td><td class="code-text"><code># Unacceptable Case: Two unconditional terms followed by a conditional term</code></td></tr><tr id="L66" class="code-line"><td class="line-num" data-line="66"><a href="#L66">66</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-TWO-TERMINAL term FIRST-UNCONDITIONAL-REJECT then reject</code></td></tr><tr id="L67" class="code-line"><td class="line-num" data-line="67"><a href="#L67">67</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-TWO-TERMINAL term SECOND-UNCONDITIONAL-NEXTPOLICY then next policy</code></td></tr><tr id="L68" class="code-line"><td class="line-num" data-line="68"><a href="#L68">68</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-TWO-TERMINAL term CONDITIONAL-ACCEPT from community TEST-COMM</code></td></tr><tr id="L69" class="code-line"><td class="line-num" data-line="69"><a href="#L69">69</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-TWO-TERMINAL term CONDITIONAL-ACCEPT then accept</code></td></tr><tr id="L70" class="code-line"><td class="line-num" data-line="70"><a href="#L70">70</a></td><td class="code-text"><code>#</code></td></tr><tr id="L71" class="code-line"><td class="line-num" data-line="71"><a href="#L71">71</a></td><td class="code-text"><code># Unacceptable Case: The final unconditional term is mutating</code></td></tr><tr id="L72" class="code-line"><td class="line-num" data-line="72"><a href="#L72">72</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-UNREACHABLE-MUTATING term UNCONDITIONAL-REJECT then reject</code></td></tr><tr id="L73" class="code-line"><td class="line-num" data-line="73"><a href="#L73">73</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-UNREACHABLE-MUTATING term UNCONDITIONAL-NEXTPOLICY then metric 1</code></td></tr><tr id="L74" class="code-line"><td class="line-num" data-line="74"><a href="#L74">74</a></td><td class="code-text"><code>set policy-options policy-statement RISKY-UNREACHABLE-MUTATING term UNCONDITIONAL-NEXTPOLICY then next policy</code></td></tr><tr id="L75" class="code-line"><td class="line-num" data-line="75"><a href="#L75">75</a></td><td class="code-text"><code># === SAFE CASES WITH &quot;TO&quot; CONDITIONS ===</code></td></tr><tr id="L76" class="code-line"><td class="line-num" data-line="76"><a href="#L76">76</a></td><td class="code-text"><code>#</code></td></tr><tr id="L77" class="code-line"><td class="line-num" data-line="77"><a href="#L77">77</a></td><td class="code-text"><code># Safe Case 4: Terminal action with &quot;to&quot; condition only (not risky because it has a match condition)</code></td></tr><tr id="L78" class="code-line"><td class="line-num" data-line="78"><a href="#L78">78</a></td><td class="code-text"><code>set policy-options policy-statement TO-ONLY term TO-CONDITION-TERM to level 1</code></td></tr><tr id="L79" class="code-line"><td class="line-num" data-line="79"><a href="#L79">79</a></td><td class="code-text"><code>set policy-options policy-statement TO-ONLY term TO-CONDITION-TERM then accept</code></td></tr><tr id="L80" class="code-line"><td class="line-num" data-line="80"><a href="#L80">80</a></td><td class="code-text"><code>set policy-options policy-statement TO-ONLY term REACHABLE-TERM from protocol bgp</code></td></tr><tr id="L81" class="code-line"><td class="line-num" data-line="81"><a href="#L81">81</a></td><td class="code-text"><code>set policy-options policy-statement TO-ONLY term REACHABLE-TERM then reject</code></td></tr><tr id="L82" class="code-line"><td class="line-num" data-line="82"><a href="#L82">82</a></td><td class="code-text"><code>#</code></td></tr><tr id="L83" class="code-line"><td class="line-num" data-line="83"><a href="#L83">83</a></td><td class="code-text"><code># Safe Case 5: Terminal action with both &quot;from&quot; and &quot;to&quot; conditions (not risky because it has match conditions)</code></td></tr><tr id="L84" class="code-line"><td class="line-num" data-line="84"><a href="#L84">84</a></td><td class="code-text"><code>set policy-options policy-statement FROM-AND-TO term FROM-TO-CONDITION-TERM from protocol ospf</code></td></tr><tr id="L85" class="code-line"><td class="line-num" data-line="85"><a href="#L85">85</a></td><td class="code-text"><code>set policy-options policy-statement FROM-AND-TO term FROM-TO-CONDITION-TERM to rib inet.0</code></td></tr><tr id="L86" class="code-line"><td class="line-num" data-line="86"><a href="#L86">86</a></td><td class="code-text"><code>set policy-options policy-statement FROM-AND-TO term FROM-TO-CONDITION-TERM then accept</code></td></tr><tr id="L87" class="code-line"><td class="line-num" data-line="87"><a href="#L87">87</a></td><td class="code-text"><code>set policy-options policy-statement FROM-AND-TO term REACHABLE-TERM from protocol bgp</code></td></tr><tr id="L88" class="code-line"><td class="line-num" data-line="88"><a href="#L88">88</a></td><td class="code-text"><code>set policy-options policy-statement FROM-AND-TO term REACHABLE-TERM then reject</code></td></tr><tr id="L89" class="code-line"><td class="line-num" data-line="89"><a href="#L89">89</a></td><td class="code-text"><code>#</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const banner = document.getElementById('notifBanner');
+  function showBanner(msg) {
+    banner.textContent = msg;
+    banner.style.display = 'block';
+    setTimeout(() => { banner.style.display = 'none'; }, 2500);
+  }
+
+  // Line selection on click
+  document.querySelectorAll('td.line-num').forEach(td => {
+    td.addEventListener('click', (e) => {
+      const lineNo = td.getAttribute('data-line');
+      document.querySelectorAll('tr.code-line.active-select').forEach(r => r.classList.remove('active-select'));
+      const row = document.getElementById('L' + lineNo);
+      if (row) row.classList.add('active-select');
+      navigator.clipboard.writeText(lineNo).then(() => {
+        showBanner(`Line ${lineNo} copied to clipboard for spreadsheet evidence.`);
+      }).catch(() => {
+        showBanner(`Line ${lineNo} selected.`);
+      });
+    });
+  });
+
+  // Jump to line
+  document.getElementById('jumpInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const target = document.getElementById('L' + e.target.value.trim());
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('active-select');
+      }
+    }
+  });
+
+  // Filter lines
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    const query = e.target.value;
+    const rows = document.querySelectorAll('tr.code-line');
+    if (!query) {
+      rows.forEach(r => r.style.display = '');
+      return;
+    }
+    try {
+      const re = new RegExp(query, 'i');
+      rows.forEach(r => {
+        const text = r.querySelector('.code-text').textContent;
+        r.style.display = re.test(text) ? '' : 'none';
+      });
+    } catch(err) {
+      // Ignore invalid regex while typing
+    }
+  });
+</script>
+
+</body>
+</html>

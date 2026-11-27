@@ -1,0 +1,41 @@
+% Figure 2: measured proof cost. Left: cycles grow with configuration size.
+% Right: proving time is linear in cycles, and the slope is the whole cost model.
+% Data: results/rq1_prove_vs_size.tsv (IOS) and the Junos salt.conf run.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=left, width=0.47\textwidth, height=5.2cm,
+  xlabel={configuration size (KB)}, ylabel={guest cycles (millions)},
+  xmin=0, xmax=170, ymin=0, ymax=12,
+  grid=both, grid style={black!10}, tick label style={font=\scriptsize},
+  label style={font=\scriptsize}, legend style={font=\scriptsize, at={(0.03,0.97)}, anchor=north west, draw=none, fill=none},
+]
+\addplot[only marks, mark=*] coordinates {(8.4,1.049) (15.1,1.311) (21.9,1.573) (32.0,2.097) (76.8,4.194)};
+\addlegendentry{Cisco IOS}
+\addplot[only marks, mark=triangle*, mark size=2.6pt] coordinates {(156.0,10.486)};
+\addlegendentry{Juniper Junos}
+\end{axis}
+
+\begin{axis}[
+  name=right, at={(left.right of south east)}, xshift=20mm,
+  width=0.47\textwidth, height=5.2cm,
+  xlabel={guest cycles (millions)}, ylabel={prove time (s)},
+  xmin=0, xmax=12, ymin=0, ymax=2000,
+  grid=both, grid style={black!10}, tick label style={font=\scriptsize},
+  label style={font=\scriptsize}, legend style={font=\scriptsize, at={(0.03,0.97)}, anchor=north west, draw=none, fill=none},
+]
+\addplot[only marks, mark=*] coordinates {(1.049,175.8) (1.311,194.8) (1.573,293.4) (2.097,324.2) (4.194,841.7)};
+\addlegendentry{Cisco IOS}
+\addplot[only marks, mark=triangle*, mark size=2.6pt] coordinates {(10.486,1792)};
+\addlegendentry{Juniper Junos}
+\addplot[domain=0:12, samples=2, dashed] {171*x};
+\addlegendentry{$171\,\mathrm{s}$ per $10^6$ cycles}
+\end{axis}
+\end{tikzpicture}
+\caption{Measured cost of device-bound proofs on one laptop CPU. Cycle counts are deterministic;
+proving times are single runs and carry the $\pm 12\%$ dispersion of Table~\ref{tab:variance}. The
+cost model is one number and it does not depend on the vendor: the six configurations span
+$1.0$--$10.5$ million cycles and $149$--$201$ seconds per million.}
+\label{fig:cost}
+\end{figure}

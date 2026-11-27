@@ -1,0 +1,12 @@
+{
+ "configs": 26,
+ "base_pack": "rulepack_cis_cisco_ios.json",
+ "expanded_pack": "rulepack_cis_expanded_35.json",
+ "base_cycles_total": 22789569,
+ "expanded_cycles_total": 25064916,
+ "relative_increase_mean_pct": 19.057139043495404,
+ "relative_increase_max_pct": 42.97176190865817,
+ "relative_increase_total_pct": 9.984159858398378,
+ "evaluate_phase_base": 406730,
+ "evaluate_phase_expanded": 865860
+}

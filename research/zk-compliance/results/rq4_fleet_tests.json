@@ -1,0 +1,71 @@
+{
+ "public_statement": "(rho, k, H(R), H(P_golden), D, W)",
+ "rows": [
+  {
+   "case": "honest fleet, full public statement pinned",
+   "stage": "verify",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "case": "omission: fleet proof over 2 of 3 enrolled devices (T4)",
+   "stage": "verify",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "detail": "REJECT: --expect-inventory mismatch (proof says 1b939836c101e904cd15bdc721d3faf8062d1fde28e00d45ac1940748ae6dd94)\""
+  },
+  {
+   "case": "duplication: one device's proof counted twice",
+   "stage": "prove",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "detail": "not in strictly ascending order"
+  },
+  {
+   "case": "substitution: a member quoted by an unenrolled AK (Task 2b)",
+   "stage": "verify",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "detail": "REJECT: --expect-inventory mismatch (proof says 018dc846fa5488aa6aa36f6b1371663e7d540b1652e67a9b208fbd3314bd1aea)\""
+  },
+  {
+   "case": "mixed golden policy: one member under a different H(P_golden) (Task 2a)",
+   "stage": "prove",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "detail": "appraised against a different golden policy"
+  },
+  {
+   "case": "honest fleet, a different golden policy demanded",
+   "stage": "verify",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "detail": "REJECT: --expect-golden mismatch (proof says 92b5458f7437b8e63d6a570b6696fc8af8cd88ff8f0df9f510e6d3931bd869d4)\""
+  },
+  {
+   "case": "honest fleet, wrong rule pack demanded",
+   "stage": "verify",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "detail": "REJECT: --expect-rulepack mismatch (proof says 9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9)\""
+  },
+  {
+   "case": "honest fleet, a weaker per-device policy demanded",
+   "stage": "verify",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "detail": "REJECT: --expect-policy mismatch (proof says threshold:80:high)\""
+  }
+ ],
+ "passed": 8,
+ "total": 8
+}

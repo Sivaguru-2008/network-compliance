@@ -1,0 +1,40 @@
+% Figure: L3, what a schedule of attestations leaks.
+% Data: results/rq13_sequence_leakage.json (threshold policy at the population
+% median, so the bit is informative; 400,000 sampled trajectories per curve).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=3.8cm,
+  xlabel={attestations ($T$)},
+  ylabel={Shannon leakage $H(O^T)$ (bits)},
+  xmin=1, xmax=12.4, ymin=0, ymax=12.6,
+  xtick={1,2,3,4,5,6,7,8,9,10,11,12},
+  grid=both, grid style={black!10}, tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  legend style={font=\tiny, at={(0.02,0.98)}, anchor=north west, draw=none, fill=none},
+  legend cell align=left,
+]
+\addplot[domain=1:12, samples=2, dashed, thick] {x};
+\addlegendentry{bound for any prior: $T$ bits}
+\addplot[mark=*, mark size=1.4pt] coordinates {
+  (1,0.966) (2,1.581) (3,2.161) (4,2.721) (5,3.265) (6,3.794)
+  (7,4.315) (8,4.829) (9,5.335) (10,5.838) (11,6.336) (12,6.833)};
+\addlegendentry{$\rho = 0.10$ (one control in ten moves per period)}
+\addplot[mark=square*, mark size=1.4pt] coordinates {
+  (1,0.967) (2,1.418) (3,1.852) (4,2.273) (5,2.682) (6,3.082)
+  (7,3.474) (8,3.863) (9,4.244) (10,4.622) (11,4.993) (12,5.362)};
+\addlegendentry{$\rho = 0.05$}
+\addplot[mark=triangle*, mark size=1.8pt] coordinates {
+  (1,0.967) (2,1.123) (3,1.281) (4,1.433) (5,1.587) (6,1.737)
+  (7,1.887) (8,2.035) (9,2.181) (10,2.328) (11,2.473) (12,2.619)};
+\addlegendentry{$\rho = 0.01$}
+\addplot[mark=o, mark size=1.6pt, thick] coordinates {
+  (1,0.966) (2,0.966) (3,0.966) (4,0.966) (5,0.966) (6,0.966)
+  (7,0.966) (8,0.966) (9,0.966) (10,0.966) (11,0.966) (12,0.966)};
+\addlegendentry{$\rho = 0$ (the device does not change)}
+\end{axis}
+\end{tikzpicture}
+\caption{Information leakage over an operational sequence of monthly attestations ($T=12$). For a static configuration ($\rho=0$), twelve attestations leak exactly $0.966$ bits---identical to a single query---because subsequent outcomes are fully determined by the first. Under configuration churn, leakage accumulates with the device rate of change ($\rho$) up to $6.8$ bits at $\rho = 0.10$, but reveals change events rather than current exploitable vulnerabilities ($<0.15$ bits). Curves evaluate the threshold policy at the population median; under a deployed \textsc{threshold}$(80,\text{high})$ policy, the output bit is constant and twelve attestations leak $0.006$ bits.}
+\label{fig:sequence}
+\end{figure}

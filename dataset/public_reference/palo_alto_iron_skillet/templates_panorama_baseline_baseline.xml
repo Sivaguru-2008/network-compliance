@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config version="10.2.0" urldb="paloaltonetworks">
+  <mgt-config>
+    <devices/>
+  </mgt-config>
+  <devices>
+    <entry name="localhost.localdomain">
+      <deviceconfig>
+      </deviceconfig>
+    </entry>
+  </devices>
+</config>

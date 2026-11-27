@@ -1,0 +1,64 @@
+    Finished `release` profile [optimized + debuginfo] target(s) in 1.18s
+     Running unittests src/lib.rs (/home/sivaguru_rm/zk-target/release/deps/zkaudit_core-0943f7ae096720a1)
+
+running 38 tests
+test fleet::tests::a_compliant_fleet_proves ... ok
+test eval::tests::select_with_ignore_case ... ok
+test eval::tests::one_proven_violation_condemns_all_of ... ok
+test eval::tests::missing_evidence_is_never_promoted_to_pass ... ok
+test fleet::tests::a_member_under_a_different_golden_policy_is_rejected ... ok
+test fleet::tests::a_device_proved_under_a_weaker_policy_is_rejected ... ok
+test fleet::tests::all_satisfied_policy_hides_the_count_and_refuses_a_bad_fleet ... ok
+test fleet::tests::omitting_a_device_breaks_the_inventory_root ... ok
+test fleet::tests::duplicates_and_disorder_are_rejected ... ok
+test fleet::tests::stale_export_or_wrong_pack_is_rejected ... ok
+test fleet::tests::substituting_an_unenrolled_attestation_key_is_rejected ... ok
+test ima::tests::a_clean_boot_appraises_and_replays ... ok
+test ima::tests::each_policy_violation_is_rejected ... ok
+test ima::tests::golden_policy_encoding_is_canonical ... ok
+test ima::tests::replay_is_order_sensitive ... ok
+test ima::tests::violations_wrong_pcr_and_truncation_are_rejected ... ok
+test ios::tests::blank_lines_and_comments_do_not_end_a_block ... ok
+test ios::tests::insecure_config_is_read_worst_case ... ok
+test ios::tests::unterminated_macro_is_an_error ... ok
+test junos::tests::empty_or_unparseable_input_is_an_error ... ok
+test junos::tests::braces_format_honours_inactive_and_paths ... ok
+test junos::tests::set_format_honours_deactivate ... ok
+test pytext::tests::cursor_constructs ... ok
+test pytext::tests::shlex_matches_python ... ok
+test pytext::tests::splitlines_matches_python ... ok
+test pytext::tests::whitespace_follows_str_isspace ... ok
+test rulepack::tests::compiled_pack_evaluates_like_the_json_pack ... ok
+test rulepack::tests::garbage_is_rejected ... ok
+test statement::tests::a_log_that_does_not_replay_to_the_quote_yields_no_proof - should panic ... ok
+test statement::tests::a_quote_from_another_ak_yields_no_proof - should panic ... ok
+test statement::tests::attested_config_is_bound_to_the_ak_and_golden_policy ... ok
+test statement::tests::commitment_depends_on_salt ... ok
+test statement::tests::frames_round_trip ... ok
+test statement::tests::substituted_config_yields_no_proof - should panic ... ok
+test statement::tests::threshold_never_counts_review_as_pass ... ok
+test tpm::tests::parses_the_two_fields_it_needs ... ok
+test tpm::tests::rejects_other_selections_and_trailing_bytes ... ok
+test tpm::tests::tpmt_signature_to_fixed_rs ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/attest_fixture.rs (/home/sivaguru_rm/zk-target/release/deps/attest_fixture-fdfd849f41b4aeb6)
+
+running 7 tests
+test tampered_log_entry_is_rejected ... ok
+test log_pcr_mismatch_is_rejected ... ok
+test tampered_extra_data_is_rejected ... ok
+test an_entry_not_in_the_golden_policy_is_rejected ... ok
+test honest_vm_evidence_is_accepted ... ok
+test quote_metadata_never_reaches_the_journal ... ok
+test a_validly_signed_quote_over_another_commitment_is_rejected ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+   Doc-tests zkaudit_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

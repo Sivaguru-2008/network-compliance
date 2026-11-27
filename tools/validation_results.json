@@ -46,33 +46,6 @@
       "zscaler_zpa": "ZscalerZPAParser"
     },
     "classes": {
-      "ExtremeEXOSParser": {
-        "class": "ExtremeEXOSParser",
-        "module": "auditor.parsers.extreme_exos",
-        "aliases": [
-          "extreme_exos"
-        ],
-        "vendor": "extreme",
-        "config_format": "text"
-      },
-      "NokiaSROSParser": {
-        "class": "NokiaSROSParser",
-        "module": "auditor.parsers.nokia_sros",
-        "aliases": [
-          "nokia_sros"
-        ],
-        "vendor": "nokia",
-        "config_format": "text"
-      },
-      "RuckusFastIronParser": {
-        "class": "RuckusFastIronParser",
-        "module": "auditor.parsers.ruckus_fastiron",
-        "aliases": [
-          "ruckus_fastiron"
-        ],
-        "vendor": "ruckus",
-        "config_format": "text"
-      },
       "AzureNSGParser": {
         "class": "AzureNSGParser",
         "module": "auditor.parsers.azure_nsg",
@@ -80,42 +53,6 @@
           "azure_nsg"
         ],
         "vendor": "azure",
-        "config_format": "text"
-      },
-      "CiscoIOSParser": {
-        "class": "CiscoIOSParser",
-        "module": "auditor.parsers.cisco_ios",
-        "aliases": [
-          "cisco_ios"
-        ],
-        "vendor": "cisco",
-        "config_format": "text"
-      },
-      "UbiquitiEdgeOSParser": {
-        "class": "UbiquitiEdgeOSParser",
-        "module": "auditor.parsers.ubiquiti_edgeos",
-        "aliases": [
-          "ubiquiti_edgeos"
-        ],
-        "vendor": "ubiquiti",
-        "config_format": "text"
-      },
-      "HuaweiVRPParser": {
-        "class": "HuaweiVRPParser",
-        "module": "auditor.parsers.huawei_vrp",
-        "aliases": [
-          "huawei_vrp"
-        ],
-        "vendor": "huawei",
-        "config_format": "text"
-      },
-      "CheckPointGaiaParser": {
-        "class": "CheckPointGaiaParser",
-        "module": "auditor.parsers.checkpoint_gaia",
-        "aliases": [
-          "checkpoint_gaia"
-        ],
-        "vendor": "checkpoint",
         "config_format": "text"
       },
       "SonicWallSonicOSParser": {
@@ -127,247 +64,13 @@
         "vendor": "sonicwall",
         "config_format": "text"
       },
-      "UbiquitiParser": {
-        "class": "UbiquitiParser",
-        "module": "auditor.parsers.ubiquiti",
+      "CheckPointGaiaParser": {
+        "class": "CheckPointGaiaParser",
+        "module": "auditor.parsers.checkpoint_gaia",
         "aliases": [
-          "ubiquiti"
+          "checkpoint_gaia"
         ],
-        "vendor": "ubiquiti",
-        "config_format": "text"
-      },
-      "CatoNetworksParser": {
-        "class": "CatoNetworksParser",
-        "module": "auditor.parsers.cato_networks",
-        "aliases": [
-          "cato_networks"
-        ],
-        "vendor": "cato",
-        "config_format": "text"
-      },
-      "SangforNGAFParser": {
-        "class": "SangforNGAFParser",
-        "module": "auditor.parsers.sangfor_ngaf",
-        "aliases": [
-          "sangfor_ngaf"
-        ],
-        "vendor": "sangfor",
-        "config_format": "text"
-      },
-      "FortiosParser": {
-        "class": "FortiosParser",
-        "module": "auditor.parsers.fortios",
-        "aliases": [
-          "fortinet_fortios"
-        ],
-        "vendor": "fortinet",
-        "config_format": "text"
-      },
-      "ZscalerZIAParser": {
-        "class": "ZscalerZIAParser",
-        "module": "auditor.parsers.zscaler_zia",
-        "aliases": [
-          "zscaler_zia"
-        ],
-        "vendor": "zscaler",
-        "config_format": "text"
-      },
-      "AristaEOSParser": {
-        "class": "AristaEOSParser",
-        "module": "auditor.parsers.arista_eos",
-        "aliases": [
-          "arista_eos"
-        ],
-        "vendor": "arista",
-        "config_format": "text"
-      },
-      "WatchGuardFirewareParser": {
-        "class": "WatchGuardFirewareParser",
-        "module": "auditor.parsers.watchguard_fireware",
-        "aliases": [
-          "watchguard_fireware"
-        ],
-        "vendor": "watchguard",
-        "config_format": "text"
-      },
-      "WatchGuardParser": {
-        "class": "WatchGuardParser",
-        "module": "auditor.parsers.watchguard",
-        "aliases": [
-          "watchguard"
-        ],
-        "vendor": "watchguard",
-        "config_format": "text"
-      },
-      "SophosSFOSParser": {
-        "class": "SophosSFOSParser",
-        "module": "auditor.parsers.sophos_sfos",
-        "aliases": [
-          "sophos_sfos"
-        ],
-        "vendor": "sophos",
-        "config_format": "text"
-      },
-      "HPEArubaAosCxParser": {
-        "class": "HPEArubaAosCxParser",
-        "module": "auditor.parsers.hpe_aruba_aos_cx",
-        "aliases": [
-          "hpe_aruba_aos_cx"
-        ],
-        "vendor": "hpe_aruba",
-        "config_format": "text"
-      },
-      "SonicParser": {
-        "class": "SonicParser",
-        "module": "auditor.parsers.sonic",
-        "aliases": [
-          "sonic"
-        ],
-        "vendor": "sonic",
-        "config_format": "text"
-      },
-      "NetgatePfSenseParser": {
-        "class": "NetgatePfSenseParser",
-        "module": "auditor.parsers.netgate_pfsense",
-        "aliases": [
-          "netgate_pfsense"
-        ],
-        "vendor": "netgate",
-        "config_format": "text"
-      },
-      "AlcatelAOSParser": {
-        "class": "AlcatelAOSParser",
-        "module": "auditor.parsers.alcatel_aos",
-        "aliases": [
-          "alcatel_aos"
-        ],
-        "vendor": "alcatel_lucent_enterprise",
-        "config_format": "text"
-      },
-      "AWSSecurityGroupParser": {
-        "class": "AWSSecurityGroupParser",
-        "module": "auditor.parsers.aws_security_group",
-        "aliases": [
-          "aws_security_group"
-        ],
-        "vendor": "aws",
-        "config_format": "text"
-      },
-      "MikroTikROSParser": {
-        "class": "MikroTikROSParser",
-        "module": "auditor.parsers.mikrotik_routeros",
-        "aliases": [
-          "mikrotik_routeros"
-        ],
-        "vendor": "mikrotik",
-        "config_format": "text"
-      },
-      "F5BigIPTMOSParser": {
-        "class": "F5BigIPTMOSParser",
-        "module": "auditor.parsers.f5_bigip_tmos",
-        "aliases": [
-          "f5_bigip_tmos"
-        ],
-        "vendor": "f5",
-        "config_format": "text"
-      },
-      "HillstoneStoneOSParser": {
-        "class": "HillstoneStoneOSParser",
-        "module": "auditor.parsers.hillstone_stoneos",
-        "aliases": [
-          "hillstone_stoneos"
-        ],
-        "vendor": "hillstone",
-        "config_format": "text"
-      },
-      "PaloAltoParser": {
-        "class": "PaloAltoParser",
-        "module": "auditor.parsers.paloalto",
-        "aliases": [
-          "paloalto_panos"
-        ],
-        "vendor": "paloalto",
-        "config_format": "text"
-      },
-      "ForcepointNGFWParser": {
-        "class": "ForcepointNGFWParser",
-        "module": "auditor.parsers.forcepoint_ngfw",
-        "aliases": [
-          "forcepoint_ngfw"
-        ],
-        "vendor": "forcepoint",
-        "config_format": "text"
-      },
-      "A10ACOSParser": {
-        "class": "A10ACOSParser",
-        "module": "auditor.parsers.a10_acos",
-        "aliases": [
-          "a10_acos"
-        ],
-        "vendor": "a10",
-        "config_format": "text"
-      },
-      "StormshieldParser": {
-        "class": "StormshieldParser",
-        "module": "auditor.parsers.stormshield",
-        "aliases": [
-          "stormshield"
-        ],
-        "vendor": "stormshield",
-        "config_format": "text"
-      },
-      "CiscoASAParser": {
-        "class": "CiscoASAParser",
-        "module": "auditor.parsers.cisco_asa",
-        "aliases": [
-          "cisco_asa"
-        ],
-        "vendor": "cisco",
-        "config_format": "text"
-      },
-      "PfSenseParser": {
-        "class": "PfSenseParser",
-        "module": "auditor.parsers.pfsense",
-        "aliases": [
-          "pfsense"
-        ],
-        "vendor": "netgate",
-        "config_format": "text"
-      },
-      "HPEArubaParser": {
-        "class": "HPEArubaParser",
-        "module": "auditor.parsers.hpe_aruba",
-        "aliases": [
-          "hpe_aruba"
-        ],
-        "vendor": "hpe_aruba",
-        "config_format": "text"
-      },
-      "BarracudaCloudGenParser": {
-        "class": "BarracudaCloudGenParser",
-        "module": "auditor.parsers.barracuda_cloudgen",
-        "aliases": [
-          "barracuda_cloudgen"
-        ],
-        "vendor": "barracuda",
-        "config_format": "text"
-      },
-      "JunosParser": {
-        "class": "JunosParser",
-        "module": "auditor.parsers.junos",
-        "aliases": [
-          "juniper_junos"
-        ],
-        "vendor": "juniper",
-        "config_format": "text"
-      },
-      "ZscalerZPAParser": {
-        "class": "ZscalerZPAParser",
-        "module": "auditor.parsers.zscaler_zpa",
-        "aliases": [
-          "zscaler_zpa"
-        ],
-        "vendor": "zscaler",
+        "vendor": "checkpoint",
         "config_format": "text"
       },
       "SonicWallParser": {
@@ -379,6 +82,69 @@
         "vendor": "sonicwall",
         "config_format": "text"
       },
+      "BarracudaCloudGenParser": {
+        "class": "BarracudaCloudGenParser",
+        "module": "auditor.parsers.barracuda_cloudgen",
+        "aliases": [
+          "barracuda_cloudgen"
+        ],
+        "vendor": "barracuda",
+        "config_format": "text"
+      },
+      "SophosSFOSParser": {
+        "class": "SophosSFOSParser",
+        "module": "auditor.parsers.sophos_sfos",
+        "aliases": [
+          "sophos_sfos"
+        ],
+        "vendor": "sophos",
+        "config_format": "text"
+      },
+      "NetgatePfSenseParser": {
+        "class": "NetgatePfSenseParser",
+        "module": "auditor.parsers.netgate_pfsense",
+        "aliases": [
+          "netgate_pfsense"
+        ],
+        "vendor": "netgate",
+        "config_format": "text"
+      },
+      "ZscalerZPAParser": {
+        "class": "ZscalerZPAParser",
+        "module": "auditor.parsers.zscaler_zpa",
+        "aliases": [
+          "zscaler_zpa"
+        ],
+        "vendor": "zscaler",
+        "config_format": "text"
+      },
+      "WatchGuardParser": {
+        "class": "WatchGuardParser",
+        "module": "auditor.parsers.watchguard",
+        "aliases": [
+          "watchguard"
+        ],
+        "vendor": "watchguard",
+        "config_format": "text"
+      },
+      "CiscoASAParser": {
+        "class": "CiscoASAParser",
+        "module": "auditor.parsers.cisco_asa",
+        "aliases": [
+          "cisco_asa"
+        ],
+        "vendor": "cisco",
+        "config_format": "text"
+      },
+      "MikroTikROSParser": {
+        "class": "MikroTikROSParser",
+        "module": "auditor.parsers.mikrotik_routeros",
+        "aliases": [
+          "mikrotik_routeros"
+        ],
+        "vendor": "mikrotik",
+        "config_format": "text"
+      },
       "StormshieldSNSParser": {
         "class": "StormshieldSNSParser",
         "module": "auditor.parsers.stormshield_sns",
@@ -388,13 +154,49 @@
         "vendor": "stormshield",
         "config_format": "text"
       },
-      "HybridParser": {
-        "class": "HybridParser",
-        "module": "auditor.parsers.hybrid",
+      "AWSSecurityGroupParser": {
+        "class": "AWSSecurityGroupParser",
+        "module": "auditor.parsers.aws_security_group",
         "aliases": [
-          "hybrid"
+          "aws_security_group"
         ],
-        "vendor": "multi",
+        "vendor": "aws",
+        "config_format": "text"
+      },
+      "SonicParser": {
+        "class": "SonicParser",
+        "module": "auditor.parsers.sonic",
+        "aliases": [
+          "sonic"
+        ],
+        "vendor": "sonic",
+        "config_format": "text"
+      },
+      "RuckusFastIronParser": {
+        "class": "RuckusFastIronParser",
+        "module": "auditor.parsers.ruckus_fastiron",
+        "aliases": [
+          "ruckus_fastiron"
+        ],
+        "vendor": "ruckus",
+        "config_format": "text"
+      },
+      "HPEArubaAosCxParser": {
+        "class": "HPEArubaAosCxParser",
+        "module": "auditor.parsers.hpe_aruba_aos_cx",
+        "aliases": [
+          "hpe_aruba_aos_cx"
+        ],
+        "vendor": "hpe_aruba",
+        "config_format": "text"
+      },
+      "VersaVersaOSParser": {
+        "class": "VersaVersaOSParser",
+        "module": "auditor.parsers.versa_versos",
+        "aliases": [
+          "versa_versos"
+        ],
+        "vendor": "versa_networks",
         "config_format": "text"
       },
       "LLMParser": {
@@ -406,13 +208,211 @@
         "vendor": "unknown",
         "config_format": "text"
       },
-      "VersaVersaOSParser": {
-        "class": "VersaVersaOSParser",
-        "module": "auditor.parsers.versa_versos",
+      "HillstoneStoneOSParser": {
+        "class": "HillstoneStoneOSParser",
+        "module": "auditor.parsers.hillstone_stoneos",
         "aliases": [
-          "versa_versos"
+          "hillstone_stoneos"
         ],
-        "vendor": "versa_networks",
+        "vendor": "hillstone",
+        "config_format": "text"
+      },
+      "A10ACOSParser": {
+        "class": "A10ACOSParser",
+        "module": "auditor.parsers.a10_acos",
+        "aliases": [
+          "a10_acos"
+        ],
+        "vendor": "a10",
+        "config_format": "text"
+      },
+      "UbiquitiParser": {
+        "class": "UbiquitiParser",
+        "module": "auditor.parsers.ubiquiti",
+        "aliases": [
+          "ubiquiti"
+        ],
+        "vendor": "ubiquiti",
+        "config_format": "text"
+      },
+      "ExtremeEXOSParser": {
+        "class": "ExtremeEXOSParser",
+        "module": "auditor.parsers.extreme_exos",
+        "aliases": [
+          "extreme_exos"
+        ],
+        "vendor": "extreme",
+        "config_format": "text"
+      },
+      "FortiosParser": {
+        "class": "FortiosParser",
+        "module": "auditor.parsers.fortios",
+        "aliases": [
+          "fortinet_fortios"
+        ],
+        "vendor": "fortinet",
+        "config_format": "text"
+      },
+      "HuaweiVRPParser": {
+        "class": "HuaweiVRPParser",
+        "module": "auditor.parsers.huawei_vrp",
+        "aliases": [
+          "huawei_vrp"
+        ],
+        "vendor": "huawei",
+        "config_format": "text"
+      },
+      "NokiaSROSParser": {
+        "class": "NokiaSROSParser",
+        "module": "auditor.parsers.nokia_sros",
+        "aliases": [
+          "nokia_sros"
+        ],
+        "vendor": "nokia",
+        "config_format": "text"
+      },
+      "WatchGuardFirewareParser": {
+        "class": "WatchGuardFirewareParser",
+        "module": "auditor.parsers.watchguard_fireware",
+        "aliases": [
+          "watchguard_fireware"
+        ],
+        "vendor": "watchguard",
+        "config_format": "text"
+      },
+      "AristaEOSParser": {
+        "class": "AristaEOSParser",
+        "module": "auditor.parsers.arista_eos",
+        "aliases": [
+          "arista_eos"
+        ],
+        "vendor": "arista",
+        "config_format": "text"
+      },
+      "CatoNetworksParser": {
+        "class": "CatoNetworksParser",
+        "module": "auditor.parsers.cato_networks",
+        "aliases": [
+          "cato_networks"
+        ],
+        "vendor": "cato",
+        "config_format": "text"
+      },
+      "ZscalerZIAParser": {
+        "class": "ZscalerZIAParser",
+        "module": "auditor.parsers.zscaler_zia",
+        "aliases": [
+          "zscaler_zia"
+        ],
+        "vendor": "zscaler",
+        "config_format": "text"
+      },
+      "F5BigIPTMOSParser": {
+        "class": "F5BigIPTMOSParser",
+        "module": "auditor.parsers.f5_bigip_tmos",
+        "aliases": [
+          "f5_bigip_tmos"
+        ],
+        "vendor": "f5",
+        "config_format": "text"
+      },
+      "UbiquitiEdgeOSParser": {
+        "class": "UbiquitiEdgeOSParser",
+        "module": "auditor.parsers.ubiquiti_edgeos",
+        "aliases": [
+          "ubiquiti_edgeos"
+        ],
+        "vendor": "ubiquiti",
+        "config_format": "text"
+      },
+      "StormshieldParser": {
+        "class": "StormshieldParser",
+        "module": "auditor.parsers.stormshield",
+        "aliases": [
+          "stormshield"
+        ],
+        "vendor": "stormshield",
+        "config_format": "text"
+      },
+      "AlcatelAOSParser": {
+        "class": "AlcatelAOSParser",
+        "module": "auditor.parsers.alcatel_aos",
+        "aliases": [
+          "alcatel_aos"
+        ],
+        "vendor": "alcatel_lucent_enterprise",
+        "config_format": "text"
+      },
+      "ForcepointNGFWParser": {
+        "class": "ForcepointNGFWParser",
+        "module": "auditor.parsers.forcepoint_ngfw",
+        "aliases": [
+          "forcepoint_ngfw"
+        ],
+        "vendor": "forcepoint",
+        "config_format": "text"
+      },
+      "SangforNGAFParser": {
+        "class": "SangforNGAFParser",
+        "module": "auditor.parsers.sangfor_ngaf",
+        "aliases": [
+          "sangfor_ngaf"
+        ],
+        "vendor": "sangfor",
+        "config_format": "text"
+      },
+      "JunosParser": {
+        "class": "JunosParser",
+        "module": "auditor.parsers.junos",
+        "aliases": [
+          "juniper_junos"
+        ],
+        "vendor": "juniper",
+        "config_format": "text"
+      },
+      "PaloAltoParser": {
+        "class": "PaloAltoParser",
+        "module": "auditor.parsers.paloalto",
+        "aliases": [
+          "paloalto_panos"
+        ],
+        "vendor": "paloalto",
+        "config_format": "text"
+      },
+      "HybridParser": {
+        "class": "HybridParser",
+        "module": "auditor.parsers.hybrid",
+        "aliases": [
+          "hybrid"
+        ],
+        "vendor": "multi",
+        "config_format": "text"
+      },
+      "HPEArubaParser": {
+        "class": "HPEArubaParser",
+        "module": "auditor.parsers.hpe_aruba",
+        "aliases": [
+          "hpe_aruba"
+        ],
+        "vendor": "hpe_aruba",
+        "config_format": "text"
+      },
+      "PfSenseParser": {
+        "class": "PfSenseParser",
+        "module": "auditor.parsers.pfsense",
+        "aliases": [
+          "pfsense"
+        ],
+        "vendor": "netgate",
+        "config_format": "text"
+      },
+      "CiscoIOSParser": {
+        "class": "CiscoIOSParser",
+        "module": "auditor.parsers.cisco_ios",
+        "aliases": [
+          "cisco_ios"
+        ],
+        "vendor": "cisco",
         "config_format": "text"
       }
     }
@@ -495,9 +495,9 @@
       "remediation_pack_exists": false,
       "tests_exist": true,
       "test_files": [
+        "test_parser_sonicwall.py",
         "test_parser_sonicwall_sonicos.py",
-        "test_parser_sonic.py",
-        "test_parser_sonicwall.py"
+        "test_parser_sonic.py"
       ]
     },
     {
@@ -913,6 +913,8 @@
       "remediation_pack_exists": false,
       "tests_exist": true,
       "test_files": [
+        "test_security_detection.py",
+        "test_security_critical_recall.py",
         "test_security_input.py"
       ]
     },
@@ -948,23 +950,48 @@
     }
   ],
   "fixtures": {
-    "total_fixtures": 87,
+    "total_fixtures": 376,
     "by_category": {
       "REAL_DEVICE_EXPORT": 39,
-      "OFFICIAL_VENDOR_EXAMPLE": 7,
+      "OFFICIAL_VENDOR_EXAMPLE": 9,
       "PUBLIC_CONFIGURATION_EXAMPLE": 27,
-      "SYNTHETIC": 8,
-      "UNVERIFIED": 6
+      "SYNTHETIC": 44,
+      "UNVERIFIED": 257
     },
     "details": [
       {
+        "path": "dataset/acquired_candidates_manifest.json",
+        "size": 250743,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/discovery_validation_report.json",
+        "size": 7831,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/file_level_inventory.json",
+        "size": 143515,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/forensic_audit_report.json",
+        "size": 36355,
+        "category": "UNVERIFIED"
+      },
+      {
         "path": "dataset/manifest.json",
-        "size": 31482,
+        "size": 104416,
         "category": "UNVERIFIED"
       },
       {
         "path": "dataset/MASTER_PROVENANCE_MANIFEST.json",
         "size": 19395,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/master_reconciled_manifest.json",
+        "size": 96567,
         "category": "UNVERIFIED"
       },
       {
@@ -978,24 +1005,14 @@
         "category": "UNVERIFIED"
       },
       {
-        "path": "dataset/lab_configuration/cumulus_linux/cumulus_frr_leaf01.conf",
-        "size": 321,
-        "category": "SYNTHETIC"
+        "path": "dataset/vendor_references_manifest.json",
+        "size": 79530,
+        "category": "UNVERIFIED"
       },
       {
-        "path": "dataset/lab_configuration/huawei/huawei_vrp_s6720_lab.cfg",
-        "size": 565,
-        "category": "SYNTHETIC"
-      },
-      {
-        "path": "dataset/lab_configuration/mikrotik/mikrotik_routeros_hardened.rsc",
-        "size": 913,
-        "category": "SYNTHETIC"
-      },
-      {
-        "path": "dataset/lab_configuration/netgate_pfsense/netgate_pfsense_backup.xml",
-        "size": 529,
-        "category": "SYNTHETIC"
+        "path": "dataset/external_benchmarks/manifest.json",
+        "size": 50795,
+        "category": "UNVERIFIED"
       },
       {
         "path": "dataset/official/documentation_references.json",
@@ -1005,31 +1022,6 @@
       {
         "path": "dataset/official/verified_ground_truth.json",
         "size": 6696,
-        "category": "OFFICIAL_VENDOR_EXAMPLE"
-      },
-      {
-        "path": "dataset/official_vendor_examples/check_point/checkpoint_gaia_clish.conf",
-        "size": 350,
-        "category": "OFFICIAL_VENDOR_EXAMPLE"
-      },
-      {
-        "path": "dataset/official_vendor_examples/cisco/cisco_devnet_iosxe_netconf.xml",
-        "size": 957,
-        "category": "OFFICIAL_VENDOR_EXAMPLE"
-      },
-      {
-        "path": "dataset/official_vendor_examples/fortinet/fortigate_hq_official_ref.conf",
-        "size": 1026,
-        "category": "OFFICIAL_VENDOR_EXAMPLE"
-      },
-      {
-        "path": "dataset/official_vendor_examples/hpe_aruba/aruba_aoscx_campus_sw01.conf",
-        "size": 498,
-        "category": "OFFICIAL_VENDOR_EXAMPLE"
-      },
-      {
-        "path": "dataset/official_vendor_examples/stormshield/stormshield_sns_cli.conf",
-        "size": 422,
         "category": "OFFICIAL_VENDOR_EXAMPLE"
       },
       {
@@ -1056,6 +1048,561 @@
         "path": "dataset/public_config/metadata.json",
         "size": 809,
         "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_config_snippets/benchmark_results.json",
+        "size": 1374,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_config_snippets/cross_vendor_mapping.json",
+        "size": 6696,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_config_snippets/extracted_security_snippets.json",
+        "size": 254105,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_config_snippets/inventory.json",
+        "size": 70342,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_config_snippets/metadata.json",
+        "size": 809,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_netconf/classified_items.json",
+        "size": 8950,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_netconf/extracted_configs.json",
+        "size": 422,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_netconf/inventory.json",
+        "size": 8950,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_netconf/metadata.json",
+        "size": 471,
+        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_reference/manifest.json",
+        "size": 76258,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_device/manifest.json",
+        "size": 2,
+        "category": "REAL_DEVICE_EXPORT"
+      },
+      {
+        "path": "dataset/real_device_evaluation/evaluation_report.json",
+        "size": 56296,
+        "category": "REAL_DEVICE_EXPORT"
+      },
+      {
+        "path": "dataset/real_device_evaluation/manifest.json",
+        "size": 12237,
+        "category": "REAL_DEVICE_EXPORT"
+      },
+      {
+        "path": "dataset/real_device_evaluation/structured_examples.json",
+        "size": 32347,
+        "category": "REAL_DEVICE_EXPORT"
+      },
+      {
+        "path": "dataset/real_world/manifest.json",
+        "size": 52854,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/sanitized_real_device/manifest.json",
+        "size": 2,
+        "category": "REAL_DEVICE_EXPORT"
+      },
+      {
+        "path": "dataset/unknown/ambiguous_snippets.json",
+        "size": 20958,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/unknown/unmapped_snippets.json",
+        "size": 123222,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/aws_AvailabilityZones-us-west-2.json",
+        "size": 373,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/aws_CustomerGateways-us-west-2.json",
+        "size": 260,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/aws_InternetGateways-us-west-2.json",
+        "size": 27,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/aws_NetworkAcls-us-west-2.json",
+        "size": 1558,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/aws_NetworkInterfaces-us-west-2.json",
+        "size": 982,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/aws_RouteTables-us-west-2.json",
+        "size": 1848,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/aws_SecurityGroups-us-west-2.json",
+        "size": 769,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/aws_Subnets-us-west-2.json",
+        "size": 612,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/cumulus_concatenated_d1.json",
+        "size": 149,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/cumulus_concatenated_s0.cfg",
+        "size": 386,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/cumulus_concatenated_s1.cfg",
+        "size": 656,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/cumulus_concatenated_s2.cfg",
+        "size": 589,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/cumulus_nclu_layer1_topology.json",
+        "size": 380,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/f5_bigip_structured_host1.json",
+        "size": 158,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/frr_layer1_topology.json",
+        "size": 1881,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/host_host1.cfg",
+        "size": 130,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/host_host1.json",
+        "size": 221,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/juniper_layer1_topology.json",
+        "size": 1525,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/palo_alto_layer1_topology.json",
+        "size": 217,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/palo_alto_runtime_data.json",
+        "size": 448,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/batfish/routing_table_test_next_hop.txt",
+        "size": 423,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Amsterdam.cfg",
+        "size": 4299,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Athens.cfg",
+        "size": 2384,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Barcelona.cfg",
+        "size": 3239,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Basel.cfg",
+        "size": 4275,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Bratislava.cfg",
+        "size": 2849,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Brussels.cfg",
+        "size": 8283,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Bucharest.cfg",
+        "size": 3300,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Budapest.cfg",
+        "size": 3907,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Dublin.cfg",
+        "size": 1252,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Frankfurt.cfg",
+        "size": 7602,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Geneva.cfg",
+        "size": 5650,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Istanbul.cfg",
+        "size": 2537,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Kiev.cfg",
+        "size": 2455,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Lisbon.cfg",
+        "size": 1260,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Ljubjana.cfg",
+        "size": 1261,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_London.cfg",
+        "size": 4551,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Luxembourg.cfg",
+        "size": 2398,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Lyon.cfg",
+        "size": 3396,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Madrid.cfg",
+        "size": 2622,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Marseille.cfg",
+        "size": 4617,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Milan.cfg",
+        "size": 4655,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Paris.cfg",
+        "size": 5679,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerAmsterdam_0.cfg",
+        "size": 1453,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerBarcelona_1.cfg",
+        "size": 1453,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerBasel_2.cfg",
+        "size": 1425,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerBasel_3.cfg",
+        "size": 1425,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerBrussels_4.cfg",
+        "size": 1446,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerBrussels_5.cfg",
+        "size": 1446,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerBrussels_6.cfg",
+        "size": 1446,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerFrankfurt_7.cfg",
+        "size": 1461,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerGeneva_8.cfg",
+        "size": 1433,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerGeneva_9.cfg",
+        "size": 1433,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerIstanbul_10.cfg",
+        "size": 1455,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerKiev_11.cfg",
+        "size": 1420,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerMarseille_12.cfg",
+        "size": 1462,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerMarseille_13.cfg",
+        "size": 1462,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerMilan_14.cfg",
+        "size": 1434,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_PeerStrasbourg_15.cfg",
+        "size": 1469,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Praha.cfg",
+        "size": 3051,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Roma.cfg",
+        "size": 2475,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Rotterdam.cfg",
+        "size": 2378,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Sofia.cfg",
+        "size": 2080,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Stockholm.cfg",
+        "size": 1287,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Strasbourg.cfg",
+        "size": 4380,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Vaduz.cfg",
+        "size": 1249,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Vienna.cfg",
+        "size": 2298,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Warsaw.cfg",
+        "size": 3407,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Zagreb.cfg",
+        "size": 1780,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_bgp_configs_Zurich.cfg",
+        "size": 4741,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Amsterdam.cfg",
+        "size": 1218,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Athens.cfg",
+        "size": 922,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Barcelona.cfg",
+        "size": 929,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Basel.cfg",
+        "size": 924,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Bratislava.cfg",
+        "size": 1070,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Brussels.cfg",
+        "size": 1505,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Bucharest.cfg",
+        "size": 1069,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Budapest.cfg",
+        "size": 1215,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Dublin.cfg",
+        "size": 781,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Frankfurt.cfg",
+        "size": 1789,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/config2spec/scenarios_bics_ospf_configs_Geneva.cfg",
+        "size": 1202,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/metha/GNS3_node-definitions_cisco-7200.json",
+        "size": 707,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/metha/GNS3_node-definitions_juniper-vmx-vcp.json",
+        "size": 1217,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/external_benchmarks/metha/GNS3_node-definitions_juniper-vmx-vfp.json",
+        "size": 1136,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/lab_configuration/cumulus_linux/cumulus_frr_leaf01.conf",
+        "size": 321,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/lab_configuration/huawei/huawei_vrp_s6720_lab.cfg",
+        "size": 565,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/lab_configuration/mikrotik/mikrotik_routeros_hardened.rsc",
+        "size": 913,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/lab_configuration/netgate_pfsense/netgate_pfsense_backup.xml",
+        "size": 529,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/official_vendor_examples/check_point/checkpoint_gaia_clish.conf",
+        "size": 350,
+        "category": "OFFICIAL_VENDOR_EXAMPLE"
+      },
+      {
+        "path": "dataset/official_vendor_examples/cisco/cisco_devnet_iosxe_netconf.xml",
+        "size": 957,
+        "category": "OFFICIAL_VENDOR_EXAMPLE"
+      },
+      {
+        "path": "dataset/official_vendor_examples/fortinet/fortigate_hq_official_ref.conf",
+        "size": 1026,
+        "category": "OFFICIAL_VENDOR_EXAMPLE"
+      },
+      {
+        "path": "dataset/official_vendor_examples/hpe_aruba/aruba_aoscx_campus_sw01.conf",
+        "size": 498,
+        "category": "OFFICIAL_VENDOR_EXAMPLE"
+      },
+      {
+        "path": "dataset/official_vendor_examples/stormshield/stormshield_sns_cli.conf",
+        "size": 422,
+        "category": "OFFICIAL_VENDOR_EXAMPLE"
       },
       {
         "path": "dataset/public_config/test/snippets.json",
@@ -1108,31 +1655,6 @@
         "category": "PUBLIC_CONFIGURATION_EXAMPLE"
       },
       {
-        "path": "dataset/public_config_snippets/benchmark_results.json",
-        "size": 1374,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
-      },
-      {
-        "path": "dataset/public_config_snippets/cross_vendor_mapping.json",
-        "size": 6696,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
-      },
-      {
-        "path": "dataset/public_config_snippets/extracted_security_snippets.json",
-        "size": 254105,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
-      },
-      {
-        "path": "dataset/public_config_snippets/inventory.json",
-        "size": 70342,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
-      },
-      {
-        "path": "dataset/public_config_snippets/metadata.json",
-        "size": 809,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
-      },
-      {
         "path": "dataset/public_config_snippets/test/snippets.json",
         "size": 26990,
         "category": "PUBLIC_CONFIGURATION_EXAMPLE"
@@ -1148,44 +1670,664 @@
         "category": "PUBLIC_CONFIGURATION_EXAMPLE"
       },
       {
-        "path": "dataset/public_netconf/classified_items.json",
-        "size": 8950,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+        "path": "dataset/public_reference/a10_acos/a10_acos_adc.conf",
+        "size": 399,
+        "category": "UNVERIFIED"
       },
       {
-        "path": "dataset/public_netconf/extracted_configs.json",
+        "path": "dataset/public_reference/a10_acos/a10_thunder_adc_lb42.cfg",
+        "size": 24559,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/alcatel_aos/alcatel_aos_switch.conf",
+        "size": 237,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/arista_eos/arista_avd_leaf1a.cfg",
+        "size": 32792,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/arista_eos/arista_avd_spine1.cfg",
+        "size": 5380,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/arista_eos/arista_avd_spine2.cfg",
+        "size": 5380,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/arista_eos/arista_dc1_leaf1a.cfg",
+        "size": 7114,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/arista_eos/arista_dc1_spine1.cfg",
+        "size": 5372,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/arista_eos/arista_napalm_running.cfg",
+        "size": 950,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/aws_security_group/aws_network_acls.json",
+        "size": 2942,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/aws_security_group/aws_prod_us_east_2_security_groups.json",
+        "size": 3186,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/aws_security_group/aws_prod_us_west_2_security_groups.json",
+        "size": 2897,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/aws_security_group/aws_security_groups.json",
+        "size": 4331,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_aad-domainservices.json",
+        "size": 7052,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_aks-application-gateway-ingress-controller.json",
+        "size": 146097,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-2vms-iis-ssl.json",
+        "size": 25964,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-create.json",
+        "size": 6596,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-ipv6-create.json",
+        "size": 21027,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-key-vault-create.json",
+        "size": 9021,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-multihosting.json",
+        "size": 9869,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-path-override.json",
+        "size": 7442,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-probe.json",
+        "size": 8723,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-public-ip-ssl-offload.json",
+        "size": 6721,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-public-ip.json",
+        "size": 5982,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-redirect.json",
+        "size": 11413,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-rewrite.json",
+        "size": 7752,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-sslpolicy-custom.json",
+        "size": 7777,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-sslpolicy-predefined.json",
+        "size": 6948,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-url-path-based-routing.json",
+        "size": 14881,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-v2-autoscale-create.json",
+        "size": 7419,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-waf-firewall-policy.json",
+        "size": 31247,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_application-gateway-waf.json",
+        "size": 7487,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure/azure_vnet_prereqs.json",
+        "size": 1660,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure_nsg/azure_nsg_subnet.json",
+        "size": 12602,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/azure_nsg/azure_nsg_vm1.json",
+        "size": 10392,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/barracuda_cloudgen/barracuda_cloudgen_box.conf",
+        "size": 251,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/cato_networks/cato_networks_policy.json",
+        "size": 380,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/checkpoint_gaia/checkpoint_access_rulebase.json",
+        "size": 27883,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/checkpoint_gaia/checkpoint_gaia_clish.conf",
+        "size": 350,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/cisco_asa/cisco_asa_azure_vpn.cfg",
+        "size": 4917,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/cisco_asa/cisco_asa_legacy.cfg",
+        "size": 4938,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/extreme_exos/extreme_exos_switch.conf",
+        "size": 385,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_bgp_neighbor_update_source.conf",
+        "size": 1686,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_bgp_process_references.conf",
+        "size": 272,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_bgp_router_id_auto.conf",
+        "size": 300,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_bgp_router_id_manual.conf",
+        "size": 160,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_cm.conf",
+        "size": 4819,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_hostname.conf",
+        "size": 71,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_hostname_capital.conf",
+        "size": 71,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_interface.conf",
+        "size": 215,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_interface_references.conf",
+        "size": 228,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm.conf",
+        "size": 7135,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_data_group.conf",
+        "size": 467,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_references.conf",
+        "size": 28426,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_rule.conf",
+        "size": 1866,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_snat_cases.conf",
+        "size": 892,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_virtual_address_arp_disabled.conf",
+        "size": 667,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_virtual_address_icmp_echo_disabled.conf",
+        "size": 703,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_virtual_cases.conf",
+        "size": 1203,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_virtual_disabled.conf",
+        "size": 2917,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_ltm_virtual_ip_protocol.conf",
+        "size": 472,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip/f5_bigip_structured_net_interface_description.conf",
+        "size": 172,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip_tmos/f5_bigip_initial.conf",
+        "size": 10129,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/f5_bigip_tmos/f5_bigip_new.conf",
+        "size": 12067,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/forcepoint_ngfw/forcepoint_ngfw_smc.xml",
+        "size": 220,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/fortinet_fortios/fortigate_azure_vpn.conf",
+        "size": 332953,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/fortinet_fortios/fortigate_hq_official_ref.conf",
+        "size": 1026,
+        "category": "OFFICIAL_VENDOR_EXAMPLE"
+      },
+      {
+        "path": "dataset/public_reference/fortinet_fortios/fortios_fgt_initial.conf",
+        "size": 102773,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/fortinet_fortios/fortios_fgt_new.conf",
+        "size": 101992,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/hillstone_stoneos/hillstone_stoneos_fw.conf",
+        "size": 260,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/hpe_aruba_aos_cx/aruba_aoscx_campus_sw01.conf",
+        "size": 498,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/hpe_aruba_aos_switch/hpe_aruba_switch.cfg",
+        "size": 302,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_test_unit_mocked_data_test_get_arp_table_vrp5_display_arp_all.txt",
+        "size": 985,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_test_unit_mocked_data_test_get_arp_table_vrp5_expected_result.json",
+        "size": 587,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_test_unit_mocked_data_test_get_arp_table_vrp8_display_arp_all.txt",
+        "size": 703,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_test_unit_mocked_data_test_get_arp_table_vrp8_expected_result.json",
+        "size": 750,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp5_display_arp_all.txt",
+        "size": 985,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp5_expected_result.json",
+        "size": 4575,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp8_display_arp_all.txt",
+        "size": 703,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp8_expected_result.json",
+        "size": 4575,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_vrp_core.cfg",
+        "size": 1363,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_vrp_initial.conf",
+        "size": 36,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_vrp_merge.conf",
+        "size": 90,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/huawei_vrp/huawei_vrp_s6720.cfg",
+        "size": 565,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/juniper_junos/junos_srx_baseline.conf",
+        "size": 1773,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_accesslist-duplicates.capsman.rsc",
+        "size": 1287,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_accesslist-duplicates.local.rsc",
+        "size": 1325,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_accesslist-duplicates.template.rsc",
+        "size": 1971,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_accesslist-duplicates.wifi.rsc",
+        "size": 1308,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_backup-cloud.rsc",
+        "size": 3427,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_backup-email.rsc",
+        "size": 4647,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_backup-partition.rsc",
+        "size": 4307,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_backup-upload.rsc",
+        "size": 5827,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_capsman-download-packages.capsman.rsc",
+        "size": 3063,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_capsman-download-packages.template.rsc",
+        "size": 3613,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_capsman-download-packages.wifi.rsc",
+        "size": 3204,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_capsman-rolling-upgrade.capsman.rsc",
+        "size": 1707,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_capsman-rolling-upgrade.template.rsc",
+        "size": 2197,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_capsman-rolling-upgrade.wifi.rsc",
+        "size": 1826,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_certificate-renew-issued.rsc",
+        "size": 2059,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_check-certificates.rsc",
+        "size": 11019,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_check-health.d_state.rsc",
+        "size": 1701,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik/mikrotik_README.d_hello-world.rsc",
+        "size": 85,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik_routeros/mikrotik_hardened.rsc",
+        "size": 913,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/mikrotik_routeros/routeros_base.rsc",
+        "size": 5079,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/napalm/napalm_cisco_ios_running.txt",
+        "size": 1423,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/napalm/napalm_cisco_nxos_running.txt",
+        "size": 14499,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/napalm/napalm_junos_config.xml",
+        "size": 982,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/netgate_pfsense/netgate_pfsense_backup.xml",
+        "size": 529,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/nokia_sros/nokia_sros_core.conf",
+        "size": 618,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/paloalto_panos/iron_skillet_panos_aws.xml",
+        "size": 105114,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/paloalto_panos/iron_skillet_panos_static.xml",
+        "size": 105013,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/paloalto_panos/panos_napalm_running.xml",
+        "size": 9798,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/palo_alto_iron_skillet/templates_panorama_baseline_baseline.xml",
+        "size": 251,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/palo_alto_iron_skillet/templates_panorama_full_iron_skillet_panorama_full.xml",
+        "size": 102863,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/palo_alto_iron_skillet/templates_panorama_set_commands_iron_skillet_panorama_full.conf",
+        "size": 93572,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/palo_alto_iron_skillet/templates_panos_baseline_baseline.xml",
+        "size": 7572,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/palo_alto_iron_skillet/templates_panos_full_iron_skillet_panos_full.xml",
+        "size": 99123,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/palo_alto_iron_skillet/templates_panos_set_commands_iron_skillet_panos_full.conf",
+        "size": 73057,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/pfsense_opnsense/opnsense_default_config.xml",
+        "size": 5098,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/ruckus_fastiron/ruckus_fastiron_icx.conf",
+        "size": 237,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/sangfor_ngaf/sangfor_ngaf_appliance.conf",
+        "size": 260,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/sonic/sonic_config_db_acl.json",
+        "size": 530,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/sonic/sonic_config_db_basic.json",
+        "size": 224,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/sonic/sonic_spine01.json",
+        "size": 644,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/sophos_sfos/sophos_sfos_entities.xml",
+        "size": 310,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/public_reference/stormshield_sns/stormshield_sns_cli.conf",
         "size": 422,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+        "category": "UNVERIFIED"
       },
       {
-        "path": "dataset/public_netconf/inventory.json",
-        "size": 8950,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+        "path": "dataset/public_reference/ubiquiti_edgeos/ubiquiti_edgeos_router.conf",
+        "size": 793,
+        "category": "UNVERIFIED"
       },
       {
-        "path": "dataset/public_netconf/metadata.json",
-        "size": 471,
-        "category": "PUBLIC_CONFIGURATION_EXAMPLE"
+        "path": "dataset/public_reference/versa_versos/versa_versos_sdwan.conf",
+        "size": 378,
+        "category": "UNVERIFIED"
       },
       {
-        "path": "dataset/real_device/manifest.json",
-        "size": 2,
-        "category": "REAL_DEVICE_EXPORT"
+        "path": "dataset/public_reference/watchguard_fireware/watchguard_fireware_official.xml",
+        "size": 2209,
+        "category": "OFFICIAL_VENDOR_EXAMPLE"
       },
       {
-        "path": "dataset/real_device_evaluation/evaluation_report.json",
-        "size": 56296,
-        "category": "REAL_DEVICE_EXPORT"
+        "path": "dataset/public_reference/zscaler_zia/zscaler_zia_policy.json",
+        "size": 456,
+        "category": "UNVERIFIED"
       },
       {
-        "path": "dataset/real_device_evaluation/manifest.json",
-        "size": 12237,
-        "category": "REAL_DEVICE_EXPORT"
-      },
-      {
-        "path": "dataset/real_device_evaluation/structured_examples.json",
-        "size": 32347,
-        "category": "REAL_DEVICE_EXPORT"
+        "path": "dataset/public_reference/zscaler_zpa/zscaler_zpa_policy.json",
+        "size": 403,
+        "category": "UNVERIFIED"
       },
       {
         "path": "dataset/real_device_evaluation/raw/atla.conf",
@@ -1288,9 +2430,144 @@
         "category": "REAL_DEVICE_EXPORT"
       },
       {
-        "path": "dataset/sanitized_real_device/manifest.json",
-        "size": 2,
-        "category": "REAL_DEVICE_EXPORT"
+        "path": "dataset/real_world/cisco_ios/bbra_rtr.cfg",
+        "size": 21910,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/bbrb_rtr.cfg",
+        "size": 8397,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/boza_rtr.cfg",
+        "size": 32439,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/bozb_rtr.cfg",
+        "size": 31227,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/coza_rtr.cfg",
+        "size": 24905,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/cozb_rtr.cfg",
+        "size": 24757,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/goza_rtr.cfg",
+        "size": 22814,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/gozb_rtr.cfg",
+        "size": 22799,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/metadata.json",
+        "size": 812,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/poza_rtr.cfg",
+        "size": 17922,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/pozb_rtr.cfg",
+        "size": 17830,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/roza_rtr.cfg",
+        "size": 15075,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/rozb_rtr.cfg",
+        "size": 14379,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/soza_rtr.cfg",
+        "size": 31960,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/sozb_rtr.cfg",
+        "size": 32385,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/yoza_rtr.cfg",
+        "size": 76806,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/cisco_ios/yozb_rtr.cfg",
+        "size": 61528,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/atla.conf",
+        "size": 252205,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/chic.conf",
+        "size": 439641,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/clev.conf",
+        "size": 167210,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/hous.conf",
+        "size": 229202,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/kans.conf",
+        "size": 277438,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/losa.conf",
+        "size": 443031,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/metadata.json",
+        "size": 862,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/newy32aoa.conf",
+        "size": 277410,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/salt.conf",
+        "size": 156124,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/seat.conf",
+        "size": 259849,
+        "category": "UNVERIFIED"
+      },
+      {
+        "path": "dataset/real_world/juniper_junos/wash.conf",
+        "size": 395420,
+        "category": "UNVERIFIED"
       },
       {
         "path": "dataset/sanitized_real_device/arista/arista_eos_spine01_sanitized.cfg",
@@ -1363,14 +2640,184 @@
         "category": "REAL_DEVICE_EXPORT"
       },
       {
-        "path": "dataset/unknown/ambiguous_snippets.json",
-        "size": 20958,
-        "category": "UNVERIFIED"
+        "path": "dataset/synthetic_tests/sangfor/sangfor_ngaf_appliance.conf",
+        "size": 260,
+        "category": "SYNTHETIC"
       },
       {
-        "path": "dataset/unknown/unmapped_snippets.json",
-        "size": 123222,
-        "category": "UNVERIFIED"
+        "path": "dataset/synthetic_tests/a10_acos/config_fixtures/a10_acos_insecure.conf",
+        "size": 135,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/alcatel_aos/config_fixtures/alcatel_aos_insecure.conf",
+        "size": 130,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/arista_eos/config_fixtures/arista_eos_insecure.conf",
+        "size": 461,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/aws_security_group/config_fixtures/aws_security_group_insecure.json",
+        "size": 694,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/aws_security_group/config_fixtures/aws_security_group_sample.json",
+        "size": 786,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/azure_nsg/config_fixtures/azure_nsg_insecure.json",
+        "size": 580,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/azure_nsg/config_fixtures/azure_nsg_sample.json",
+        "size": 725,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/barracuda_cloudgen/config_fixtures/barracuda_cloudgen_insecure.conf",
+        "size": 159,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/cato_networks/config_fixtures/cato_networks_insecure.json",
+        "size": 186,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/cato_networks/config_fixtures/cato_networks_sample.json",
+        "size": 380,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/cisco_asa/config_fixtures/cisco_asa_insecure.conf",
+        "size": 158,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/cisco_ios/config_fixtures/cisco_ios_insecure.conf",
+        "size": 970,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/extreme_exos/config_fixtures/extreme_exos_insecure.conf",
+        "size": 127,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/f5_bigip_tmos/config_fixtures/f5_bigip_tmos_insecure.conf",
+        "size": 118,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/forcepoint_ngfw/config_fixtures/forcepoint_ngfw_insecure.conf",
+        "size": 99,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/fortinet_fortios/config_fixtures/fortios_sample.conf",
+        "size": 2047,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/hillstone_stoneos/config_fixtures/hillstone_stoneos_insecure.conf",
+        "size": 102,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/hpe_aruba/config_fixtures/hpe_aruba_insecure.conf",
+        "size": 144,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/hpe_aruba_aos_cx/config_fixtures/hpe_aruba_aos_cx_insecure.conf",
+        "size": 116,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/juniper_junos/config_fixtures/junos_sample.conf",
+        "size": 1773,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/netgate_pfsense/config_fixtures/netgate_pfsense_insecure.xml",
+        "size": 207,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/netgate_pfsense/config_fixtures/netgate_pfsense_sample.xml",
+        "size": 454,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/nokia_sros/config_fixtures/nokia_sros_insecure.conf",
+        "size": 320,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/paloalto_panos/config_fixtures/panos_sample.xml",
+        "size": 895,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/ruckus_fastiron/config_fixtures/ruckus_fastiron_insecure.conf",
+        "size": 113,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/sangfor_ngaf/config_fixtures/sangfor_ngaf_insecure.conf",
+        "size": 115,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/sonic/config_fixtures/sonic_config_db_insecure.json",
+        "size": 558,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/sonic/config_fixtures/sonic_config_db_sample.json",
+        "size": 710,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/sophos_sfos/config_fixtures/sophos_sfos_insecure.conf",
+        "size": 151,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/ubiquiti_edgeos/config_fixtures/ubiquiti_edgeos_insecure.conf",
+        "size": 191,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/versa_versos/config_fixtures/versa_versos_insecure.conf",
+        "size": 182,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/zscaler_zia/config_fixtures/zscaler_zia_insecure.json",
+        "size": 152,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/zscaler_zia/config_fixtures/zscaler_zia_sample.json",
+        "size": 456,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/zscaler_zpa/config_fixtures/zscaler_zpa_insecure.json",
+        "size": 163,
+        "category": "SYNTHETIC"
+      },
+      {
+        "path": "dataset/synthetic_tests/zscaler_zpa/config_fixtures/zscaler_zpa_sample.json",
+        "size": 403,
+        "category": "SYNTHETIC"
       },
       {
         "path": "tests/fixtures/stormshield/external_validation/external_ini_format.conf",
@@ -1395,16 +2842,64 @@
     ]
   },
   "documents": {
-    "physical_files_count": 126,
+    "physical_files_count": 209,
     "by_status": {
-      "SUCCESSFULLY_ACQUIRED": 120,
+      "SUCCESSFULLY_ACQUIRED": 203,
       "ACCESS_RESTRICTED": 5,
       "NOT_PUBLIC": 0,
       "FAILED": 1,
       "DUPLICATE": 0
     },
-    "manifest_entries_count": 5,
+    "manifest_entries_count": 3,
     "details": [
+      {
+        "path": "dataset/vendor_references/a10_acos/config_fixtures/a10_acos_insecure.conf",
+        "filename": "a10_acos_insecure.conf",
+        "vendor_key": "a10_acos",
+        "size_bytes": 135,
+        "sha256": "203591bf3f08b79303728f57f0fce855fc80a9c01cbe46a7a68751c0b31d6381",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/a10_acos/config_fixtures/a10_acos_secure.conf",
+        "filename": "a10_acos_secure.conf",
+        "vendor_key": "a10_acos",
+        "size_bytes": 404,
+        "sha256": "4e484050f5c3954293e6636cf3e88bea43be69fe4a991120a3f2b5632373af09",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/a10_acos/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "a10_acos",
+        "size_bytes": 979,
+        "sha256": "057a4bf4ade40ba983bd34371ec9648ff4f21a7bbb2fe4818fb82a3046794b16",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/alcatel_aos/config_fixtures/alcatel_aos_insecure.conf",
+        "filename": "alcatel_aos_insecure.conf",
+        "vendor_key": "alcatel_aos",
+        "size_bytes": 130,
+        "sha256": "67b31f4d097a08fe455790f3dfabd06db39d6a375ee39f991f3f7328731f695c",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/alcatel_aos/config_fixtures/alcatel_aos_secure.conf",
+        "filename": "alcatel_aos_secure.conf",
+        "vendor_key": "alcatel_aos",
+        "size_bytes": 237,
+        "sha256": "1f4be1ce5b19df1301be6bfd70e1892135316b999fcdb786aeba684922b76b29",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/alcatel_aos/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "alcatel_aos",
+        "size_bytes": 900,
+        "sha256": "5f1809b6ed192d434ca93383ee5d6f0685a5dc7a7e3152e54dc4c3282ec5d758",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
       {
         "path": "dataset/vendor_references/arista_eos/config_fixtures/arista_eos_insecure.conf",
         "filename": "arista_eos_insecure.conf",
@@ -1478,6 +2973,102 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/aws_security_group/config_fixtures/aws_security_group_insecure.json",
+        "filename": "aws_security_group_insecure.json",
+        "vendor_key": "aws_security_group",
+        "size_bytes": 694,
+        "sha256": "ce1afa3301f1f4ceb6192d8c15b29fd3d2ed221dd322cead5fcbcadcbc792185",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/aws_security_group/config_fixtures/aws_security_group_sample.json",
+        "filename": "aws_security_group_sample.json",
+        "vendor_key": "aws_security_group",
+        "size_bytes": 786,
+        "sha256": "ebecb1b02d41148ad3de8043692ead4c61fd3588b2a9a042a35650b5353745bc",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/aws_security_group/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "aws_security_group",
+        "size_bytes": 924,
+        "sha256": "7bdf3c9589798c20d8d84a5c2bbe49d8f7ca35aa5d7d4564992a5455f458621f",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/azure_nsg/config_fixtures/azure_nsg_insecure.json",
+        "filename": "azure_nsg_insecure.json",
+        "vendor_key": "azure_nsg",
+        "size_bytes": 580,
+        "sha256": "5baa957ff2cb29cc18ec0c357d588b4c3b0781c5cd5b8bc1b51c38a1405af7e3",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/azure_nsg/config_fixtures/azure_nsg_sample.json",
+        "filename": "azure_nsg_sample.json",
+        "vendor_key": "azure_nsg",
+        "size_bytes": 725,
+        "sha256": "01fca440226305f73a87ea926406a2bc23d413792442631fca112abbb9245aea",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/azure_nsg/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "azure_nsg",
+        "size_bytes": 893,
+        "sha256": "3fe8c343fef81af08257447b1a73b07db6080b129c5b3d4678ba8a4340e4d73a",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/barracuda_cloudgen/config_fixtures/barracuda_cloudgen_insecure.conf",
+        "filename": "barracuda_cloudgen_insecure.conf",
+        "vendor_key": "barracuda_cloudgen",
+        "size_bytes": 159,
+        "sha256": "ffb7f75a0377f2fe3b31d542c88bec8be9d1e457fad5991983295cdf716aff8f",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/barracuda_cloudgen/config_fixtures/barracuda_cloudgen_secure.conf",
+        "filename": "barracuda_cloudgen_secure.conf",
+        "vendor_key": "barracuda_cloudgen",
+        "size_bytes": 251,
+        "sha256": "b911764bc05c4fe7a0882b5e98ba129d5a359604a304eae478c6c713a4b00e61",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/barracuda_cloudgen/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "barracuda_cloudgen",
+        "size_bytes": 864,
+        "sha256": "a3ca2ef731a9c31186ff68178ab88dc56278ca1c2ae5ce7b4cc8745c70bf70e3",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/cato_networks/config_fixtures/cato_networks_insecure.json",
+        "filename": "cato_networks_insecure.json",
+        "vendor_key": "cato_networks",
+        "size_bytes": 186,
+        "sha256": "88062400c366dcbc9377d49295fb8f20e23a253bccec343c81f6f4c7f55a67c6",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/cato_networks/config_fixtures/cato_networks_sample.json",
+        "filename": "cato_networks_sample.json",
+        "vendor_key": "cato_networks",
+        "size_bytes": 380,
+        "sha256": "afb8c76679dbe48def2e97eefef3f7131c2877a4275ff505e467dd97a14aa022",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/cato_networks/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "cato_networks",
+        "size_bytes": 873,
+        "sha256": "b121972ae6254c32f6cd35f485faacf61f55e28653b63eb986ede0e1d9cc1090",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/checkpoint_gaia/commands/commands.json",
         "filename": "commands.json",
         "vendor_key": "checkpoint_gaia",
@@ -1499,6 +3090,14 @@
         "vendor_key": "checkpoint_gaia",
         "size_bytes": 353,
         "sha256": "1391252f5e2e5d2e99529dcfe841d5f7f41f13828c407eefbb71172fd1c49f4b",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/checkpoint_gaia/config_fixtures/checkpoint_gaia_secure.conf",
+        "filename": "checkpoint_gaia_secure.conf",
+        "vendor_key": "checkpoint_gaia",
+        "size_bytes": 1769,
+        "sha256": "d49136c902578193731ea15c6498782aa59bfdd6c9e34817e32d57db0beb3a71",
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
@@ -1590,6 +3189,30 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/cisco_asa/config_fixtures/cisco_asa_insecure.conf",
+        "filename": "cisco_asa_insecure.conf",
+        "vendor_key": "cisco_asa",
+        "size_bytes": 158,
+        "sha256": "1df568143bc04475003f8e84c03687e5ffde7104bbb1b8b31e559f92e82e9060",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/cisco_asa/config_fixtures/cisco_asa_secure.conf",
+        "filename": "cisco_asa_secure.conf",
+        "vendor_key": "cisco_asa",
+        "size_bytes": 557,
+        "sha256": "e8c4f1f513563df6a18ca664c3d99854e645b370bce3d314e23b9ced782cdee3",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/cisco_asa/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "cisco_asa",
+        "size_bytes": 1069,
+        "sha256": "525d66ad5c3aa63e219b72436e7aacb99717189a1f23b9c48e2077d36c4b261c",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/cisco_ios/config_fixtures/cisco_iosxe_devnet.xml",
         "filename": "cisco_iosxe_devnet.xml",
         "vendor_key": "cisco_ios",
@@ -1643,6 +3266,86 @@
         "vendor_key": "cisco_ios",
         "size_bytes": 1696,
         "sha256": "a5a133bd90b70a8e99bdadbfd50924766e65a4c5eb4c6eaec3a9bf37116343b1",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/extreme_exos/config_fixtures/extreme_exos_insecure.conf",
+        "filename": "extreme_exos_insecure.conf",
+        "vendor_key": "extreme_exos",
+        "size_bytes": 127,
+        "sha256": "122850bdc6a01a9c4f8044cbaa1e1739de39021ab818971b3883d1a37044b1f7",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/extreme_exos/config_fixtures/extreme_exos_secure.conf",
+        "filename": "extreme_exos_secure.conf",
+        "vendor_key": "extreme_exos",
+        "size_bytes": 385,
+        "sha256": "02ec28c49bd58c4f2bf43c5a49f2632b89cdfeeb15be9240e1b0cf2fe3d42684",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/extreme_exos/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "extreme_exos",
+        "size_bytes": 890,
+        "sha256": "d3dd79427695081b68256b955d765c2bebe8e877d6db10191c7e006ae9993f41",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/f5_bigip_tmos/config_fixtures/f5_bigip_tmos_insecure.conf",
+        "filename": "f5_bigip_tmos_insecure.conf",
+        "vendor_key": "f5_bigip_tmos",
+        "size_bytes": 118,
+        "sha256": "89f9f2cde8ee564f41ac948bd45fd2b8e1464382176fddeb7ac97dd722694385",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/f5_bigip_tmos/config_fixtures/f5_bigip_tmos_secure.conf",
+        "filename": "f5_bigip_tmos_secure.conf",
+        "vendor_key": "f5_bigip_tmos",
+        "size_bytes": 480,
+        "sha256": "9f18a71ed0715a39b33f3d5e01fd5111759099b678b242836237a51ef3b01b5a",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/f5_bigip_tmos/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "f5_bigip_tmos",
+        "size_bytes": 968,
+        "sha256": "f9c5ed1151b5d1bd531b8217dceafe929ac7bb5adf2291deed957e8b68c69999",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/forcepoint_ngfw/config_fixtures/forcepoint_ngfw_insecure.conf",
+        "filename": "forcepoint_ngfw_insecure.conf",
+        "vendor_key": "forcepoint_ngfw",
+        "size_bytes": 99,
+        "sha256": "5bf4883a73c3b8ad270d577995f7253744e9d02a68f84378804c0898763bee80",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/forcepoint_ngfw/config_fixtures/forcepoint_ngfw_secure.conf",
+        "filename": "forcepoint_ngfw_secure.conf",
+        "vendor_key": "forcepoint_ngfw",
+        "size_bytes": 279,
+        "sha256": "6e25ee31a0ad677feee8dfba8fa58e47d513cb911189475f417585348ed9ec23",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/forcepoint_ngfw/config_fixtures/forcepoint_ngfw_smc_policy.xml",
+        "filename": "forcepoint_ngfw_smc_policy.xml",
+        "vendor_key": "forcepoint_ngfw",
+        "size_bytes": 216,
+        "sha256": "00cdfb8a33a68e05da9b092ed8ff94edc5bef3adf05f0d7cf8371c8e7829bd21",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/forcepoint_ngfw/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "forcepoint_ngfw",
+        "size_bytes": 855,
+        "sha256": "63f91a1a2f4e9eeeab7ff927eca3eff6ad10a30bd3558f6385a7830828f3b530",
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
@@ -1774,11 +3477,99 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/hillstone_stoneos/config_fixtures/hillstone_stoneos_insecure.conf",
+        "filename": "hillstone_stoneos_insecure.conf",
+        "vendor_key": "hillstone_stoneos",
+        "size_bytes": 102,
+        "sha256": "7cec263b50d9da30f48a0f41e9885ab719153604b21dc39a9a7b0204e87b5ea0",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hillstone_stoneos/config_fixtures/hillstone_stoneos_secure.conf",
+        "filename": "hillstone_stoneos_secure.conf",
+        "vendor_key": "hillstone_stoneos",
+        "size_bytes": 260,
+        "sha256": "e934a5d4ca110fbf498f1689d70f3680efa16d72863dad622aedc6535f81d573",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hillstone_stoneos/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "hillstone_stoneos",
+        "size_bytes": 889,
+        "sha256": "3870281bd3a02cb53f49babd08b59c5d2c8eee98c9a6f54dc36f94dec82938e6",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hpe_aruba/config_fixtures/hpe_aruba_insecure.conf",
+        "filename": "hpe_aruba_insecure.conf",
+        "vendor_key": "hpe_aruba",
+        "size_bytes": 144,
+        "sha256": "75094bae339715fe8c71960b1d003315159f294c2ebffe5b890051d94970cfcb",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hpe_aruba/config_fixtures/hpe_aruba_secure.conf",
+        "filename": "hpe_aruba_secure.conf",
+        "vendor_key": "hpe_aruba",
+        "size_bytes": 302,
+        "sha256": "fbaaae2b3d77ad4e55aac473aaafabe00aadae925cdbedd13e19a3a1179c39e8",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hpe_aruba/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "hpe_aruba",
+        "size_bytes": 899,
+        "sha256": "fe47c8635c0569b526373e38799c571b0433689d9e39765bec76d2c5f71750a6",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hpe_aruba_aos_cx/config_fixtures/aruba_aoscx_campus_sw01.conf",
+        "filename": "aruba_aoscx_campus_sw01.conf",
+        "vendor_key": "hpe_aruba_aos_cx",
+        "size_bytes": 503,
+        "sha256": "6c9f8df475505d6918d9643f5198222e6c122f131f5f19795fde4aa26527f984",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hpe_aruba_aos_cx/config_fixtures/hpe_aruba_aos_cx_insecure.conf",
+        "filename": "hpe_aruba_aos_cx_insecure.conf",
+        "vendor_key": "hpe_aruba_aos_cx",
+        "size_bytes": 116,
+        "sha256": "06ecde6b99bc1160137c43afccabdf58de2f588afd4ff539dbba8d8ebc6ac850",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hpe_aruba_aos_cx/config_fixtures/hpe_aruba_aos_cx_secure.conf",
+        "filename": "hpe_aruba_aos_cx_secure.conf",
+        "vendor_key": "hpe_aruba_aos_cx",
+        "size_bytes": 306,
+        "sha256": "1adb6181c9d845a32ac7e12219bc01f0b526cdfff7d58a505aac087993205776",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/hpe_aruba_aos_cx/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "hpe_aruba_aos_cx",
+        "size_bytes": 987,
+        "sha256": "bcd07ec32711fb16bea7d6659330281269f56ccaedeaad20cc10528bc66c005a",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/huawei_vrp/config_fixtures/huawei_vrp_s6720_lab.cfg",
         "filename": "huawei_vrp_s6720_lab.cfg",
         "vendor_key": "huawei_vrp",
         "size_bytes": 565,
         "sha256": "6bbdd3c82a8f19979fed9de2480cffbd60b3e1f32bd5d01430fd7eedd69bc354",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/huawei_vrp/config_fixtures/huawei_vrp_secure.cfg",
+        "filename": "huawei_vrp_secure.cfg",
+        "vendor_key": "huawei_vrp",
+        "size_bytes": 1066,
+        "sha256": "5dba949f52d8299381a11662f5752861407f816bff014716a02b4ee55f34b84a",
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
@@ -1950,6 +3741,14 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/mikrotik_routeros/config_fixtures/mikrotik_routeros_secure.rsc",
+        "filename": "mikrotik_routeros_secure.rsc",
+        "vendor_key": "mikrotik_routeros",
+        "size_bytes": 1685,
+        "sha256": "cbe1567d2577acdd687b84e0020e3d694b292e5e483fdbb966a538c90ee831bd",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/mikrotik_routeros/documents/mikrotik_routeros_config_management.html",
         "filename": "mikrotik_routeros_config_management.html",
         "vendor_key": "mikrotik_routeros",
@@ -2006,11 +3805,83 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/netgate_pfsense/config_fixtures/netgate_pfsense_insecure.xml",
+        "filename": "netgate_pfsense_insecure.xml",
+        "vendor_key": "netgate_pfsense",
+        "size_bytes": 207,
+        "sha256": "843d2aaabdd376c9a92827c8a58d70c6b61564120e03a87ed163b4452907bd27",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/netgate_pfsense/config_fixtures/netgate_pfsense_lab_backup.xml",
+        "filename": "netgate_pfsense_lab_backup.xml",
+        "vendor_key": "netgate_pfsense",
+        "size_bytes": 529,
+        "sha256": "0ff8025ee080280c8a48f7abd4fbe04a55f827ede4ba6659b0b1032f0bd887ff",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/netgate_pfsense/config_fixtures/netgate_pfsense_sample.xml",
+        "filename": "netgate_pfsense_sample.xml",
+        "vendor_key": "netgate_pfsense",
+        "size_bytes": 454,
+        "sha256": "c58bece34e0501cfd57ddbd3e9d85dc65f165f3097e7ce167c45c2ff5d3dcc2e",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/netgate_pfsense/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "netgate_pfsense",
+        "size_bytes": 949,
+        "sha256": "41f73d7fa7a88c29f88c8bec110003dd44e410c14e7c66926aa6a19b8efa0404",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/nokia_sros/config_fixtures/nokia_sros_7750.conf",
+        "filename": "nokia_sros_7750.conf",
+        "vendor_key": "nokia_sros",
+        "size_bytes": 416,
+        "sha256": "82ec2a13eaf690469e3cfd8cf296f9a7d9d6553b640c76ad8e3e8a67c5823edf",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/nokia_sros/config_fixtures/nokia_sros_insecure.conf",
+        "filename": "nokia_sros_insecure.conf",
+        "vendor_key": "nokia_sros",
+        "size_bytes": 320,
+        "sha256": "ba5856b821eabb42cabe30e38a9460fe3c8f1553cfb80e7af9d754b9c9ec1d90",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/nokia_sros/config_fixtures/nokia_sros_secure.conf",
+        "filename": "nokia_sros_secure.conf",
+        "vendor_key": "nokia_sros",
+        "size_bytes": 618,
+        "sha256": "2a445db0c91090e168e0a4d41af3f35c7ec2f2cda0cee629575fa83f308f8c9c",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/nokia_sros/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "nokia_sros",
+        "size_bytes": 953,
+        "sha256": "3114b7954d6306cb691ead8704605b051523ff79f07eee38a2b8fec70fc5d373",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/paloalto_panos/config_fixtures/panos_baseline.set",
         "filename": "panos_baseline.set",
         "vendor_key": "paloalto_panos",
         "size_bytes": 809,
         "sha256": "fc8087da5f2ebd12796104edb4c7e119a7bd45557961f7c236ec59e7c0446405",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/paloalto_panos/config_fixtures/panos_sample.xml",
+        "filename": "panos_sample.xml",
+        "vendor_key": "paloalto_panos",
+        "size_bytes": 895,
+        "sha256": "5bdb731a9ecb7aae4b8f14edb27b4624bc6264a713a9ee5680481ab8f9a8b34d",
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
@@ -2102,6 +3973,54 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/ruckus_fastiron/config_fixtures/ruckus_fastiron_insecure.conf",
+        "filename": "ruckus_fastiron_insecure.conf",
+        "vendor_key": "ruckus_fastiron",
+        "size_bytes": 113,
+        "sha256": "d8589f5ec147f9bcd8908a7c94b00137d6f69038f44bc5f4f5e633fdb714f103",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/ruckus_fastiron/config_fixtures/ruckus_fastiron_secure.conf",
+        "filename": "ruckus_fastiron_secure.conf",
+        "vendor_key": "ruckus_fastiron",
+        "size_bytes": 246,
+        "sha256": "1dcf8471a41dab0d0cd5d2665db29c2303cc6248a24720bb9e6e24919b4ee6f7",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/ruckus_fastiron/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "ruckus_fastiron",
+        "size_bytes": 891,
+        "sha256": "04c5956be29937dca2a6d40e390b03ba43a2e7a403dd481fe53ea68eeaa33105",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/sangfor_ngaf/config_fixtures/sangfor_ngaf_insecure.conf",
+        "filename": "sangfor_ngaf_insecure.conf",
+        "vendor_key": "sangfor_ngaf",
+        "size_bytes": 115,
+        "sha256": "2f3cdff849ed705524d72426d088167e7d39c45effab46ef26e30f811e4c9282",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/sangfor_ngaf/config_fixtures/sangfor_ngaf_secure.conf",
+        "filename": "sangfor_ngaf_secure.conf",
+        "vendor_key": "sangfor_ngaf",
+        "size_bytes": 260,
+        "sha256": "bedf011d85990b79fd24ffe7d4d51ada2ffe84386d80fabd89e75ab15d58161b",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/sangfor_ngaf/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "sangfor_ngaf",
+        "size_bytes": 853,
+        "sha256": "1bc4d9070308172ea9a6a50de7aa979dfd38631e4d6de7323754ef2dfdaaf774",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/sonic/commands/commands.json",
         "filename": "commands.json",
         "vendor_key": "sonic",
@@ -2115,6 +4034,22 @@
         "vendor_key": "sonic",
         "size_bytes": 1728,
         "sha256": "f7f3ddc1c0c6b295db44a21d18b4dda9d9d22e845266e47e789f3d89a1d6f1da",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/sonic/config_fixtures/sonic_config_db_insecure.json",
+        "filename": "sonic_config_db_insecure.json",
+        "vendor_key": "sonic",
+        "size_bytes": 558,
+        "sha256": "6ffc2c0a00f80022f608b6b011f1e58e5ac7e8dcdf32aba8baa963a9bff35a1b",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/sonic/config_fixtures/sonic_config_db_sample.json",
+        "filename": "sonic_config_db_sample.json",
+        "vendor_key": "sonic",
+        "size_bytes": 710,
+        "sha256": "b782376007ecb6ed873e92f2550c587caa3bc073c6ba5cf8645e7acfc014da17",
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
@@ -2206,6 +4141,14 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/sonicwall/config_fixtures/sonicwall_secure.cli",
+        "filename": "sonicwall_secure.cli",
+        "vendor_key": "sonicwall",
+        "size_bytes": 1775,
+        "sha256": "a08176e4d4a4b5ddc1cc1f6ab661a82a769a07a3829ad7ccbb5b0536f11a1377",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/sonicwall/config_fixtures/sonicwall_sonicos_tz570.cli",
         "filename": "sonicwall_sonicos_tz570.cli",
         "vendor_key": "sonicwall",
@@ -2238,6 +4181,30 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/sophos_sfos/config_fixtures/sophos_sfos_insecure.conf",
+        "filename": "sophos_sfos_insecure.conf",
+        "vendor_key": "sophos_sfos",
+        "size_bytes": 151,
+        "sha256": "ac183f837b7714f58bd05aa07e98f6a6bb305dfc1a8d8404e855fc9d61792386",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/sophos_sfos/config_fixtures/sophos_sfos_secure.conf",
+        "filename": "sophos_sfos_secure.conf",
+        "vendor_key": "sophos_sfos",
+        "size_bytes": 310,
+        "sha256": "f0b8f8350e1c913e361b77342c537ade73f68aa21d4389ca29953feec7ae24d1",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/sophos_sfos/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "sophos_sfos",
+        "size_bytes": 844,
+        "sha256": "c1d4d2de2ce34b13862ef5cc98eafe490e362a1bc5b806d677827441d66b0535",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/stormshield/commands/commands.json",
         "filename": "commands.json",
         "vendor_key": "stormshield",
@@ -2251,6 +4218,14 @@
         "vendor_key": "stormshield",
         "size_bytes": 548612,
         "sha256": "3c18a8c5565e463b358f45fe444882745a053bbd4ccc3ef34dc892e76d030021",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/stormshield/config_fixtures/stormshield_secure.conf",
+        "filename": "stormshield_secure.conf",
+        "vendor_key": "stormshield",
+        "size_bytes": 1625,
+        "sha256": "e65b67f86cc7113473c6ec4201fb2666726761b66488f2c971ca3e98d62e14cb",
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
@@ -2350,6 +4325,78 @@
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
+        "path": "dataset/vendor_references/stormshield_sns/config_fixtures/stormshield_sns_cli.conf",
+        "filename": "stormshield_sns_cli.conf",
+        "vendor_key": "stormshield_sns",
+        "size_bytes": 422,
+        "sha256": "58a34caa01c94651366640af578d1d3ad21ac595804cad7fcea225407234dd63",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/stormshield_sns/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "stormshield_sns",
+        "size_bytes": 903,
+        "sha256": "e78a6399413d614d9fc402c17cf8fe05f68dc175ebb78bf1e56d1c3ae7900077",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/ubiquiti_edgeos/config_fixtures/ubiquiti_edgeos_insecure.conf",
+        "filename": "ubiquiti_edgeos_insecure.conf",
+        "vendor_key": "ubiquiti_edgeos",
+        "size_bytes": 191,
+        "sha256": "7904c3fe590f239df297a133acdc2de6c7c5cd2c5dcd9a3c46d234d9f1299e09",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/ubiquiti_edgeos/config_fixtures/ubiquiti_edgeos_router.conf",
+        "filename": "ubiquiti_edgeos_router.conf",
+        "vendor_key": "ubiquiti_edgeos",
+        "size_bytes": 793,
+        "sha256": "d74760a406bf94303b34727c1847d9c484f8818e431cb2ffcea22502d1cff507",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/ubiquiti_edgeos/config_fixtures/ubiquiti_edgeos_secure.conf",
+        "filename": "ubiquiti_edgeos_secure.conf",
+        "vendor_key": "ubiquiti_edgeos",
+        "size_bytes": 486,
+        "sha256": "dcfb517981ed124f5d7163cd482843d200f72ec8a24a14399e9e887e6fd88da1",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/ubiquiti_edgeos/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "ubiquiti_edgeos",
+        "size_bytes": 944,
+        "sha256": "afed7df377370d62ca1da112690212830ad339b9b15c8ee3afab48aba57d0bda",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/versa_versos/config_fixtures/versa_versos_insecure.conf",
+        "filename": "versa_versos_insecure.conf",
+        "vendor_key": "versa_versos",
+        "size_bytes": 182,
+        "sha256": "1b74027155e61cb76b29baa6e79c7eff8b9116aae9a91923e0c497900699ace2",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/versa_versos/config_fixtures/versa_versos_secure.conf",
+        "filename": "versa_versos_secure.conf",
+        "vendor_key": "versa_versos",
+        "size_bytes": 378,
+        "sha256": "347ee78be2cce4122926dd103af3fb791123d81c5541dc81e749f5d29a157284",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/versa_versos/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "versa_versos",
+        "size_bytes": 894,
+        "sha256": "5ddeefbce13801f6e17de848c01953abfe304b9ca96f0e5f797df85fa87a367b",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
         "path": "dataset/vendor_references/watchguard_fireware/commands/commands.json",
         "filename": "commands.json",
         "vendor_key": "watchguard_fireware",
@@ -2363,6 +4410,22 @@
         "vendor_key": "watchguard_fireware",
         "size_bytes": 166329,
         "sha256": "57659594e3748601d1146eb7b136ec8f6417b8b1d8b0327a839b347008b136c3",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/watchguard_fireware/config_fixtures/watchguard_fireware_official.xml",
+        "filename": "watchguard_fireware_official.xml",
+        "vendor_key": "watchguard_fireware",
+        "size_bytes": 2209,
+        "sha256": "bfe667c16ecd4bb36a2490cd687789b7396db5e8a4b0760a0976b61aa836d4fd",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/watchguard_fireware/config_fixtures/watchguard_fireware_secure.xml",
+        "filename": "watchguard_fireware_secure.xml",
+        "vendor_key": "watchguard_fireware",
+        "size_bytes": 3523,
+        "sha256": "b8a519049818ce13a5f0be6c1afd8025226fdd935ee37f0bfedc6f8fdfeef39f",
         "status": "SUCCESSFULLY_ACQUIRED"
       },
       {
@@ -2411,6 +4474,54 @@
         "vendor_key": "watchguard_fireware",
         "size_bytes": 833,
         "sha256": "83aaded7e735d4c673aff2a5580cbf1013d366c77c2515d8e3257a13aed9fb41",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/zscaler_zia/config_fixtures/zscaler_zia_insecure.json",
+        "filename": "zscaler_zia_insecure.json",
+        "vendor_key": "zscaler_zia",
+        "size_bytes": 152,
+        "sha256": "74c1e3d78e714e4c6c2183b7bf7e7b0c805ff194312af461b486d62e56074cb3",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/zscaler_zia/config_fixtures/zscaler_zia_sample.json",
+        "filename": "zscaler_zia_sample.json",
+        "vendor_key": "zscaler_zia",
+        "size_bytes": 456,
+        "sha256": "7714b74988d200b1a4790be0e99e70266e64297ba29579457cddc1aaa7105b2b",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/zscaler_zia/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "zscaler_zia",
+        "size_bytes": 946,
+        "sha256": "fe964933a203c123301e53c6351425a9761c765520eca476ad933304eaf2bb11",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/zscaler_zpa/config_fixtures/zscaler_zpa_insecure.json",
+        "filename": "zscaler_zpa_insecure.json",
+        "vendor_key": "zscaler_zpa",
+        "size_bytes": 163,
+        "sha256": "24f2e31850aaf942c48c5d76b0c03f1f35eb188da6a327144babeb3daa3602e3",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/zscaler_zpa/config_fixtures/zscaler_zpa_sample.json",
+        "filename": "zscaler_zpa_sample.json",
+        "vendor_key": "zscaler_zpa",
+        "size_bytes": 403,
+        "sha256": "e46a403d3c4cb3337c9f7cfc2ae128f736f1401327d72cb38076533858fb7fcf",
+        "status": "SUCCESSFULLY_ACQUIRED"
+      },
+      {
+        "path": "dataset/vendor_references/zscaler_zpa/schemas/grammar.json",
+        "filename": "grammar.json",
+        "vendor_key": "zscaler_zpa",
+        "size_bytes": 874,
+        "sha256": "ce56956f26a579e767bd4708c413adb2dfc053bc6fc9a73cb7b64375be682a9f",
         "status": "SUCCESSFULLY_ACQUIRED"
       }
     ]
@@ -2684,15 +4795,123 @@
     ]
   },
   "security_audit": {
-    "findings_count": 33,
+    "findings_count": 39,
     "findings": [
       {
         "file": "stormshield_validation_report.md",
         "match": "password=\"Password123!\""
       },
       {
-        "file": "auditor-core/tests/test_new_features.py",
+        "file": "tests/test_live_collector.py",
+        "match": "password=\"password123\""
+      },
+      {
+        "file": "tests/test_live_collector.py",
+        "match": "password=\"password123\""
+      },
+      {
+        "file": "tests/test_live_collector.py",
+        "match": "password=\"password123\""
+      },
+      {
+        "file": "tests/test_new_features.py",
         "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tests/test_real_device_dataset.py",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tests/test_real_world_corpus_v2.py",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tests/test_real_world_corpus_v2.py",
+        "match": "-----BEGIN PRIVATE KEY-----"
+      },
+      {
+        "file": "tests/test_security_input.py",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tests/test_vendor_reference_pipeline.py",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/forensic_validator.py",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/forensic_validator.py",
+        "match": "-----BEGIN OPENSSH PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/forensic_validator.py",
+        "match": "-----BEGIN PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "password: 'password'"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "password='password'"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "Password:' in authentication_output[-20:..."
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "Password:' in rbuffer[-20:] and '"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN RSA PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN OPENSSH PRIVATE KEY-----"
+      },
+      {
+        "file": "tools/validation_results.json",
+        "match": "-----BEGIN PRIVATE KEY-----"
+      },
+      {
+        "file": "dataset/public_reference/huawei_vrp/huawei_test_unit_TestVRPDriver.py",
+        "match": "password = \"vagrant\""
+      },
+      {
+        "file": "dataset/public_reference/huawei_vrp/huawei_test_unit_TestVRPDriver.py",
+        "match": "password = \"vagrant\""
       },
       {
         "file": "dataset/vendor_references/checkpoint_gaia/extracted/checkpoint_gaia_r81_20_adminguide.extracted.json",
@@ -2727,96 +4946,12 @@
         "match": "password=\"\n      ]\n    },\n    {\n      \""
       },
       {
-        "file": "network-compliance-main/auditor-core/tests/test_new_features.py",
-        "match": "-----BEGIN RSA PRIVATE KEY-----"
+        "file": "temp_repos/pybatfish/pybatfish/client/consts.py",
+        "match": "API_KEY = \"00000000000000000000000000000..."
       },
       {
-        "file": "network-compliance-main/tests/test_new_features.py",
-        "match": "-----BEGIN RSA PRIVATE KEY-----"
-      },
-      {
-        "file": "oxidized-master/oxidized-master/docs/Hooks.md",
-        "match": "password: \"password\""
-      },
-      {
-        "file": "oxidized-master/oxidized-master/docs/Sources.md",
-        "match": "password: 'password'"
-      },
-      {
-        "file": "oxidized-master/oxidized-master/spec/model/data/tplink#generic#prompt.yaml",
-        "match": "Password:\"\n  - \""
-      },
-      {
-        "file": "oxidized-master/oxidized-master/spec/model/data/vsololt#generic#prompt.yaml",
-        "match": "Password:\"\n  - \""
-      },
-      {
-        "file": "python-SNS-API-master/README.md",
-        "match": "password='password'"
-      },
-      {
-        "file": "python-SNS-API-master/examples/addvlan.py",
-        "match": "Password: \")\nvlanname = input(\""
-      },
-      {
-        "file": "python-SNS-API-master/examples/addvlan.py",
-        "match": "password = \"mypassword\""
-      },
-      {
-        "file": "python-SNS-API-master/examples/getproperty.py",
-        "match": "Password: \")\n\n# connect to the appliance..."
-      },
-      {
-        "file": "sonicos-automation-main/common/ssh.py",
-        "match": "Password:' in authentication_output[-20:..."
-      },
-      {
-        "file": "sonicos-automation-main/common/ssh.py",
-        "match": "Password:' in rbuffer[-20:] and '"
-      },
-      {
-        "file": "sonicos-automation-main/sonicos/api2.py",
-        "match": "password: \")\n\n    login_object = Login(\n..."
-      },
-      {
-        "file": "tests/test_live_collector.py",
-        "match": "password=\"password123\""
-      },
-      {
-        "file": "tests/test_live_collector.py",
-        "match": "password=\"password123\""
-      },
-      {
-        "file": "tests/test_live_collector.py",
-        "match": "password=\"password123\""
-      },
-      {
-        "file": "tests/test_new_features.py",
-        "match": "-----BEGIN RSA PRIVATE KEY-----"
-      },
-      {
-        "file": "tests/test_real_device_dataset.py",
-        "match": "-----BEGIN RSA PRIVATE KEY-----"
-      },
-      {
-        "file": "tests/test_security_input.py",
-        "match": "-----BEGIN RSA PRIVATE KEY-----"
-      },
-      {
-        "file": "tests/test_vendor_reference_pipeline.py",
-        "match": "-----BEGIN RSA PRIVATE KEY-----"
-      },
-      {
-        "file": "tools/forensic_validator.py",
-        "match": "-----BEGIN RSA PRIVATE KEY-----"
-      },
-      {
-        "file": "tools/forensic_validator.py",
-        "match": "-----BEGIN OPENSSH PRIVATE KEY-----"
-      },
-      {
-        "file": "tools/forensic_validator.py",
-        "match": "-----BEGIN PRIVATE KEY-----"
+        "file": "temp_repos/pybatfish/pybatfish/client/consts.py",
+        "match": "API_KEY = \"checkapikey\""
       }
     ]
   },
@@ -2825,7 +4960,7 @@
       "vendor_key": "cisco_ios",
       "platform_name": "Cisco IOS / IOS-XE",
       "parser_class": "CiscoIOSParser",
-      "fixture": "dataset/official_vendor_examples/cisco/cisco_devnet_iosxe_netconf.xml",
+      "fixture": "dataset/external_benchmarks/metha/GNS3_node-definitions_cisco-7200.json",
       "parser_success": true,
       "exception": null,
       "observations_count": 0,
@@ -2838,7 +4973,7 @@
       "vendor_key": "juniper_junos",
       "platform_name": "Juniper Junos",
       "parser_class": "JunosParser",
-      "fixture": "dataset/public_configuration/juniper/juniper_mx480_sanitized.conf",
+      "fixture": "dataset/external_benchmarks/batfish/juniper_layer1_topology.json",
       "parser_success": true,
       "exception": null,
       "observations_count": 0,
@@ -2890,12 +5025,14 @@
       "vendor_key": "paloalto_panos",
       "platform_name": "Palo Alto PAN-OS",
       "parser_class": "PaloAltoParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/paloalto_panos/iron_skillet_panos_aws.xml",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "huawei_vrp",
@@ -2964,100 +5101,116 @@
       "vendor_key": "watchguard_fireware",
       "platform_name": "WatchGuard Fireware",
       "parser_class": "WatchGuardFirewareParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/watchguard_fireware/watchguard_fireware_official.xml",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "a10_acos",
       "platform_name": "A10 Networks ACOS",
       "parser_class": "A10ACOSParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/a10_acos/a10_acos_adc.conf",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "alcatel_aos",
       "platform_name": "Alcatel AOS",
       "parser_class": "AlcatelAOSParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/alcatel_aos/alcatel_aos_switch.conf",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "barracuda_cloudgen",
       "platform_name": "Barracuda CloudGen",
       "parser_class": "BarracudaCloudGenParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/barracuda_cloudgen/barracuda_cloudgen_box.conf",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "cato_networks",
       "platform_name": "Cato Networks SASE",
       "parser_class": "CatoNetworksParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/cato_networks/cato_networks_policy.json",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "extreme_exos",
       "platform_name": "Extreme EXOS",
       "parser_class": "ExtremeEXOSParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/extreme_exos/extreme_exos_switch.conf",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "f5_bigip_tmos",
       "platform_name": "F5 BIG-IP TMOS",
       "parser_class": "F5BigIPTMOSParser",
-      "fixture": null,
+      "fixture": "dataset/external_benchmarks/batfish/f5_bigip_structured_host1.json",
       "parser_success": false,
-      "exception": null,
+      "exception": "Not an F5 Networks BIG-IP TMOS configuration.",
       "observations_count": 0,
       "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "compliance_result": "EXCEPTION: Not an F5 Networks BIG-IP TMOS configuration."
     },
     {
       "vendor_key": "forcepoint_ngfw",
       "platform_name": "Forcepoint NGFW",
       "parser_class": "ForcepointNGFWParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/forcepoint_ngfw/forcepoint_ngfw_smc.xml",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "hillstone_stoneos",
       "platform_name": "Hillstone StoneOS",
       "parser_class": "HillstoneStoneOSParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/hillstone_stoneos/hillstone_stoneos_fw.conf",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "hpe_aruba_aos_cx",
@@ -3076,7 +5229,18 @@
       "vendor_key": "netgate_pfsense",
       "platform_name": "Netgate pfSense",
       "parser_class": "NetgatePfSenseParser",
-      "fixture": "dataset/lab_configuration/netgate_pfsense/netgate_pfsense_backup.xml",
+      "fixture": "dataset/external_benchmarks/batfish/aws_InternetGateways-us-west-2.json",
+      "parser_success": false,
+      "exception": "Malformed XML configuration: not well-formed (invalid token): line 1, column 0",
+      "observations_count": 0,
+      "identity": {},
+      "compliance_result": "EXCEPTION: Malformed XML configuration: not well-formed (invalid token): line 1, column 0"
+    },
+    {
+      "vendor_key": "nokia_sros",
+      "platform_name": "Nokia SR OS",
+      "parser_class": "NokiaSROSParser",
+      "fixture": "dataset/public_configuration/nokia/nokia_sros_7750.conf",
       "parser_success": true,
       "exception": null,
       "observations_count": 0,
@@ -3086,120 +5250,127 @@
       "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
-      "vendor_key": "nokia_sros",
-      "platform_name": "Nokia SR OS",
-      "parser_class": "NokiaSROSParser",
-      "fixture": "dataset/public_configuration/nokia/nokia_sros_7750.conf",
-      "parser_success": false,
-      "exception": "Not a Nokia SR OS configuration.",
-      "observations_count": 0,
-      "identity": {},
-      "compliance_result": "EXCEPTION: Not a Nokia SR OS configuration."
-    },
-    {
       "vendor_key": "ruckus_fastiron",
       "platform_name": "Ruckus FastIron",
       "parser_class": "RuckusFastIronParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/ruckus_fastiron/ruckus_fastiron_icx.conf",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "sangfor_ngaf",
       "platform_name": "Sangfor NGAF",
       "parser_class": "SangforNGAFParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/sangfor_ngaf/sangfor_ngaf_appliance.conf",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "sophos_sfos",
       "platform_name": "Sophos SFOS",
       "parser_class": "SophosSFOSParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/sophos_sfos/sophos_sfos_entities.xml",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "ubiquiti_edgeos",
       "platform_name": "Ubiquiti EdgeOS",
       "parser_class": "UbiquitiEdgeOSParser",
       "fixture": "dataset/public_configuration/ubiquiti/ubiquiti_edgeos_router.conf",
-      "parser_success": false,
-      "exception": "Not a Ubiquiti Networks EdgeOS configuration.",
+      "parser_success": true,
+      "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "EXCEPTION: Not a Ubiquiti Networks EdgeOS configuration."
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "versa_versos",
       "platform_name": "Versa VersaOS",
       "parser_class": "VersaVersaOSParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/versa_versos/versa_versos_sdwan.conf",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "zscaler_zia",
       "platform_name": "Zscaler ZIA",
       "parser_class": "ZscalerZIAParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/zscaler_zia/zscaler_zia_policy.json",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "zscaler_zpa",
       "platform_name": "Zscaler ZPA",
       "parser_class": "ZscalerZPAParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/zscaler_zia/zscaler_zia_policy.json",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "aws_security_group",
       "platform_name": "AWS Security Group",
       "parser_class": "AWSSecurityGroupParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/external_benchmarks/batfish/aws_AvailabilityZones-us-west-2.json",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "azure_nsg",
       "platform_name": "Azure NSG",
       "parser_class": "AzureNSGParser",
-      "fixture": null,
-      "parser_success": false,
+      "fixture": "dataset/public_reference/azure/azure_vnet_aad-domainservices.json",
+      "parser_success": true,
       "exception": null,
       "observations_count": 0,
-      "identity": {},
-      "compliance_result": "NO_FIXTURE"
+      "identity": {
+        "error": "'str' object has no attribute 'provenance'"
+      },
+      "compliance_result": "RULESET_UNAVAILABLE"
     },
     {
       "vendor_key": "cisco_asa",
       "platform_name": "Cisco ASA",
       "parser_class": "CiscoASAParser",
-      "fixture": "dataset/official_vendor_examples/cisco/cisco_devnet_iosxe_netconf.xml",
+      "fixture": "dataset/external_benchmarks/metha/GNS3_node-definitions_cisco-7200.json",
       "parser_success": true,
       "exception": null,
       "observations_count": 0,

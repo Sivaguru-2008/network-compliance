@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<config version="10.2.0" urldb="paloaltonetworks">
+  <mgt-config>
+    <users>
+      <entry name="admin">
+        <phash>$1$pwhash$randomhashvaluepanos123456</phash>
+        <permissions>
+          <role-based>
+            <superuser>yes</superuser>
+          </role-based>
+        </permissions>
+      </entry>
+    </users>
+  </mgt-config>
+  <shared>
+    <application/>
+    <service/>
+    <botnet/>
+  </shared>
+  <devices>
+    <entry name="localhost.localdomain">
+      <deviceconfig>
+        <system>
+          <type>
+            <static/>
+          </type>
+          <update-server>updates.paloaltonetworks.com</update-server>
+          <update-schedule>
+            <threats>
+              <recurring>
+                <every-30-mins>
+                  <action>download-and-install</action>
+                </every-30-mins>
+              </recurring>
+            </threats>
+          </update-schedule>
+          <timezone>US/Eastern</timezone>
+          <service>
+            <disable-telnet>yes</disable-telnet>
+            <disable-http>yes</disable-http>
+            <disable-snmp>no</disable-snmp>
+          </service>
+          <hostname>PA-5220-DC1</hostname>
+          <ip-address>10.100.1.10</ip-address>
+          <netmask>255.255.255.0</netmask>
+          <default-gateway>10.100.1.1</default-gateway>
+          <dns-setting>
+            <servers>
+              <primary>10.100.1.5</primary>
+              <secondary>10.100.1.6</secondary>
+            </servers>
+          </dns-setting>
+          <ntp-servers>
+            <primary-ntp-server>
+              <ntp-server-address>10.100.1.20</ntp-server-address>
+              <authentication-type>none</authentication-type>
+            </primary-ntp-server>
+          </ntp-servers>
+          <login-banner>RESTRICTED ACCESS - AUTHORIZED PERSONNEL ONLY</login-banner>
+          <idle-timeout>15</idle-timeout>
+        </system>
+      </deviceconfig>
+    </entry>
+  </devices>
+</config>

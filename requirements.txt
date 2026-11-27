@@ -2,3 +2,4 @@
 ciscoconfparse2>=0.7
 pydantic>=2.5
 pytest>=7.4
+pybatfish==2026.9.17.3748

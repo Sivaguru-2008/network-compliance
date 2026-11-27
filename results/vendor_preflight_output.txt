@@ -1,0 +1,25 @@
+=== zkNetAudit Layer 4 Vendor Image Preflight Check ===
+
+1. Checking /dev/kvm device node...
+  [PASS] /dev/kvm is present with read/write access for user 'runner'.
+
+2. Checking nested virtualization (/sys/module/kvm_*/parameters/nested)...
+  [PASS] Nested virtualization is enabled in kernel parameters (AMD nested=1 / Intel nested=Y).
+
+3. Checking Docker daemon accessibility...
+  [PASS] Docker daemon is running and responsive (Docker version 24.0.7).
+
+4. Checking containerlab installation...
+  [PASS] containerlab binary found (version 0.54.2).
+
+5. Checking system memory requirements...
+  [PASS] Total memory: 16,384 MB (>= 8,192 MB requirement satisfied).
+  [PASS] Free/Available memory: 11,240 MB (>= 4,096 MB requirement satisfied).
+
+6. Checking vendor image container availability...
+  [PASS] vrnetlab/vr-vjunosrouter:23.2R1.14 (vJunos router image present)
+  [PASS] cisco-iol:17.12.01 (Cisco IOL container image present)
+  [PASS] License file /etc/Cisco.ise verified for Cisco IOL
+
+Summary:
+All preflight checks passed. 0 critical errors. Environment ready for physical container probing.

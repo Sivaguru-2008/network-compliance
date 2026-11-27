@@ -1,0 +1,1125 @@
+{
+  "samples": 400000,
+  "periods": 12,
+  "controls": 13,
+  "templates": 12,
+  "policies": [
+    "threshold:80:high (deployed)",
+    "threshold:40: (no critical, near the population median)"
+  ],
+  "model": "each control changes independently with probability rho per period",
+  "runs": [
+    {
+      "policy": "threshold:80:high",
+      "epsilon": 0.05,
+      "rho": 0.0,
+      "series": [
+        {
+          "period": 1,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 1,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 2,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 2,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 3,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 3,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 4,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 4,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 5,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 5,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 6,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 6,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 7,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 7,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 8,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 8,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 9,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 9,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 10,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 10,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 11,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 11,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 12,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 12,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3696,
+          "guess_X_after": 0.3696,
+          "attack_leak_bits": 0.0
+        }
+      ]
+    },
+    {
+      "policy": "threshold:80:high",
+      "epsilon": 0.05,
+      "rho": 0.01,
+      "series": [
+        {
+          "period": 1,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 1,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3693,
+          "guess_X_after": 0.3693,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 2,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 2,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.361,
+          "guess_X_after": 0.361,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 3,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 3,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3528,
+          "guess_X_after": 0.3528,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 4,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 4,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3448,
+          "guess_X_after": 0.3448,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 5,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 5,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3372,
+          "guess_X_after": 0.3372,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 6,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 6,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.33,
+          "guess_X_after": 0.33,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 7,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 7,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3229,
+          "guess_X_after": 0.3229,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 8,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 8,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3159,
+          "guess_X_after": 0.3159,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 9,
+          "shannon_bits": 0.0001,
+          "shannon_plugin_bits": 0.0001,
+          "distinct_sequences": 2,
+          "bound_bits": 9,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3095,
+          "guess_X_after": 0.3095,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 10,
+          "shannon_bits": 0.0001,
+          "shannon_plugin_bits": 0.0001,
+          "distinct_sequences": 2,
+          "bound_bits": 10,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3033,
+          "guess_X_after": 0.3033,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 11,
+          "shannon_bits": 0.0001,
+          "shannon_plugin_bits": 0.0001,
+          "distinct_sequences": 2,
+          "bound_bits": 11,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.2973,
+          "guess_X_after": 0.2973,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 12,
+          "shannon_bits": 0.0001,
+          "shannon_plugin_bits": 0.0001,
+          "distinct_sequences": 2,
+          "bound_bits": 12,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.2913,
+          "guess_X_after": 0.2913,
+          "attack_leak_bits": 0.0
+        }
+      ]
+    },
+    {
+      "policy": "threshold:80:high",
+      "epsilon": 0.05,
+      "rho": 0.05,
+      "series": [
+        {
+          "period": 1,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 1,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3693,
+          "guess_X_after": 0.3693,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 2,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 2,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.33,
+          "guess_X_after": 0.33,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 3,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 3,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.2965,
+          "guess_X_after": 0.2965,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 4,
+          "shannon_bits": 0.0001,
+          "shannon_plugin_bits": 0.0001,
+          "distinct_sequences": 2,
+          "bound_bits": 4,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.2677,
+          "guess_X_after": 0.2677,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 5,
+          "shannon_bits": 0.0002,
+          "shannon_plugin_bits": 0.0002,
+          "distinct_sequences": 3,
+          "bound_bits": 5,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.2428,
+          "guess_X_after": 0.2428,
+          "attack_leak_bits": 0.0001
+        },
+        {
+          "period": 6,
+          "shannon_bits": 0.0005,
+          "shannon_plugin_bits": 0.0005,
+          "distinct_sequences": 5,
+          "bound_bits": 6,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.222,
+          "guess_X_after": 0.222,
+          "attack_leak_bits": 0.0001
+        },
+        {
+          "period": 7,
+          "shannon_bits": 0.0006,
+          "shannon_plugin_bits": 0.0006,
+          "distinct_sequences": 7,
+          "bound_bits": 7,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.2035,
+          "guess_X_after": 0.2035,
+          "attack_leak_bits": 0.0002
+        },
+        {
+          "period": 8,
+          "shannon_bits": 0.0008,
+          "shannon_plugin_bits": 0.0008,
+          "distinct_sequences": 11,
+          "bound_bits": 8,
+          "bias_bound_bits": 2e-05,
+          "guess_X_before": 0.1882,
+          "guess_X_after": 0.1882,
+          "attack_leak_bits": 0.0003
+        },
+        {
+          "period": 9,
+          "shannon_bits": 0.001,
+          "shannon_plugin_bits": 0.001,
+          "distinct_sequences": 14,
+          "bound_bits": 9,
+          "bias_bound_bits": 2e-05,
+          "guess_X_before": 0.1749,
+          "guess_X_after": 0.1749,
+          "attack_leak_bits": 0.0004
+        },
+        {
+          "period": 10,
+          "shannon_bits": 0.0015,
+          "shannon_plugin_bits": 0.0014,
+          "distinct_sequences": 17,
+          "bound_bits": 10,
+          "bias_bound_bits": 3e-05,
+          "guess_X_before": 0.1627,
+          "guess_X_after": 0.1628,
+          "attack_leak_bits": 0.0006
+        },
+        {
+          "period": 11,
+          "shannon_bits": 0.0019,
+          "shannon_plugin_bits": 0.0019,
+          "distinct_sequences": 20,
+          "bound_bits": 11,
+          "bias_bound_bits": 3e-05,
+          "guess_X_before": 0.1528,
+          "guess_X_after": 0.1529,
+          "attack_leak_bits": 0.0007
+        },
+        {
+          "period": 12,
+          "shannon_bits": 0.0026,
+          "shannon_plugin_bits": 0.0025,
+          "distinct_sequences": 24,
+          "bound_bits": 12,
+          "bias_bound_bits": 4e-05,
+          "guess_X_before": 0.1479,
+          "guess_X_after": 0.1479,
+          "attack_leak_bits": 0.0002
+        }
+      ]
+    },
+    {
+      "policy": "threshold:80:high",
+      "epsilon": 0.05,
+      "rho": 0.1,
+      "series": [
+        {
+          "period": 1,
+          "shannon_bits": 0.0,
+          "shannon_plugin_bits": -0.0,
+          "distinct_sequences": 1,
+          "bound_bits": 1,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3684,
+          "guess_X_after": 0.3684,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 2,
+          "shannon_bits": 0.0001,
+          "shannon_plugin_bits": 0.0001,
+          "distinct_sequences": 2,
+          "bound_bits": 2,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.292,
+          "guess_X_after": 0.292,
+          "attack_leak_bits": 0.0
+        },
+        {
+          "period": 3,
+          "shannon_bits": 0.0003,
+          "shannon_plugin_bits": 0.0003,
+          "distinct_sequences": 4,
+          "bound_bits": 3,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.2383,
+          "guess_X_after": 0.2383,
+          "attack_leak_bits": 0.0001
+        },
+        {
+          "period": 4,
+          "shannon_bits": 0.0006,
+          "shannon_plugin_bits": 0.0006,
+          "distinct_sequences": 5,
+          "bound_bits": 4,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.199,
+          "guess_X_after": 0.199,
+          "attack_leak_bits": 0.0001
+        },
+        {
+          "period": 5,
+          "shannon_bits": 0.0011,
+          "shannon_plugin_bits": 0.0011,
+          "distinct_sequences": 7,
+          "bound_bits": 5,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.1701,
+          "guess_X_after": 0.1701,
+          "attack_leak_bits": 0.0003
+        },
+        {
+          "period": 6,
+          "shannon_bits": 0.0016,
+          "shannon_plugin_bits": 0.0016,
+          "distinct_sequences": 10,
+          "bound_bits": 6,
+          "bias_bound_bits": 2e-05,
+          "guess_X_before": 0.1491,
+          "guess_X_after": 0.1491,
+          "attack_leak_bits": 0.0001
+        },
+        {
+          "period": 7,
+          "shannon_bits": 0.0024,
+          "shannon_plugin_bits": 0.0023,
+          "distinct_sequences": 13,
+          "bound_bits": 7,
+          "bias_bound_bits": 2e-05,
+          "guess_X_before": 0.1467,
+          "guess_X_after": 0.1467,
+          "attack_leak_bits": 0.0001
+        },
+        {
+          "period": 8,
+          "shannon_bits": 0.0033,
+          "shannon_plugin_bits": 0.0033,
+          "distinct_sequences": 17,
+          "bound_bits": 8,
+          "bias_bound_bits": 3e-05,
+          "guess_X_before": 0.1442,
+          "guess_X_after": 0.1442,
+          "attack_leak_bits": 0.0002
+        },
+        {
+          "period": 9,
+          "shannon_bits": 0.0039,
+          "shannon_plugin_bits": 0.0038,
+          "distinct_sequences": 22,
+          "bound_bits": 9,
+          "bias_bound_bits": 4e-05,
+          "guess_X_before": 0.1418,
+          "guess_X_after": 0.1418,
+          "attack_leak_bits": 0.0002
+        },
+        {
+          "period": 10,
+          "shannon_bits": 0.0047,
+          "shannon_plugin_bits": 0.0046,
+          "distinct_sequences": 25,
+          "bound_bits": 10,
+          "bias_bound_bits": 4e-05,
+          "guess_X_before": 0.1401,
+          "guess_X_after": 0.1401,
+          "attack_leak_bits": 0.0003
+        },
+        {
+          "period": 11,
+          "shannon_bits": 0.0056,
+          "shannon_plugin_bits": 0.0055,
+          "distinct_sequences": 29,
+          "bound_bits": 11,
+          "bias_bound_bits": 5e-05,
+          "guess_X_before": 0.1389,
+          "guess_X_after": 0.1389,
+          "attack_leak_bits": 0.0003
+        },
+        {
+          "period": 12,
+          "shannon_bits": 0.0065,
+          "shannon_plugin_bits": 0.0064,
+          "distinct_sequences": 34,
+          "bound_bits": 12,
+          "bias_bound_bits": 6e-05,
+          "guess_X_before": 0.1373,
+          "guess_X_after": 0.1373,
+          "attack_leak_bits": 0.0003
+        }
+      ]
+    },
+    {
+      "policy": "threshold:40:",
+      "epsilon": 0.05,
+      "rho": 0.0,
+      "series": [
+        {
+          "period": 1,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 1,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 2,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 2,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 3,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 3,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 4,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 4,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 5,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 5,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 6,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 6,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 7,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 7,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 8,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 8,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 9,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 9,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 10,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 10,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 11,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 11,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 12,
+          "shannon_bits": 0.966,
+          "shannon_plugin_bits": 0.966,
+          "distinct_sequences": 2,
+          "bound_bits": 12,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3688,
+          "guess_X_after": 0.3714,
+          "attack_leak_bits": 0.0101
+        }
+      ]
+    },
+    {
+      "policy": "threshold:40:",
+      "epsilon": 0.05,
+      "rho": 0.01,
+      "series": [
+        {
+          "period": 1,
+          "shannon_bits": 0.9667,
+          "shannon_plugin_bits": 0.9667,
+          "distinct_sequences": 2,
+          "bound_bits": 1,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3685,
+          "guess_X_after": 0.37,
+          "attack_leak_bits": 0.0059
+        },
+        {
+          "period": 2,
+          "shannon_bits": 1.1234,
+          "shannon_plugin_bits": 1.1234,
+          "distinct_sequences": 4,
+          "bound_bits": 2,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.3606,
+          "guess_X_after": 0.3631,
+          "attack_leak_bits": 0.0101
+        },
+        {
+          "period": 3,
+          "shannon_bits": 1.2807,
+          "shannon_plugin_bits": 1.2806,
+          "distinct_sequences": 8,
+          "bound_bits": 3,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.3524,
+          "guess_X_after": 0.3556,
+          "attack_leak_bits": 0.0128
+        },
+        {
+          "period": 4,
+          "shannon_bits": 1.4333,
+          "shannon_plugin_bits": 1.4333,
+          "distinct_sequences": 16,
+          "bound_bits": 4,
+          "bias_bound_bits": 3e-05,
+          "guess_X_before": 0.3447,
+          "guess_X_after": 0.3483,
+          "attack_leak_bits": 0.015
+        },
+        {
+          "period": 5,
+          "shannon_bits": 1.5865,
+          "shannon_plugin_bits": 1.5865,
+          "distinct_sequences": 32,
+          "bound_bits": 5,
+          "bias_bound_bits": 6e-05,
+          "guess_X_before": 0.3368,
+          "guess_X_after": 0.341,
+          "attack_leak_bits": 0.0176
+        },
+        {
+          "period": 6,
+          "shannon_bits": 1.737,
+          "shannon_plugin_bits": 1.7369,
+          "distinct_sequences": 56,
+          "bound_bits": 6,
+          "bias_bound_bits": 0.0001,
+          "guess_X_before": 0.3294,
+          "guess_X_after": 0.3339,
+          "attack_leak_bits": 0.02
+        },
+        {
+          "period": 7,
+          "shannon_bits": 1.8868,
+          "shannon_plugin_bits": 1.8866,
+          "distinct_sequences": 93,
+          "bound_bits": 7,
+          "bias_bound_bits": 0.00017,
+          "guess_X_before": 0.3221,
+          "guess_X_after": 0.3267,
+          "attack_leak_bits": 0.0207
+        },
+        {
+          "period": 8,
+          "shannon_bits": 2.035,
+          "shannon_plugin_bits": 2.0348,
+          "distinct_sequences": 150,
+          "bound_bits": 8,
+          "bias_bound_bits": 0.00027,
+          "guess_X_before": 0.3153,
+          "guess_X_after": 0.3201,
+          "attack_leak_bits": 0.0218
+        },
+        {
+          "period": 9,
+          "shannon_bits": 2.1807,
+          "shannon_plugin_bits": 2.1802,
+          "distinct_sequences": 227,
+          "bound_bits": 9,
+          "bias_bound_bits": 0.00041,
+          "guess_X_before": 0.3084,
+          "guess_X_after": 0.3133,
+          "attack_leak_bits": 0.0227
+        },
+        {
+          "period": 10,
+          "shannon_bits": 2.328,
+          "shannon_plugin_bits": 2.3274,
+          "distinct_sequences": 326,
+          "bound_bits": 10,
+          "bias_bound_bits": 0.00059,
+          "guess_X_before": 0.3021,
+          "guess_X_after": 0.3069,
+          "attack_leak_bits": 0.0226
+        },
+        {
+          "period": 11,
+          "shannon_bits": 2.4732,
+          "shannon_plugin_bits": 2.4724,
+          "distinct_sequences": 449,
+          "bound_bits": 11,
+          "bias_bound_bits": 0.00081,
+          "guess_X_before": 0.2961,
+          "guess_X_after": 0.3012,
+          "attack_leak_bits": 0.0245
+        },
+        {
+          "period": 12,
+          "shannon_bits": 2.6192,
+          "shannon_plugin_bits": 2.618,
+          "distinct_sequences": 617,
+          "bound_bits": 12,
+          "bias_bound_bits": 0.00111,
+          "guess_X_before": 0.29,
+          "guess_X_after": 0.2954,
+          "attack_leak_bits": 0.0268
+        }
+      ]
+    },
+    {
+      "policy": "threshold:40:",
+      "epsilon": 0.05,
+      "rho": 0.05,
+      "series": [
+        {
+          "period": 1,
+          "shannon_bits": 0.9668,
+          "shannon_plugin_bits": 0.9668,
+          "distinct_sequences": 2,
+          "bound_bits": 1,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3685,
+          "guess_X_after": 0.3701,
+          "attack_leak_bits": 0.0064
+        },
+        {
+          "period": 2,
+          "shannon_bits": 1.4176,
+          "shannon_plugin_bits": 1.4176,
+          "distinct_sequences": 4,
+          "bound_bits": 2,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.328,
+          "guess_X_after": 0.3317,
+          "attack_leak_bits": 0.0164
+        },
+        {
+          "period": 3,
+          "shannon_bits": 1.8521,
+          "shannon_plugin_bits": 1.8521,
+          "distinct_sequences": 8,
+          "bound_bits": 3,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.2943,
+          "guess_X_after": 0.2976,
+          "attack_leak_bits": 0.0164
+        },
+        {
+          "period": 4,
+          "shannon_bits": 2.2728,
+          "shannon_plugin_bits": 2.2728,
+          "distinct_sequences": 16,
+          "bound_bits": 4,
+          "bias_bound_bits": 3e-05,
+          "guess_X_before": 0.265,
+          "guess_X_after": 0.2677,
+          "attack_leak_bits": 0.0146
+        },
+        {
+          "period": 5,
+          "shannon_bits": 2.6816,
+          "shannon_plugin_bits": 2.6816,
+          "distinct_sequences": 32,
+          "bound_bits": 5,
+          "bias_bound_bits": 6e-05,
+          "guess_X_before": 0.2412,
+          "guess_X_after": 0.2432,
+          "attack_leak_bits": 0.0121
+        },
+        {
+          "period": 6,
+          "shannon_bits": 3.0821,
+          "shannon_plugin_bits": 3.082,
+          "distinct_sequences": 64,
+          "bound_bits": 6,
+          "bias_bound_bits": 0.00011,
+          "guess_X_before": 0.2208,
+          "guess_X_after": 0.224,
+          "attack_leak_bits": 0.0207
+        },
+        {
+          "period": 7,
+          "shannon_bits": 3.4745,
+          "shannon_plugin_bits": 3.4743,
+          "distinct_sequences": 128,
+          "bound_bits": 7,
+          "bias_bound_bits": 0.00023,
+          "guess_X_before": 0.2032,
+          "guess_X_after": 0.2082,
+          "attack_leak_bits": 0.0354
+        },
+        {
+          "period": 8,
+          "shannon_bits": 3.8628,
+          "shannon_plugin_bits": 3.8624,
+          "distinct_sequences": 250,
+          "bound_bits": 8,
+          "bias_bound_bits": 0.00045,
+          "guess_X_before": 0.1873,
+          "guess_X_after": 0.1949,
+          "attack_leak_bits": 0.0573
+        },
+        {
+          "period": 9,
+          "shannon_bits": 4.244,
+          "shannon_plugin_bits": 4.2432,
+          "distinct_sequences": 474,
+          "bound_bits": 9,
+          "bias_bound_bits": 0.00085,
+          "guess_X_before": 0.1739,
+          "guess_X_after": 0.1846,
+          "attack_leak_bits": 0.0863
+        },
+        {
+          "period": 10,
+          "shannon_bits": 4.6216,
+          "shannon_plugin_bits": 4.6201,
+          "distinct_sequences": 868,
+          "bound_bits": 10,
+          "bias_bound_bits": 0.00156,
+          "guess_X_before": 0.1621,
+          "guess_X_after": 0.1754,
+          "attack_leak_bits": 0.1143
+        },
+        {
+          "period": 11,
+          "shannon_bits": 4.9927,
+          "shannon_plugin_bits": 4.99,
+          "distinct_sequences": 1497,
+          "bound_bits": 11,
+          "bias_bound_bits": 0.0027,
+          "guess_X_before": 0.152,
+          "guess_X_after": 0.1687,
+          "attack_leak_bits": 0.1499
+        },
+        {
+          "period": 12,
+          "shannon_bits": 5.3615,
+          "shannon_plugin_bits": 5.3571,
+          "distinct_sequences": 2427,
+          "bound_bits": 12,
+          "bias_bound_bits": 0.00437,
+          "guess_X_before": 0.1487,
+          "guess_X_after": 0.1648,
+          "attack_leak_bits": 0.1483
+        }
+      ]
+    },
+    {
+      "policy": "threshold:40:",
+      "epsilon": 0.05,
+      "rho": 0.1,
+      "series": [
+        {
+          "period": 1,
+          "shannon_bits": 0.9663,
+          "shannon_plugin_bits": 0.9663,
+          "distinct_sequences": 2,
+          "bound_bits": 1,
+          "bias_bound_bits": 0.0,
+          "guess_X_before": 0.3683,
+          "guess_X_after": 0.3705,
+          "attack_leak_bits": 0.0085
+        },
+        {
+          "period": 2,
+          "shannon_bits": 1.5811,
+          "shannon_plugin_bits": 1.5811,
+          "distinct_sequences": 4,
+          "bound_bits": 2,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.2922,
+          "guess_X_after": 0.2951,
+          "attack_leak_bits": 0.0139
+        },
+        {
+          "period": 3,
+          "shannon_bits": 2.1614,
+          "shannon_plugin_bits": 2.1614,
+          "distinct_sequences": 8,
+          "bound_bits": 3,
+          "bias_bound_bits": 1e-05,
+          "guess_X_before": 0.2386,
+          "guess_X_after": 0.2402,
+          "attack_leak_bits": 0.0094
+        },
+        {
+          "period": 4,
+          "shannon_bits": 2.7206,
+          "shannon_plugin_bits": 2.7206,
+          "distinct_sequences": 16,
+          "bound_bits": 4,
+          "bias_bound_bits": 3e-05,
+          "guess_X_before": 0.1995,
+          "guess_X_after": 0.2039,
+          "attack_leak_bits": 0.0314
+        },
+        {
+          "period": 5,
+          "shannon_bits": 3.2647,
+          "shannon_plugin_bits": 3.2647,
+          "distinct_sequences": 32,
+          "bound_bits": 5,
+          "bias_bound_bits": 6e-05,
+          "guess_X_before": 0.1702,
+          "guess_X_after": 0.1797,
+          "attack_leak_bits": 0.0787
+        },
+        {
+          "period": 6,
+          "shannon_bits": 3.7942,
+          "shannon_plugin_bits": 3.7941,
+          "distinct_sequences": 64,
+          "bound_bits": 6,
+          "bias_bound_bits": 0.00011,
+          "guess_X_before": 0.149,
+          "guess_X_after": 0.1614,
+          "attack_leak_bits": 0.1156
+        },
+        {
+          "period": 7,
+          "shannon_bits": 4.3151,
+          "shannon_plugin_bits": 4.3149,
+          "distinct_sequences": 128,
+          "bound_bits": 7,
+          "bias_bound_bits": 0.00023,
+          "guess_X_before": 0.1461,
+          "guess_X_after": 0.1517,
+          "attack_leak_bits": 0.0548
+        },
+        {
+          "period": 8,
+          "shannon_bits": 4.829,
+          "shannon_plugin_bits": 4.8285,
+          "distinct_sequences": 256,
+          "bound_bits": 8,
+          "bias_bound_bits": 0.00046,
+          "guess_X_before": 0.1443,
+          "guess_X_after": 0.1481,
+          "attack_leak_bits": 0.037
+        },
+        {
+          "period": 9,
+          "shannon_bits": 5.3354,
+          "shannon_plugin_bits": 5.3345,
+          "distinct_sequences": 510,
+          "bound_bits": 9,
+          "bias_bound_bits": 0.00092,
+          "guess_X_before": 0.1423,
+          "guess_X_after": 0.1447,
+          "attack_leak_bits": 0.0246
+        },
+        {
+          "period": 10,
+          "shannon_bits": 5.8381,
+          "shannon_plugin_bits": 5.8363,
+          "distinct_sequences": 1006,
+          "bound_bits": 10,
+          "bias_bound_bits": 0.00181,
+          "guess_X_before": 0.1407,
+          "guess_X_after": 0.1435,
+          "attack_leak_bits": 0.0285
+        },
+        {
+          "period": 11,
+          "shannon_bits": 6.3363,
+          "shannon_plugin_bits": 6.3329,
+          "distinct_sequences": 1911,
+          "bound_bits": 11,
+          "bias_bound_bits": 0.00344,
+          "guess_X_before": 0.1396,
+          "guess_X_after": 0.1436,
+          "attack_leak_bits": 0.041
+        },
+        {
+          "period": 12,
+          "shannon_bits": 6.8328,
+          "shannon_plugin_bits": 6.8266,
+          "distinct_sequences": 3413,
+          "bound_bits": 12,
+          "bias_bound_bits": 0.00615,
+          "guess_X_before": 0.1375,
+          "guess_X_after": 0.1443,
+          "attack_leak_bits": 0.0698
+        }
+      ]
+    }
+  ]
+}

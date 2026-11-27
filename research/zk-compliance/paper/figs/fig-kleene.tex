@@ -1,0 +1,40 @@
+% Figure 7: why the third verdict is load-bearing when the verifier cannot see the evidence.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,
+  node/.style={draw, rounded corners=2pt, inner sep=3pt, minimum height=6mm, align=center},
+  op/.style={draw, circle, inner sep=1.5pt, font=\scriptsize},
+  arr/.style={-latex}]
+
+% left: the information ordering
+\begin{scope}[shift={(0,0)}]
+\node[node] (unk) at (1.2,0) {\textsc{unknown}};
+\node[node] (t) at (0,1.3) {\textsc{true}};
+\node[node] (f) at (2.4,1.3) {\textsc{false}};
+\draw[arr] (unk) -- (t);
+\draw[arr] (unk) -- (f);
+\node[font=\scriptsize, align=center] at (1.2,-0.75) {information ordering $\sqsubseteq$:\\ a verdict may only be \emph{refined}};
+\end{scope}
+
+% right: a condition tree on a silent configuration
+\begin{scope}[shift={(6.2,-0.2)}]
+\node[op] (and) at (1.6,1.6) {$\wedge$};
+\node[node] (l1) at (0,0.5) {\scriptsize\texttt{telnet\_enabled}\\[-2pt]\scriptsize is\_false: \textsc{true}};
+\node[node] (l2) at (3.2,0.5) {\scriptsize\texttt{vty\_transport\_input}\\[-2pt]\scriptsize $\subseteq\{$ssh$\}$: \textsc{unknown}};
+\draw[arr] (l1) -- (and);
+\draw[arr] (l2) -- (and);
+\node[node, draw=black, thick] (out) at (1.6,2.7) {control verdict: NEEDS\_REVIEW};
+\draw[arr] (and) -- (out);
+\node[font=\scriptsize, align=center] at (1.6,-0.6) {no \texttt{line vty} block in the file:\\the second leaf has no evidence either way};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Absence is not compliance. Leaves evaluate over observations, not over values: a field the
+configuration never mentions yields \textsc{unknown} unless the vendor's semantics make the silence
+conclusive. Kleene's strong connectives are monotone in $\sqsubseteq$ (Lemma~\ref{lem:mono}), so one
+unknown conjunct blocks a definite answer and the control is reported as needing review rather than
+as a pass. In a conventional scanner this is a usability preference; here it is a security property,
+because the verifier cannot inspect the evidence and notice that a control was never really checked.
+On the Stanford corpus three of thirteen IOS controls are in exactly this state.}
+\label{fig:kleene}
+\end{figure}

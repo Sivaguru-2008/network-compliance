@@ -1,0 +1,13 @@
+{
+  "num_configs": 26,
+  "baseline_controls": 13,
+  "expanded_controls": 35,
+  "total_verdicts_base": 338,
+  "total_verdicts_exp": 910,
+  "verdict_distribution_exp": {
+    "PASS": 150,
+    "FAIL": 434,
+    "NEEDS_REVIEW": 326
+  },
+  "relative_control_expansion": "+169.2%"
+}

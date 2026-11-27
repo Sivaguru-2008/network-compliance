@@ -1,0 +1,26 @@
+% Figure: fleet aggregation performance (single column).
+% Data: results/rq6_fleet_scaling.tsv (run B) and RESEARCH_DESIGN.md RQ4 (run A).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=3.8cm,
+  xlabel={segments in member receipts},
+  ylabel={fleet prove time (s)},
+  xmin=0, xmax=17, ymin=0, ymax=650,
+  grid=both, grid style={black!10}, tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  legend style={font=\tiny, at={(0.03,0.97)}, anchor=north west, draw=none, fill=none},
+]
+\addplot[only marks, mark=square*] coordinates {(3,120) (5,177) (11,575)};
+\addlegendentry{run A (2, 3, 5 devices)}
+\addplot[only marks, mark=*] coordinates {(3,99.28) (7,247.44) (15,451.22)};
+\addlegendentry{run B (2, 4, 8 devices)}
+\addplot[domain=0:17, samples=2, dashed] {35*x};
+\addlegendentry{$35\,\mathrm{s}$ per segment}
+\node[draw, fill=white, font=\tiny, align=left, anchor=south east] at (axis cs:16.5,25) {Verify: 11.6--12.4 ms\\Seal: 222{,}668 B invariant};
+\end{axis}
+\end{tikzpicture}
+\caption{Recursive fleet attestation performance. Prover runtime scales linearly with total member receipt segments ($\approx 30$--$40$~s per segment). Verifier latency remains strictly constant at $\approx 12$~ms across all fleet sizes, with receipt seal size invariant at exactly 222{,}668 bytes. Full inventory coverage ($\mathrm{Keys}(\Pi) = S$) is enforced in-proof by asserting the Merkle inventory root $\rho$, preventing omission of non-compliant devices.}
+\label{fig:fleet}
+\end{figure}

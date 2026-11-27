@@ -1,0 +1,12 @@
+class	applicable	detected	missed	false_pass	mean_collateral
+aaa	16	16	0	0	0.00
+banner	16	16	0	0	0.00
+credentials	16	16	0	0	0.00
+logging	16	16	0	0	0.00
+mgmt-http	32	32	0	0	0.00
+ntp	16	16	0	0	0.00
+password-policy	16	16	0	0	0.00
+snmp-default	16	16	0	0	0.00
+snmp-write	16	16	0	0	0.00
+ssh-version	32	32	0	0	0.00
+TOTAL	192	192	0	0	0.00

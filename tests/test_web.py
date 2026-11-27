@@ -416,3 +416,65 @@ def test_existing_endpoints_still_work_after_jobs_added(client):
     assert client.get(f"/api/inventory/{job_id}").status_code == 200
     assert client.get(f"/api/device/{job_id}/0").status_code == 200
     assert client.get(f"/api/device/{job_id}/0/pdf").status_code == 200
+
+
+def test_native_xml_and_json_uploads_accepted(client):
+    paloalto_xml = b"""<config version="10.1.0">
+  <devices>
+    <entry name="localhost.localdomain">
+      <deviceconfig>
+        <system>
+          <hostname>PA-5220-DC1</hostname>
+          <service>
+            <disable-telnet>yes</disable-telnet>
+            <disable-http>yes</disable-http>
+          </service>
+        </system>
+      </deviceconfig>
+    </entry>
+  </devices>
+</config>"""
+
+    aws_json = b"""{
+  "SecurityGroups": [
+    {
+      "GroupName": "prod-dmz-web-sg",
+      "GroupId": "sg-0123456789abcdef0",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "IpRanges": [{"CidrIp": "0.0.0.0/0"}]
+        }
+      ]
+    }
+  ]
+}"""
+
+    resp = _upload(
+        client,
+        [
+            ("paloalto.xml", paloalto_xml),
+            ("aws_sg.json", aws_json),
+        ],
+    )
+    assert resp.status_code == 200
+    inv = resp.json()["inventory"]
+    assert inv["counts"]["total"] == 2
+    assert inv["counts"]["audited"] == 2
+
+    vendors = [d["identity"]["vendor"] for d in inv["devices"]]
+    assert "paloalto_panos" in vendors
+    assert "aws_security_group" in vendors
+
+
+def test_unsupported_extensions_rejected(client):
+    resp = _upload(client, [("payload.exe", b"binary content")])
+    assert resp.status_code == 413
+    assert "Unsupported file type" in resp.json()["detail"]
+
+    resp2 = _upload(client, [("script.sh", b"#!/bin/sh")])
+    assert resp2.status_code == 413
+    assert "Unsupported file type" in resp2.json()["detail"]
+

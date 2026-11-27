@@ -1,0 +1,3 @@
+pack	rules	configs	verdicts	agreement	bbrb_cycles	yoza_cycles
+CIS (IOS)	13	827	10751	100%	499386	3112694
+STIG-style (IOS)	14	827	11578	100%	496097	3109392

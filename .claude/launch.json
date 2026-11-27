@@ -4,8 +4,9 @@
     {
       "name": "netaudit-dashboard",
       "runtimeExecutable": "D:\\sih\\.venv\\Scripts\\python.exe",
-      "runtimeArgs": ["-m", "uvicorn", "auditor.web.app:app", "--port", "8000", "--reload"],
-      "port": 8000
+      "runtimeArgs": ["-m", "uvicorn", "auditor.web.app:app", "--reload"],
+      "port": 8000,
+      "autoPort": true
     }
   ]
 }

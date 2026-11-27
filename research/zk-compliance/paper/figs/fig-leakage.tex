@@ -1,0 +1,40 @@
+% Figure 4: Shannon leakage per policy, across every prior we can construct.
+% Data: results/rq3_leakage.md (DP) and results/rq3_leakage_priors.md (exact enumeration).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=5.2cm,
+  ybar, bar width=5pt,
+  ymin=0, ymax=22, ylabel={Shannon leakage (bits)},
+  symbolic x coords={empirical, {template 0.02}, {template 0.05}, {template 0.10}, independent, {template 0.25}, uniform},
+  xtick=data, x tick label style={font=\scriptsize, rotate=25, anchor=east},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.5,-0.32)}, anchor=north, legend columns=4, draw=none},
+  grid=major, grid style={black!10},
+  nodes near coords={}, enlarge x limits=0.08,
+]
+\addplot+[fill=black!65, draw=black!65] coordinates {
+  (empirical,2.777) ({template 0.02},5.599) ({template 0.05},7.753) ({template 0.10},10.555)
+  (independent,10.635) ({template 0.25},16.082) (uniform,20.605)};
+\addlegendentry{\textsc{full} (today's report)}
+\addplot+[fill=black!30, draw=black!30] coordinates {
+  (empirical,2.561) ({template 0.02},4.001) ({template 0.05},4.389) ({template 0.10},4.702)
+  (independent,4.302) ({template 0.25},5.091) (uniform,5.392)};
+\addlegendentry{\textsc{counts}}
+\addplot+[fill=black!5, draw=black!60] coordinates {
+  (empirical,0.0) ({template 0.02},0.0) ({template 0.05},0.0) ({template 0.10},0.0)
+  (independent,0.0) ({template 0.25},0.001) (uniform,0.001)};
+\addlegendentry{\textsc{threshold}}
+\addplot[sharp plot, dashed, thick, domain=1:7] coordinates {(empirical,1) (uniform,1)};
+\addlegendentry{bound for \textsc{threshold}, any prior}
+\end{axis}
+\end{tikzpicture}
+\caption{What each disclosure policy reveals about the verdict vector, ordered by prior entropy. The
+priors run from the empirical distribution over 37 configurations (16 Stanford campus backbone configurations and 21 network fixtures) to the uniform one, with
+a correlated template family (flip probability $\varepsilon$) in between. \textsc{full}---which is
+what an operator emails today---discloses the entire verdict vector by construction. The dashed line
+is not a measurement but a theorem: the threshold channel is deterministic with two outputs, so its
+min-entropy leakage cannot exceed one bit under any prior at all.}
+\label{fig:leakage}
+\end{figure}

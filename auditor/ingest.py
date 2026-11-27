@@ -53,7 +53,19 @@ from .rules import RuleLoadError
 #: Extensions a directory scan treats as configurations. A path named explicitly
 #: on the command line bypasses this: naming a file is a statement that it is one.
 CONFIG_SUFFIXES = frozenset(
-    {".conf", ".cfg", ".config", ".txt", ".text", ".ios", ".junos", ".fortios", ".rsc"}
+    {
+        ".conf",
+        ".cfg",
+        ".config",
+        ".txt",
+        ".text",
+        ".ios",
+        ".junos",
+        ".fortios",
+        ".rsc",
+        ".xml",
+        ".json",
+    }
 )
 
 #: Directory scans recurse. A fleet export is usually foldered by site or by

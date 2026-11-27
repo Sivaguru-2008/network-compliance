@@ -1,0 +1,84 @@
+{
+ "cargo_tests_passed": 45,
+ "cargo_tests_failed": 0,
+ "difftest_100_percent": true,
+ "difftest": {
+  "cis_ios": {
+   "configs": 827,
+   "configs_all_agree": 827,
+   "errors_agree": 0,
+   "errors_disagree": 0,
+   "fields": 13232,
+   "fields_agree": 13232,
+   "line_diffs": 0,
+   "verdicts": 10751,
+   "verdicts_agree": 10751
+  },
+  "cis_ios_fuzz": {
+   "configs": 2000,
+   "configs_all_agree": 1791,
+   "errors_agree": 209,
+   "errors_disagree": 0,
+   "fields": 28656,
+   "fields_agree": 28656,
+   "line_diffs": 0,
+   "verdicts": 23283,
+   "verdicts_agree": 23283
+  },
+  "cis_ios_mutants": {
+   "configs": 192,
+   "configs_all_agree": 192,
+   "errors_agree": 0,
+   "errors_disagree": 0,
+   "fields": 3072,
+   "fields_agree": 3072,
+   "line_diffs": 0,
+   "verdicts": 2496,
+   "verdicts_agree": 2496
+  },
+  "cis_junos": {
+   "configs": 396,
+   "configs_all_agree": 353,
+   "errors_agree": 43,
+   "errors_disagree": 0,
+   "fields": 5648,
+   "fields_agree": 5648,
+   "line_diffs": 0,
+   "verdicts": 4589,
+   "verdicts_agree": 4589
+  },
+  "cis_junos_fuzz": {
+   "configs": 2000,
+   "configs_all_agree": 1969,
+   "errors_agree": 31,
+   "errors_disagree": 0,
+   "fields": 31504,
+   "fields_agree": 31504,
+   "line_diffs": 0,
+   "verdicts": 25597,
+   "verdicts_agree": 25597
+  },
+  "cis_junos_mutants": {
+   "configs": 133,
+   "configs_all_agree": 133,
+   "errors_agree": 0,
+   "errors_disagree": 0,
+   "fields": 2128,
+   "fields_agree": 2128,
+   "line_diffs": 0,
+   "verdicts": 1729,
+   "verdicts_agree": 1729
+  },
+  "stig_ios": {
+   "configs": 827,
+   "configs_all_agree": 827,
+   "errors_agree": 0,
+   "errors_disagree": 0,
+   "fields": 12405,
+   "fields_agree": 12405,
+   "line_diffs": 0,
+   "verdicts": 11578,
+   "verdicts_agree": 11578
+  }
+ }
+}

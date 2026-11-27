@@ -1,0 +1,1138 @@
+{
+  "unseen_cisco_ios.conf": {
+    "file": "unseen_cisco_ios.conf",
+    "size_bytes": 1827,
+    "upload_success": true,
+    "job_id": "26df3bfb75c249798586d10c6b04585b",
+    "device_id": null,
+    "ui_hostname": "EDGE-RTR-01",
+    "ui_vendor": "cisco_ios",
+    "ui_version": "15.6",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "12",
+      "FAIL": "1",
+      "NEEDS REVIEW": "0"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      },
+      {
+        "title": "Do not configure read-write SNMP communities",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "cisco_ios",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_juniper_junos.conf": {
+    "file": "unseen_juniper_junos.conf",
+    "size_bytes": 1035,
+    "upload_success": true,
+    "job_id": "234173a16845456fa0b416a4e8e2da75",
+    "device_id": null,
+    "ui_hostname": "CR-MX480-NYC",
+    "ui_vendor": "juniper_junos",
+    "ui_version": "21.4R3.15",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "9",
+      "FAIL": "3",
+      "NEEDS REVIEW": "1"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "NEEDS REVIEW",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "juniper_junos",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_fortios.conf": {
+    "file": "unseen_fortios.conf",
+    "size_bytes": 1156,
+    "upload_success": true,
+    "job_id": "0cb32be12e32459b86a56866cd5c954f",
+    "device_id": null,
+    "ui_hostname": "FGT100F-HQ-FW",
+    "ui_vendor": "fortinet_fortios",
+    "ui_version": "7.2.5",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "8",
+      "FAIL": "3",
+      "NEEDS REVIEW": "2"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce SSH protocol version 2",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Configure at least one NTP server",
+        "verdict": "NEEDS REVIEW",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "fortinet_fortios",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_arista_eos.conf": {
+    "file": "unseen_arista_eos.conf",
+    "size_bytes": 1013,
+    "upload_success": true,
+    "job_id": "5de90bcc510c48dfbdaa8ea7862cce88",
+    "device_id": null,
+    "ui_hostname": "leaf1-spine-fabric",
+    "ui_vendor": "arista_eos",
+    "ui_version": "4.28.2F",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "8",
+      "FAIL": "3",
+      "NEEDS REVIEW": "2"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce SSH protocol version 2",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "arista_eos",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_paloalto_panos.xml": {
+    "file": "unseen_paloalto_panos.xml",
+    "size_bytes": 2036,
+    "upload_success": true,
+    "job_id": "822f00e398434c5e92b6b4dff60e4f9f",
+    "device_id": null,
+    "ui_hostname": "PA-5220-DC1",
+    "ui_vendor": "paloalto_panos",
+    "ui_version": "\u2014",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "5",
+      "FAIL": "3",
+      "NEEDS REVIEW": "5"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Configure a logging destination",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "paloalto_panos",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_mikrotik_ros.rsc": {
+    "file": "unseen_mikrotik_ros.rsc",
+    "size_bytes": 1012,
+    "upload_success": true,
+    "job_id": "bc75a27955184475a7684868d6e282ce",
+    "device_id": null,
+    "ui_hostname": "MikroTik-CCR2004",
+    "ui_vendor": "mikrotik_routeros",
+    "ui_version": "7.12.1",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "8",
+      "FAIL": "3",
+      "NEEDS REVIEW": "2"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "NEEDS REVIEW",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "mikrotik_routeros",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_aws_sg.json": {
+    "file": "unseen_aws_sg.json",
+    "size_bytes": 1819,
+    "upload_success": true,
+    "job_id": "f35009aae9634a948ace7ea022845062",
+    "device_id": null,
+    "ui_hostname": "prod-dmz-web-sg",
+    "ui_vendor": "aws_security_group",
+    "ui_version": "\u2014",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "4",
+      "FAIL": "1",
+      "NEEDS REVIEW": "8"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Configure a logging destination",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Do not configure read-write SNMP communities",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Unset default SNMP community names",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "aws_security_group",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_checkpoint_gaia.conf": {
+    "file": "unseen_checkpoint_gaia.conf",
+    "size_bytes": 560,
+    "upload_success": true,
+    "job_id": "c2a58a1629854b73b7cffc2f3bed7014",
+    "device_id": null,
+    "ui_hostname": "CP-Gateway-Cluster01",
+    "ui_vendor": "checkpoint_gaia",
+    "ui_version": "\u2014",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "9",
+      "FAIL": "2",
+      "NEEDS REVIEW": "2"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Configure at least one NTP server",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "checkpoint_gaia",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_cisco_variation.conf": {
+    "file": "unseen_cisco_variation.conf",
+    "size_bytes": 1832,
+    "upload_success": true,
+    "job_id": "9b2a3e97ca0c456f88fe939f13d67760",
+    "device_id": null,
+    "ui_hostname": "EDGE-RTR-01",
+    "ui_vendor": "cisco_ios",
+    "ui_version": "15.6",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "12",
+      "FAIL": "1",
+      "NEEDS REVIEW": "0"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      },
+      {
+        "title": "Do not configure read-write SNMP communities",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "cisco_ios",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_junos_variation.conf": {
+    "file": "unseen_junos_variation.conf",
+    "size_bytes": 1427,
+    "upload_success": true,
+    "job_id": "d56c5e7bf692404eb7a6404f7c509dee",
+    "device_id": null,
+    "ui_hostname": "CR-MX480-NYC",
+    "ui_vendor": "juniper_junos",
+    "ui_version": "21.4R3.15",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "9",
+      "FAIL": "3",
+      "NEEDS REVIEW": "1"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Set VTY session idle timeout",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "NEEDS REVIEW",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "PASS",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": false
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "juniper_junos",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_fortios_variation.conf": {
+    "file": "unseen_fortios_variation.conf",
+    "size_bytes": 1119,
+    "upload_success": true,
+    "job_id": "990c8d97d2424ff8baa272881a451876",
+    "device_id": null,
+    "ui_hostname": "FGT100F-HQ-FW",
+    "ui_vendor": "fortinet_fortios",
+    "ui_version": "\u2014",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "8",
+      "FAIL": "3",
+      "NEEDS REVIEW": "2"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce SSH protocol version 2",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Configure at least one NTP server",
+        "verdict": "NEEDS REVIEW",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "fortinet_fortios",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_neg_a_random.txt": {
+    "file": "unseen_neg_a_random.txt",
+    "size_bytes": 260,
+    "upload_success": true,
+    "job_id": "3d04fb442bde479cbfb5821a2fbf6b29",
+    "device_id": null,
+    "ui_hostname": "unseen_neg_a_random.txt",
+    "ui_vendor": "unknown",
+    "ui_version": "\u2014",
+    "ui_status": "parse error\nThe hybrid parser needs a deterministic parse\u2026",
+    "ui_counts": {
+      "CONTROLS": "0",
+      "PASS": "0",
+      "FAIL": "0",
+      "NEEDS REVIEW": "0"
+    },
+    "ui_findings_count": 0,
+    "ui_findings_sample": [],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": false,
+    "ui_evidence_present": false,
+    "backend_comparison": {
+      "backend_status": "parse_error",
+      "backend_vendor": "unknown",
+      "backend_findings_count": 0
+    },
+    "correctness": false,
+    "defects": [
+      "Status mismatch: UI=parse error\nThe hybrid parser needs a deterministic parse\u2026 vs Backend=parse_error"
+    ]
+  },
+  "unseen_neg_b_empty.conf": {
+    "file": "unseen_neg_b_empty.conf",
+    "size_bytes": 0,
+    "upload_success": true,
+    "job_id": "e84f07629ebd41239978a6349c2a1a36",
+    "device_id": null,
+    "ui_hostname": "unseen_neg_b_empty.conf",
+    "ui_vendor": "unknown",
+    "ui_version": "\u2014",
+    "ui_status": "parse error\nConfiguration file is empty.",
+    "ui_counts": {
+      "CONTROLS": "0",
+      "PASS": "0",
+      "FAIL": "0",
+      "NEEDS REVIEW": "0"
+    },
+    "ui_findings_count": 0,
+    "ui_findings_sample": [],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": false,
+    "ui_evidence_present": false,
+    "backend_comparison": {
+      "backend_status": "parse_error",
+      "backend_vendor": "unknown",
+      "backend_findings_count": 0
+    },
+    "correctness": false,
+    "defects": [
+      "Status mismatch: UI=parse error\nConfiguration file is empty. vs Backend=parse_error"
+    ]
+  },
+  "unseen_neg_c_truncated.conf": {
+    "file": "unseen_neg_c_truncated.conf",
+    "size_bytes": 99,
+    "upload_success": true,
+    "job_id": "750deb2a0a6b447b96bec8570252061b",
+    "device_id": null,
+    "ui_hostname": "INCOMPLETE-ROUTER",
+    "ui_vendor": "cisco_ios",
+    "ui_version": "15.2",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "2",
+      "FAIL": "7",
+      "NEEDS REVIEW": "4"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Configure a logging destination",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "cisco_ios",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "unseen_neg_d_malformed.xml": {
+    "file": "unseen_neg_d_malformed.xml",
+    "size_bytes": 173,
+    "upload_success": true,
+    "job_id": "7923b9cd0da64a038c2f5880e17a13f6",
+    "device_id": null,
+    "ui_hostname": "unseen_neg_d_malformed.xml",
+    "ui_vendor": "unknown",
+    "ui_version": "\u2014",
+    "ui_status": "parse error\nMalformed XML configuration: mismatched tag: \u2026",
+    "ui_counts": {
+      "CONTROLS": "0",
+      "PASS": "0",
+      "FAIL": "0",
+      "NEEDS REVIEW": "0"
+    },
+    "ui_findings_count": 0,
+    "ui_findings_sample": [],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": false,
+    "ui_evidence_present": false,
+    "backend_comparison": {
+      "backend_status": "parse_error",
+      "backend_vendor": "unknown",
+      "backend_findings_count": 0
+    },
+    "correctness": false,
+    "defects": [
+      "Status mismatch: UI=parse error\nMalformed XML configuration: mismatched tag: \u2026 vs Backend=parse_error"
+    ]
+  },
+  "unseen_neg_e_unknown_cmd.conf": {
+    "file": "unseen_neg_e_unknown_cmd.conf",
+    "size_bytes": 279,
+    "upload_success": true,
+    "job_id": "37b0db21b108412d8a393e2d4c39381f",
+    "device_id": null,
+    "ui_hostname": "FUTURE-QUANTUM-NODE",
+    "ui_vendor": "unknown",
+    "ui_version": "\u2014",
+    "ui_status": "parse error\nThe hybrid parser needs a deterministic parse\u2026",
+    "ui_counts": {
+      "CONTROLS": "0",
+      "PASS": "0",
+      "FAIL": "0",
+      "NEEDS REVIEW": "0"
+    },
+    "ui_findings_count": 0,
+    "ui_findings_sample": [],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": false,
+    "ui_evidence_present": false,
+    "backend_comparison": {
+      "backend_status": "parse_error",
+      "backend_vendor": "unknown",
+      "backend_findings_count": 0
+    },
+    "correctness": false,
+    "defects": [
+      "Status mismatch: UI=parse error\nThe hybrid parser needs a deterministic parse\u2026 vs Backend=parse_error",
+      "Vendor mismatch: expected cisco_ios, got unknown"
+    ]
+  },
+  "unseen_neg_f_missing_hdr.conf": {
+    "file": "unseen_neg_f_missing_hdr.conf",
+    "size_bytes": 108,
+    "upload_success": true,
+    "job_id": "800643bfb36e48f589485be6e3c6335b",
+    "device_id": null,
+    "ui_hostname": "unseen_neg_f_missing_hdr.conf",
+    "ui_vendor": "unknown",
+    "ui_version": "\u2014",
+    "ui_status": "parse error\nThe hybrid parser needs a deterministic parse\u2026",
+    "ui_counts": {
+      "CONTROLS": "0",
+      "PASS": "0",
+      "FAIL": "0",
+      "NEEDS REVIEW": "0"
+    },
+    "ui_findings_count": 0,
+    "ui_findings_sample": [],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": false,
+    "ui_evidence_present": false,
+    "backend_comparison": {
+      "backend_status": "parse_error",
+      "backend_vendor": "unknown",
+      "backend_findings_count": 0
+    },
+    "correctness": false,
+    "defects": [
+      "Status mismatch: UI=parse error\nThe hybrid parser needs a deterministic parse\u2026 vs Backend=parse_error"
+    ]
+  },
+  "unseen_sophos_xgs.xml": {
+    "file": "unseen_sophos_xgs.xml",
+    "size_bytes": 719,
+    "upload_success": true,
+    "job_id": "0d63449c98584e6281323b0871c74a5b",
+    "device_id": null,
+    "ui_hostname": "unseen_sophos_xgs.xml",
+    "ui_vendor": "sophos_sfos",
+    "ui_version": "SFOS 19.5.1 MR-1-Build278",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "0",
+      "FAIL": "0",
+      "NEEDS REVIEW": "13"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Restrict VTY transport to secure protocols only",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Unset default SNMP community names",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Do not configure read-write SNMP communities",
+        "verdict": "NEEDS REVIEW",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "sophos_sfos",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  },
+  "prod_as1border1.cfg": {
+    "file": "prod_as1border1.cfg",
+    "size_bytes": 3706,
+    "upload_success": true,
+    "job_id": "9392ce8629ef4c9ca5d62dbf099ee2ab",
+    "device_id": null,
+    "ui_hostname": "as1border1",
+    "ui_vendor": "cisco_ios",
+    "ui_version": "15.2",
+    "ui_status": "audited",
+    "ui_counts": {
+      "CONTROLS": "13",
+      "PASS": "3",
+      "FAIL": "7",
+      "NEEDS REVIEW": "3"
+    },
+    "ui_findings_count": 13,
+    "ui_findings_sample": [
+      {
+        "title": "Restrict management access by source IP",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Store privileged credential as hash and encrypt passwords",
+        "verdict": "FAIL",
+        "severity": "HIGH",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enforce minimum password length",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Enable AAA Authentication",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      },
+      {
+        "title": "Configure a logging destination",
+        "verdict": "FAIL",
+        "severity": "MEDIUM",
+        "provenance": "DETERMINISTIC",
+        "has_evidence": true,
+        "has_remediation": true
+      }
+    ],
+    "ui_risk_rendered": false,
+    "ui_remediation_present": true,
+    "ui_evidence_present": true,
+    "backend_comparison": {
+      "backend_status": "audited",
+      "backend_vendor": "cisco_ios",
+      "backend_findings_count": 13
+    },
+    "correctness": true,
+    "defects": []
+  }
+}

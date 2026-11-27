@@ -1,0 +1,29 @@
+{
+  "classes": {
+    "mutant": {
+      "configs": 133,
+      "configs_all_agree": 133,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 2128,
+      "fields_agree": 2128,
+      "line_diffs": 0,
+      "verdicts": 1729,
+      "verdicts_agree": 1729
+    }
+  },
+  "reference": "reference_mutants_juniper_junos.jsonl",
+  "rulepack": "rulepack_cis_juniper_junos.json",
+  "rules": 13,
+  "total": {
+    "configs": 133,
+    "configs_all_agree": 133,
+    "errors_agree": 0,
+    "errors_disagree": 0,
+    "fields": 2128,
+    "fields_agree": 2128,
+    "line_diffs": 0,
+    "verdicts": 1729,
+    "verdicts_agree": 1729
+  }
+}

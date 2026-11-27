@@ -42,6 +42,44 @@ def test_versa_detection():
     juniper_text = "system {\n    host-name junos-fw;\n}\n"
     assert parser.detect(juniper_text) == 0.0
 
+    juniper_flat = """set version 21.4R3.15
+set system host-name CR-MX480-NYC
+set system root-authentication encrypted-password "$6$saltstring$9s8d7f"
+set system login message "AUTHORIZED ACCESS ONLY"
+set system services ssh protocol-version v2
+set system syslog host 172.16.1.100 any notice
+set interfaces ge-0/0/0 unit 0 family inet address 192.0.2.1/30
+"""
+    assert parser.detect(juniper_flat) == 0.0
+
+    # Unseen flat Versa config without the word versa
+    unseen_versa_flat = """set system host-name branch-router-01
+set system services access-list ssh allow [ 10.0.0.0/8 ]
+set system syslog server 192.168.1.10 selector 1 facility-list [ auth ] level alert
+set system password-policy minimum-length 12
+set system authentication-order [ tacplus local ]
+"""
+    assert parser.detect(unseen_versa_flat) == 1.0
+
+    # Unseen hierarchical Versa config
+    unseen_versa_hier = """/* VersaOS 21.2 */
+system {
+    host-name branch-router-01
+    password-policy {
+        minimum-length 12;
+    }
+    services {
+        ssh {
+            enable;
+        }
+        telnet {
+            disable;
+        }
+    }
+}
+"""
+    assert parser.detect(unseen_versa_hier) == 1.0
+
 
 def test_compliant_parser_normalization():
     """Verify the compliant config is parsed correctly into baseline model."""

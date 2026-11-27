@@ -1,0 +1,938 @@
+{
+  "reconciliation": {
+    "total_acquired": 304,
+    "unique_hashes": 283,
+    "duplicate_collisions": 23,
+    "network_configs": 149,
+    "non_config_artifacts": 155,
+    "duplicate_details": [
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "5ec4d048cc246bd769ce4dbfc3e8b946d503b54c9c63e9c270e4d0fcc9797342",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_basic_providers.tf",
+        "collided_with": [
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_providers.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_providers.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_providers.tf"
+        ]
+      },
+      {
+        "hash": "1d2312035546ff063e3afe63b94752bfd6c2fc6cc3e617af9aa51121d7b19397",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_basic_variables.tf",
+        "collided_with": [
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_variables.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_variables.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_variables.tf"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "5ec4d048cc246bd769ce4dbfc3e8b946d503b54c9c63e9c270e4d0fcc9797342",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_providers.tf",
+        "collided_with": [
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_providers.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_providers.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_providers.tf"
+        ]
+      },
+      {
+        "hash": "1d2312035546ff063e3afe63b94752bfd6c2fc6cc3e617af9aa51121d7b19397",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_variables.tf",
+        "collided_with": [
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_variables.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_variables.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_variables.tf"
+        ]
+      },
+      {
+        "hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_transit_gateway_outputs.tf",
+        "collided_with": [
+          "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_transit_gateway_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_outputs.tf"
+        ]
+      },
+      {
+        "hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_outputs.tf",
+        "collided_with": [
+          "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_transit_gateway_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_outputs.tf"
+        ]
+      },
+      {
+        "hash": "4f49f9bfdd9467c4057ed1be9d852dfc9db9900fcb39bf244955cf7839c4ea2b",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_providers.tf",
+        "collided_with": [
+          "dataset\\public_reference\\aws\\aws_vpc_examples_transit_gateway_providers.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_providers.tf"
+        ]
+      },
+      {
+        "hash": "9a51931753f5fe932d2e7f67475c42b767b3bfc0c81185410ca51265fc7ccf61",
+        "acquired_file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_providers.tf",
+        "collided_with": [
+          "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_providers.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_providers.tf"
+        ]
+      },
+      {
+        "hash": "06581ce5053103c80132bf7d61d9bec56f5f5810f4fab0b2c7e52cf78d23acdc",
+        "acquired_file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp5_display_arp_all.txt",
+        "collided_with": [
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_arp_table_vrp5_display_arp_all.txt",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp5_display_arp_all.txt"
+        ]
+      },
+      {
+        "hash": "d2168e1d153ec6515497df86a1c5e59adef9d2687d8ce932e5e0d0009d39a8f4",
+        "acquired_file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp8_display_arp_all.txt",
+        "collided_with": [
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_arp_table_vrp8_display_arp_all.txt",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp8_display_arp_all.txt"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acquired_file": "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py",
+        "collided_with": [
+          "dataset\\external_benchmarks\\metha\\Evaluation_RandomBaseline___init__.py",
+          "dataset\\external_benchmarks\\metha\\Evaluation___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_ConfigParsers___init__.py",
+          "dataset\\external_benchmarks\\metha\\GNS3_Nodes___init__.py",
+          "dataset\\external_benchmarks\\metha\\NetworkRepresentation___init__.py",
+          "dataset\\external_benchmarks\\metha\\RouterConfiguration_Cisco___init__.py",
+          "dataset\\external_benchmarks\\netconfeval\\assets_step_2_code_base_computing_path_empty.py",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+          "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+          "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py"
+        ]
+      },
+      {
+        "hash": "5d9f16e796c64e96697485e845d09fe491b0a703fff6d7091882ea8cd98295e9",
+        "acquired_file": "dataset\\public_reference\\juniper_junos\\junos_srx_baseline.conf",
+        "collided_with": [
+          "dataset\\synthetic_tests\\juniper_junos\\config_fixtures\\junos_sample.conf",
+          "dataset\\public_reference\\juniper_junos\\junos_srx_baseline.conf"
+        ]
+      },
+      {
+        "hash": "bedf011d85990b79fd24ffe7d4d51ada2ffe84386d80fabd89e75ab15d58161b",
+        "acquired_file": "dataset\\public_reference\\sangfor_ngaf\\sangfor_ngaf_appliance.conf",
+        "collided_with": [
+          "dataset\\synthetic_tests\\sangfor\\sangfor_ngaf_appliance.conf",
+          "dataset\\public_reference\\sangfor_ngaf\\sangfor_ngaf_appliance.conf"
+        ]
+      }
+    ]
+  },
+  "populations": {
+    "REAL_PRODUCTION": {
+      "config_count": 26,
+      "rule_evaluations": 338,
+      "passes": 119,
+      "violations": 126
+    },
+    "PUBLIC_REFERENCE": {
+      "config_count": 83,
+      "rule_evaluations": 1079,
+      "passes": 408,
+      "violations": 340
+    },
+    "TEST_FIXTURE": {
+      "config_count": 6,
+      "rule_evaluations": 78,
+      "passes": 24,
+      "violations": 30
+    },
+    "EXTERNAL_SYNTHETIC": {
+      "config_count": 60,
+      "rule_evaluations": 780,
+      "passes": 180,
+      "violations": 420
+    }
+  },
+  "controlled_ground_truth": {
+    "cases": 24,
+    "TP": 175,
+    "TN": 20,
+    "FP": 45,
+    "FN": 59,
+    "precision": 0.7955,
+    "recall": 0.7479,
+    "f1_score": 0.7709
+  },
+  "semantic_coverage": {
+    "arista_eos": {
+      "configs": 7,
+      "extracted_fields_count": 14,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_buffered",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "ntp_servers",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities"
+      ],
+      "coverage_percent": 70.0
+    },
+    "cisco_ios": {
+      "configs": 62,
+      "extracted_fields_count": 15,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_buffered",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities"
+      ],
+      "coverage_percent": 75.0
+    },
+    "a10_acos": {
+      "configs": 3,
+      "extracted_fields_count": 10,
+      "extracted_fields": [
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_enabled",
+        "logging_hosts",
+        "ntp_servers",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 50.0
+    },
+    "ubiquiti_edgeos": {
+      "configs": 2,
+      "extracted_fields_count": 13,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "login_banner_present",
+        "management_acl_applied",
+        "password_encryption",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 65.0
+    },
+    "alcatel_aos": {
+      "configs": 1,
+      "extracted_fields_count": 13,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "login_banner_present",
+        "ntp_servers",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled"
+      ],
+      "coverage_percent": 65.0
+    },
+    "barracuda_cloudgen": {
+      "configs": 1,
+      "extracted_fields_count": 10,
+      "extracted_fields": [
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_enabled",
+        "logging_hosts",
+        "ntp_servers",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 50.0
+    },
+    "checkpoint_gaia": {
+      "configs": 1,
+      "extracted_fields_count": 16,
+      "extracted_fields": [
+        "aaa_enabled",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_buffered",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "ntp_servers",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 80.0
+    },
+    "cisco_asa": {
+      "configs": 1,
+      "extracted_fields_count": 12,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "login_banner_present",
+        "management_acl_applied",
+        "password_encryption",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds"
+      ],
+      "coverage_percent": 60.0
+    },
+    "extreme_exos": {
+      "configs": 1,
+      "extracted_fields_count": 20,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_buffered",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 100.0
+    },
+    "f5_bigip_tmos": {
+      "configs": 22,
+      "extracted_fields_count": 15,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "login_banner_present",
+        "management_acl_applied",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 75.0
+    },
+    "forcepoint_ngfw": {
+      "configs": 1,
+      "extracted_fields_count": 6,
+      "extracted_fields": [
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 30.0
+    },
+    "versa_versos": {
+      "configs": 2,
+      "extracted_fields_count": 16,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 80.0
+    },
+    "fortinet_fortios": {
+      "configs": 3,
+      "extracted_fields_count": 16,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_buffered",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "vty_exec_timeout_seconds"
+      ],
+      "coverage_percent": 80.0
+    },
+    "hillstone_stoneos": {
+      "configs": 1,
+      "extracted_fields_count": 5,
+      "extracted_fields": [
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds"
+      ],
+      "coverage_percent": 25.0
+    },
+    "hpe_aruba_aos_cx": {
+      "configs": 1,
+      "extracted_fields_count": 20,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_buffered",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 100.0
+    },
+    "hpe_aruba": {
+      "configs": 1,
+      "extracted_fields_count": 16,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds"
+      ],
+      "coverage_percent": 80.0
+    },
+    "huawei_vrp": {
+      "configs": 2,
+      "extracted_fields_count": 17,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 85.0
+    },
+    "juniper_junos": {
+      "configs": 1,
+      "extracted_fields_count": 19,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_buffered",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 95.0
+    },
+    "mikrotik_routeros": {
+      "configs": 20,
+      "extracted_fields_count": 17,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "hostname",
+        "http_server_enabled",
+        "logging_buffered",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 85.0
+    },
+    "ubiquiti": {
+      "configs": 1,
+      "extracted_fields_count": 14,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_enabled",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled"
+      ],
+      "coverage_percent": 70.0
+    },
+    "netgate_pfsense": {
+      "configs": 1,
+      "extracted_fields_count": 10,
+      "extracted_fields": [
+        "aaa_enabled",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "ntp_servers",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 50.0
+    },
+    "nokia_sros": {
+      "configs": 1,
+      "extracted_fields_count": 15,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "http_server_enabled",
+        "https_server_enabled",
+        "login_banner_present",
+        "management_acl_applied",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 75.0
+    },
+    "paloalto_panos": {
+      "configs": 7,
+      "extracted_fields_count": 10,
+      "extracted_fields": [
+        "hostname",
+        "http_server_enabled",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "ntp_servers",
+        "password_min_length",
+        "snmp_communities",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds"
+      ],
+      "coverage_percent": 50.0
+    },
+    "pfsense": {
+      "configs": 1,
+      "extracted_fields_count": 12,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_enabled",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled"
+      ],
+      "coverage_percent": 60.0
+    },
+    "ruckus_fastiron": {
+      "configs": 1,
+      "extracted_fields_count": 18,
+      "extracted_fields": [
+        "aaa_enabled",
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 90.0
+    },
+    "sangfor_ngaf": {
+      "configs": 1,
+      "extracted_fields_count": 5,
+      "extracted_fields": [
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds"
+      ],
+      "coverage_percent": 25.0
+    },
+    "sophos_sfos": {
+      "configs": 1,
+      "extracted_fields_count": 0,
+      "extracted_fields": [],
+      "coverage_percent": 0.0
+    },
+    "stormshield": {
+      "configs": 1,
+      "extracted_fields_count": 9,
+      "extracted_fields": [
+        "enable_password_present",
+        "enable_secret_set",
+        "http_server_enabled",
+        "logging_enabled",
+        "logging_hosts",
+        "ntp_servers",
+        "password_encryption",
+        "snmp_communities",
+        "telnet_enabled"
+      ],
+      "coverage_percent": 45.0
+    },
+    "watchguard": {
+      "configs": 1,
+      "extracted_fields_count": 18,
+      "extracted_fields": [
+        "enable_password_present",
+        "enable_secret_set",
+        "hostname",
+        "http_server_enabled",
+        "https_server_enabled",
+        "logging_enabled",
+        "logging_hosts",
+        "login_banner_present",
+        "management_acl_applied",
+        "ntp_servers",
+        "password_encryption",
+        "password_min_length",
+        "snmp_communities",
+        "ssh_enabled",
+        "ssh_version",
+        "telnet_enabled",
+        "vty_exec_timeout_seconds",
+        "vty_transport_input"
+      ],
+      "coverage_percent": 90.0
+    }
+  },
+  "performance": {
+    "network_configs_count": 149,
+    "total_parse_time_seconds": 1.37,
+    "average_latency_ms": 9.19,
+    "throughput_configs_per_second": 108.8
+  }
+}

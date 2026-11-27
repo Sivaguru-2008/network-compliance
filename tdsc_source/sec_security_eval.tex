@@ -1,0 +1,576 @@
+% ===============================================================
+\section{Security Properties}\label{sec:security}
+% ===============================================================
+
+\begin{definition}[Auditor-semantic leaf soundness]\label{def:leaf}
+Let $f$ be an extracted configuration field and $\phi_f$ the corresponding rule predicate. An atomic leaf evaluation $\mathcal{E}_{\mathrm{leaf}}(f,C)$ under parser $\mathcal{P}_v$ is \emph{auditor-sound} with respect to rule pack $R$ if:
+(1)~whenever $\mathcal{E}_{\mathrm{leaf}}(f,C)=\mathrm{True}$, configuration $C$ contains an explicit, syntactically verified directive satisfying $\phi_f$, or platform semantics specified in $R$ deterministically imply $\phi_f$;
+(2)~whenever $\mathcal{E}_{\mathrm{leaf}}(f,C)=\mathrm{False}$, $C$ contains an explicit directive violating $\phi_f$, or platform semantics specified in $R$ deterministically violate $\phi_f$; and
+(3)~whenever $C$ lacks explicit evidence and platform semantics are unspecified or ambiguous across firmware trains, $\mathcal{E}_{\mathrm{leaf}}(f,C)=\mathrm{Unknown}$.
+\end{definition}
+
+\begin{lemma}[Information Monotonicity of Kleene Evaluation~\cite{kleene}]\label{lem:mono}
+Kleene's strong three-valued connectives $(\wedge,\vee)$ and negation $\neg$ are monotone with respect to the information ordering where $\mathrm{Unknown}\sqsubseteq\mathrm{True}$ and $\mathrm{Unknown}\sqsubseteq\mathrm{False}$, with $\mathrm{True}$ and $\mathrm{False}$ mutually incomparable. That is, if leaf truth assignments refine from $\mathrm{Unknown}$ to a definite value ($\mathrm{True}$ or $\mathrm{False}$), composite expression evaluation can only refine from $\mathrm{Unknown}$ to that same definite value, and cannot invert an already established truth value.
+\end{lemma}
+
+\begin{theorem}[Auditor-semantic and compositional soundness]\label{thm:sound}
+Let $c$ be a compliance control given as an expression tree over fields $\mathcal{F}$ using Kleene connectives. Under Assumption~A4, if all leaf evaluations are auditor-sound (Definition~\ref{def:leaf}), then:
+(1)~$\mathcal{E}(c,\mathcal{P}_v(C))=\Pass$ is emitted only if the evidence in $C$ suffices to establish $c$ under the specified auditor semantics;
+(2)~$\mathcal{E}(c,\mathcal{P}_v(C))=\Fail$ is emitted only if the evidence in $C$ violates $c$; and
+(3)~missing, unmodeled, or ambiguous evidence yields \NR at the leaf level and, by Lemma~\ref{lem:mono}, cannot evaluate to \Pass within the proven computation.
+\end{theorem}
+
+Theorem~\ref{thm:sound} establishes mathematical soundness for the proven computation (C1). It guarantees that the compliance engine correctly evaluates input $C$ under the specified auditor model. It does not prove that the device's runtime forwarding plane matches $C$; that remains an operational property (C2, A6).
+
+\begin{theorem}[Provenance, integrity, and freshness of evaluated evidence]\label{thm:prov}
+Let $\Pi_{\mathrm{zkVM}}$ satisfy computational knowledge soundness (A1) over the BabyBear field with conjectured security $\lambda \ge 98$ bits, let SHA-256 be collision-resistant (A2), and let TPM AK signatures be EUF-CMA secure (A3). If a verifier accepts a receipt $\pi$ with public statement $(H(R), H(\Pg), com, \pkAK, N, t, D, out)$, then except with negligible probability:
+(1)~the TPM holding $\skAK$ signed a quote over $\PCR$ whose qualifying data is $q=\mathrm{SHA\text{-}256}(\Dom{q}\|N\|t\|com)$;
+(2)~compliance evaluation ran over configuration bytes $C$ committed by $com=\mathrm{SHA\text{-}256}(\Dom{c}\|s\|\mathrm{SHA\text{-}256}(C))$ under the pinned rule pack $H(R)$ and policy $D$; and
+(3)~$N$ matches the verifier's challenge, $t\in W$, and a measurement log $\LIMA$ replays to the quoted $\PCR$ in which every measurement is allowed by the policy with digest $H(\Pg)$, the approved locked MAC-policy state appears, the approved exporter ran after it, and no policy change follows it.
+\end{theorem}
+
+The trust boundary in Theorem~\ref{thm:prov} governs the proven relation (C1). The assertion that \emph{only} the authorized exporter could have obtained this quote follows from item~(3) together with platform integrity (A6). Grounding $C$ in the physical hardware forwarding tables remains an operational assumption (C2).
+
+\begin{theorem}[Fleet inventory coverage]\label{thm:fleet}
+Let $S=(pk_{\mathrm{AK},1},\dots,pk_{\mathrm{AK},k})$ be an enrolled inventory of attestation keys in canonical lexicographic order, and let $\rho=\mathrm{MerkleRoot}(\mathrm{SHA\text{-}256}(\Dom{leaf}\|pk_{\mathrm{AK},1}),\dots)$ be its domain-separated Merkle commitment. If the verifier accepts an aggregated fleet receipt $\pi_{\mathrm{fleet}}$ with public statement $(\rho, k, H(R), H(\Pg), D, W)$, then under A1--A3 and except with negligible probability, the recursive proof verified exactly $k$ valid member receipts $\Pi=\{\pi_1,\dots,\pi_k\}$ whose attestation keys match the committed sequence $S$, each proved under the same $H(R)$, $H(\Pg)$, and $D$ with $t_i\in W$. This rules out omission, duplication, or substitution of enrolled devices and rules out a member held to a weaker rule pack, disclosure policy, or software policy.
+\end{theorem}
+
+Theorem~\ref{thm:fleet} provides omission resistance strictly over the committed inventory $\rho$. It cannot discover unenrolled or rogue hardware devices (shadow IT).
+
+\begin{theorem}[Configuration and software-inventory confidentiality]\label{thm:conf}
+Under A1 (computational zero knowledge via randomized execution-trace polynomial blinding~\cite{stark,risczero}) and A2 (random oracle model for SHA-256), the verifier's complete view $\mathsf{View}_{\mathcal{V}}=(\pi, H(R), H(\Pg), com, \pkAK, N, t, D, out)$ can be simulated in polynomial time from the public parameters, the enrolled keys, and the authorized output $out$.
+\end{theorem}
+
+\sys supports two receipt representations:
+\emph{Composite STARK receipts} consist of multi-segment STARK proofs verified locally via trace-polynomial blinding. Composite receipt sizes scale with the number of execution segments (Table~\ref{tab:cost}), which leaks the approximate execution cycle count and configuration size to an observer.
+\emph{Succinct STARK receipts}, by contrast, are recursively aggregated into a fixed 222,668-byte seal. Succinct receipts eliminate segment-count and file-size metadata leakage, presenting an invariant byte representation regardless of configuration size.
+Neither requires a trusted setup. We assume computational zero knowledge for RISC~Zero's construction under A1 over the BabyBear field ($p = 15 \times 2^{27} + 1$); we do not formally prove zero knowledge for the concrete RISC~Zero implementation. In both formats, because quote verification and IMA appraisal execute inside the zkVM, the raw IMA log, executed binary hashes, patch levels, and \texttt{TPMS\_ATTEST} metadata (\texttt{clockInfo}, \texttt{firmwareVersion}) remain private witness variables and never appear in $\mathsf{View}_{\mathcal{V}}$. The qualifying data $q$ binds salted commitment $com$ rather than $\mathrm{SHA\text{-}256}(C)$, precluding offline dictionary attacks against templated configurations. Formal proofs of all theorems are provided in Appendix~\ref{app:proofs}.
+
+\subsection{Leakage Taxonomy and Composition}\label{sec:leakage}
+
+While Theorem~\ref{thm:conf} guarantees computational zero knowledge over private witness bytes, information can flow through secondary operational channels:
+
+\textit{L1 (Explicit policy disclosure).} Information intentionally revealed by disclosure function $D$. By Smith's capacity theorem for deterministic channels~\cite{smithqif,braun2009}, min-entropy leakage $\mathcal{L}_{\mathrm{ML}}$ for any deterministic function is bounded by $\log_2|\mathcal{Y}|$, where $|\mathcal{Y}|$ is the cardinality of the output space. For a single binary threshold query ($|\mathcal{Y}|=2$), leakage is strictly bounded by:
+\begin{equation}
+\mathcal{L}_{\mathrm{ML}} \le \log_2 2 = 1.0\text{ bit}
+\end{equation}
+under \emph{any} arbitrary prior distribution. This 1-bit bound is a mathematical property of any binary predicate; it does not require zero knowledge to prove. In \sys, its role is to bound the information disclosed by a single compliance check. To prevent an active verifier from performing binary search on pass counts by issuing adaptive queries $\polname{Threshold}(\tau_i, \mathit{crit}_i)$, the disclosure policy $D$ is pinned in the public journal, and provers reject unpinned queries.
+
+\textit{L2 (Proof metadata).} Prover execution time, memory footprint, and segment counts correlate with configuration length $|C|$ and IMA log size $|\LIMA|$. Composite STARK receipts scale in size with segment count (Table~\ref{tab:cost}); succinct receipts have a fixed 222,668-byte footprint and verify in 12.8\,ms end to end, eliminating receipt-size metadata channels.
+
+\textit{L3 (Temporal and relational churn).} In production networks, the primary leakage vector is not the 1-bit bound of a single audit, but the accumulation of information across repeated periodic audits. For $T$ independent binary disclosures over shifting configurations, worst-case leakage accumulates up to $T$ bits, whereas static configurations leak no additional information beyond the initial epoch (Section~\ref{sec:rq3}).
+
+\textit{L4 (Golden-policy baseline membership).} Public digest $H(\Pg)$ indicates that the device executed software approved within baseline $\Pg$. If a golden policy specifies a unique patch release, $H(\Pg)$ discloses that release version. Verifiers should therefore pin composite policies spanning all acceptable firmware trains, revealing only that the device runs an approved vendor image without disclosing specific minor revisions.
+
+\subsection{Design Refinements from Formalization}\label{sec:formal-bugs}
+
+Formalizing the security properties revealed two vulnerabilities in earlier protocol drafts. Initially, the fleet aggregator verified that each member produced a valid threshold bit, but omitted constraints on the threshold parameter $\tau$. A malicious operator could audit compliant devices under $\tau=80\%$ and failing devices under a degenerate $\polname{Threshold}(0,\emptyset)$, aggregating them into a passing fleet. Formalizing Theorem~\ref{thm:fleet} exposed this gap; the fleet aggregator now requires identical policy parameters $D$ across all member receipts.
+
+Similarly, initial drafts did not constrain $H(\Pg)$ across fleet members. An operator could appraise a non-compliant router against a lax golden policy (permitting debugging tools) while auditing other devices strictly. In the revised design, $H(\Pg)$ is an explicit parameter of the fleet public statement, and any member deviating from $H(\Pg)$ is rejected. Both attack vectors were verified via executed tests (Table~\ref{tab:attacks}).
+
+% ===============================================================
+\section{Implementation}\label{sec:impl}
+% ===============================================================
+
+\sys comprises 3,584 lines of Rust in the \texttt{no\_std} core engine (CLI parsers, evidence extractors, Kleene evaluator, disclosure policies, \texttt{TPMS\_ATTEST} parsing, IMA replay and appraisal, and Merkle fleet logic), 751 lines of zkVM guest and host drivers, and 4,025 lines of Python evaluation harness. The core compiles under \texttt{no\_std} to execute identically as a native binary and inside the RISC~Zero 3.0.6 zkVM~\cite{risczero}.
+
+Two engineering optimizations were essential to make in-proof proving tractable:
+\begin{enumerate}
+\item \textit{Raw frame ingestion (O1):} Standard \texttt{serde} serialization widens every byte to a 32-bit zkVM word, expanding memory overhead. We stream configurations into the guest as raw, length-prefixed byte slices.
+\item \textit{Letter-bucketed line indexing (O2):} The guest indexes configuration lines into 26 character buckets based on leading ASCII characters (A--Z), restricting keyword searches to the relevant bucket.
+\end{enumerate}
+
+% ===============================================================
+\section{Auditing an In-Proof Parser}\label{sec:audit}
+% ===============================================================
+
+Embedding a parser inside a zero-knowledge circuit creates an inherent auditability dilemma: external verifiers cannot inspect input text or intermediate parse trees. The logging bug identified in Section~\ref{sec:intro} demonstrated that differential testing alone cannot establish correctness: identical errors in ported code produce zero differential divergence.
+
+To resolve this circularity, we establish semantic correctness through four validation layers ordered by author independence (Table~\ref{tab:layers}). Layers~1 and~2 verify implementation robustness and port fidelity; Layer~3 validates semantics against independent tools and parsers; Layer~4 grounds configuration text against physical runtime behavior.
+
+\begin{table*}[t]
+\centering
+\caption{The four validation layers, ordered by independence from the authors. Confidence intervals are two-sided 95\% Clopper--Pearson intervals.}
+\label{tab:layers}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}l L{3.3cm} Y Y L{4.4cm}@{}}
+\toprule
+Layer & Method & Purpose & Independence from authors & Result \\
+\midrule
+1 & Differential testing & Port fidelity: Rust guest matches Python reference & Low: same authors, identical model & 68,445/68,445 verdicts agree ($\ge$99.99\%) \\
+2 & Metamorphic fuzzing & Syntactic robustness under adversarial formatting & Low: same authors, perturbed inputs & 48,880/48,880 verdicts on 4,000 files ($\ge$99.99\%) \\
+3a & Compliance-sensitive mutation & Sensitivity to targeted security regressions & Medium: mutants target individual controls & 325/325 detected (98.9--100\%), 0 false passes \\
+3b & CiscoConfParse2 AST oracle & Semantic comparison on CIS v4.1.0 & Independent parser; queries authored by us & 344/353 decided agree (95.2--98.8\%), 0 false passes \\
+3c & Batfish-derived verdicts & Independent third-party vendor model & High: independent parser and vendor model & 372/374 decided agree (98.1--99.9\%) \\
+4 & FRRouting behavioral probes & Grounding exported text in live runtime state & Runtime behaviour of one open-source NOS & 14 probes (12 graded, 1 ACL harness, 1 export check); 0 false assurance \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ===============================================================
+\section{Experimental Methodology}\label{sec:method}
+% ===============================================================
+
+\subsection{Datasets}
+
+Evaluating network security systems on operational configurations is constrained by privacy: enterprises treat router configurations as confidential intellectual property containing credentials, network topologies, and firewall rules. We therefore evaluate \sys across 5,548 configuration files spanning two distinct tiers: **26 genuine production backbone configurations** and **5,522 synthetic test fixtures and mutants**:
+(1)~\emph{Stanford campus backbone (production)}: 16 operational Cisco IOS configurations~\cite{hsa} (396--2,669 lines);
+(2)~\emph{Internet2 backbone (production)}: 10 operational Juniper Junos configurations from Config2Spec~\cite{config2spec} (5,339--14,760 lines);
+(3)~\emph{Third-party fixtures}: 21 complete Cisco IOS and 18 complete Juniper Junos configurations;
+(4)~\emph{Grammatical fragments}: 1,158 syntactic fragments (790 IOS, 368 Junos);
+(5)~\emph{Adversarial metamorphic mutants}: 4,000 fuzzed configurations (2,000 IOS, 2,000 Junos) with whitespace corruptions and malformed line endings; and
+(6)~\emph{Compliance-sensitive mutants}: 325 targeted mutants (192 IOS, 133 Junos) injecting precise security regressions.
+
+\subsection{Rule Packs and Testbed}
+
+We evaluate three compliance rule baselines: (1)~a 13-control CIS Benchmark suite for Cisco IOS and Juniper Junos; (2)~a 14-control DoD STIG-style profile for Cisco IOS; and (3)~an expanded 35-control CIS Benchmark suite covering comprehensive enterprise hardening.
+
+Prover and verifier benchmarks execute on an AMD Ryzen~7 250 host (16 vCPUs, 12\,GB RAM assigned to WSL2 Linux), CPU-only without GPU acceleration. Guest cycle counts are deterministic. Wall-clock durations reflect single runs unless variance is explicitly noted.
+
+\textit{Device testbed.} Attestation experiments execute on a Fedora Cloud 44 virtual machine (QEMU software emulation without KVM) equipped with an emulated TPM~2.0 (\texttt{swtpm}), SeaBIOS measured boot (PCRs 0--7), Linux IMA (SHA-256, \texttt{ima-ng} template) measuring executions and SELinux policy into PCR~10, SELinux in enforcing mode with exporter confinement (\texttt{zkexporter\_t}), and FRRouting as the NOS. Root login is mapped to \texttt{staff\_u} and locked via \texttt{secure\_mode\_policyload}. The AK is provisioned under the EK governed by \texttt{PolicyPCR}(0--7) and enrolled via MakeCredential/ActivateCredential. Golden policies $\Pg$ are built from reference boot measurements, and evaluated receipts are drawn from subsequent boots.
+
+\subsection{Hardware Attestation Boundary}\label{sec:hw-boundary}
+
+To avoid misrepresenting experimental validation, we explicitly define the boundaries of our software-TPM testbed across three levels:
+\begin{itemize}
+\item \textbf{Level A (Cryptographic/Protocol Validation):} Established under stated cryptographic and provenance assumptions (Theorems 1--4) and verified in the zkVM guest.
+\item \textbf{Level B (Software Attestation-Path Validation):} Validated experimentally on our testbed appliance: kernel IMA measurement, SELinux confined domains, post-boot MAC lockdown, dynamic quote generation over $q$, and rejection of operator manipulation (Section~\ref{sec:rq5}).
+\item \textbf{Level C (Hardware-Rooted Deployment Validation):} Unvalidated (Future Work). Physical hardware tamper resistance, bus-interposition immunity, cold-boot resistance, and manufacturer-signed EK X.509 certificate chains are unexercised, as software TPMs lack silicon manufacturer certificates and physical isolation.
+\end{itemize}
+
+% ===============================================================
+\section{Evaluation}\label{sec:eval}
+% ===============================================================
+
+Our evaluation addresses eight research questions:
+\textbf{RQ1} semantic fidelity across dialects (Section~\ref{sec:rq1});
+\textbf{RQ2} sensitivity to targeted regressions (Section~\ref{sec:rq2});
+\textbf{RQ3} quantitative disclosure leakage (Section~\ref{sec:rq3});
+\textbf{RQ4} fleet scaling and omission resistance (Section~\ref{sec:rq4});
+\textbf{RQ5} resistance to active evasion (Section~\ref{sec:rq5});
+\textbf{RQ6} rule evolution across baselines (Section~\ref{sec:rq6});
+\textbf{RQ7} prover and verifier performance (Section~\ref{sec:rq7}); and
+\textbf{RQ8} behavioral validation with live device probes (Section~\ref{sec:rq8}).
+
+\subsection{RQ1: Semantic Fidelity and Independent Oracles}\label{sec:rq1}
+
+\noindent\textbf{Research Question:} Does the in-proof auditor correctly evaluate configuration compliance across diverse CLI dialects without yielding false \Pass verdicts?
+
+\noindent\textbf{Method:} We conduct differential testing against our reference auditor across all corpora, evaluate semantic agreement against an independent AST oracle (CiscoConfParse2) on CIS v4.1.0, and benchmark against verdicts derived from Batfish's independent parser.
+
+\noindent\textbf{Dataset/Testbed:} 5,548 configurations across Cisco IOS and Juniper Junos; 37 complete IOS configurations (16 Stanford backbone, 21 fixtures); 28 complete Junos configurations (10 Internet2 backbone, 18 fixtures).
+
+\noindent\textbf{Metric:} Decision agreement percentage, false \Pass count, and 95\% Clopper--Pearson confidence intervals.
+
+\noindent\textbf{Result:} Differential testing yielded exact 100\% agreement across all 68,445 verdicts and 84,240 field observations (Table~\ref{tab:fidelity}), establishing \emph{port fidelity}.
+
+\begin{table}[t]
+\centering
+\caption{Differential port fidelity against reference implementation. Explicitly partitioned into genuine production configurations (26 files, 338 verdicts) and synthetic test fixtures/mutants (5,522 files, 68,107 verdicts).}
+\label{tab:fidelity}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Corpus Category & Configs & Verdicts & Agreement \\
+\midrule
+\emph{Production Backbone:} & & & \\
+\quad Stanford IOS (production) & 16 & 208 & 100\% \\
+\quad Internet2 Junos (production) & 10 & 130 & 100\% \\
+\midrule
+\emph{Synthetic Fixtures \& Mutants:} & & & \\
+\quad IOS complete fixtures & 21 & 273 & 100\% \\
+\quad IOS fragments & 790 & 10,270 & 100\% \\
+\quad IOS adversarial mutants & 2,000 & 23,283 & 100\% \\
+\quad IOS compliance mutants & 192 & 2,496 & 100\% \\
+\quad Junos complete configs & 18 & 234 & 100\% \\
+\quad Junos fragments & 368 & 4,225 & 100\% \\
+\quad Junos adversarial mutants & 2,000 & 25,597 & 100\% \\
+\quad Junos compliance mutants & 133 & 1,729 & 100\% \\
+\midrule
+Total (26 production, 5,522 synthetic) & 5,548 & 68,445 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Comprehensive independent oracle comparison summary across CiscoConfParse2 and Batfish. False \Pass count reflects confirmed or potential security misclassifications under normative CIS standards.}
+\label{tab:oracle_summary}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l c rrr c L{2.2cm}@{}}
+\toprule
+Oracle & Dialect & Cases & Decided & Agree & False \Pass & Main Disagreement \\
+\midrule
+CiscoConfParse2 & IOS & 481 & 353 & 344 (97.5\%) & 0 & Strict VTY ACL (1); default ambiguity (8) \\
+Batfish & IOS & 481 & 215 & 215 (100\%) & 0 & Complete agreement (84 review stanzas) \\
+Batfish & Junos & 364 & 159 & 157 (98.7\%) & 1* & Trailing comment (1); local syslog (1*) \\
+\midrule
+Combined Batfish & Both & 845 & 374 & 372 (99.5\%) & 1* & *Potential false pass transparently reported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against the CiscoConfParse2 AST oracle on 37 IOS configurations (481 verdicts), the oracle decided 353 cases and returned \NR on 128 unmodeled stanzas. On decided verdicts, \sys agreed on \textbf{97.5\%} (344/353; 95\% CI 95.2--98.8\%) with \textbf{zero false passes} (Tables~\ref{tab:oracle_summary} and~\ref{tab:oracle}). Disagreements comprised 8 cases where \sys emitted \NR on ambiguous defaults while the oracle forced binary verdicts, and one case (\texttt{sample\_08.ios}) where the oracle checked access classes on \emph{any} VTY line whereas CIS mandates an ACL on \emph{every} line. \sys enforced the normative standard.
+
+\begin{table}[t]
+\centering
+\caption{\sys versus CiscoConfParse2 AST oracle on CIS v4.1.0 controls (481 verdicts on 37 configurations). On 353 decided verdicts, agreement is 97.5\% (344/353) with zero false passes; 128 are joint review abstentions.}
+\label{tab:oracle}
+\footnotesize
+\begin{tabular}{@{}l rrr r@{}}
+
+\toprule
+& \multicolumn{3}{c}{Oracle verdict} & \\
+\cmidrule(lr){2-4}
+\sys verdict & \Pass & \Fail & \textsc{Review} & Total \\
+\midrule
+\Pass & 129 & \textbf{0} & 0 & 129 \\
+\Fail & 1 & 215 & 0 & 216 \\
+\NR & 5 & 3 & 128 & 136 \\
+\midrule
+Total & 135 & 218 & 128 & 481 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against Batfish on the same 37 IOS configurations, Batfish decided 215 verdicts. \sys agreed on all \textbf{215/215} (100\%; 95\% CI 98.3--100\%) with \textbf{zero false passes} (Table~\ref{tab:batfish}).
+
+\begin{table}[t]
+\centering
+\caption{\sys versus Batfish-derived verdicts on 481 IOS verdicts (37 configurations). Batfish decides 215; \sys agrees on all 215 with zero false passes.}
+\label{tab:batfish}
+\footnotesize
+\begin{tabular}{@{}l rrr r@{}}
+\toprule
+& \multicolumn{3}{c}{Batfish verdict} & \\
+\cmidrule(lr){2-4}
+\sys verdict & \Pass & \Fail & \textsc{Review} & Total \\
+\midrule
+\Pass & 45 & \textbf{0} & 84 & 129 \\
+\Fail & 0 & 170 & 46 & 216 \\
+\NR & 0 & 0 & 136 & 136 \\
+\midrule
+Total & 45 & 170 & 266 & 481 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On 28 Junos configurations (364 verdicts), Batfish decided 159 verdicts. \sys agreed on \textbf{157/159} (98.7\%; 95\% CI 95.5--99.8\%; Table~\ref{tab:batfish-junos}). Combined across dialects, Batfish decided 374 verdicts, and \sys agreed on \textbf{372/374} (99.5\%; 95\% CI 98.1--99.9\%).
+
+\begin{table}[t]
+\centering
+\caption{\sys versus Batfish-derived verdicts on 364 Junos verdicts (28 configurations). Batfish decides 159; \sys agrees on 157.}
+\label{tab:batfish-junos}
+\footnotesize
+\begin{tabular}{@{}l rrr r@{}}
+\toprule
+& \multicolumn{3}{c}{Batfish verdict} & \\
+\cmidrule(lr){2-4}
+\sys verdict & \Pass & \Fail & \textsc{Review} & Total \\
+\midrule
+\Pass & 60 & 1 & 102 & 163 \\
+\Fail & 1 & 97 & 55 & 153 \\
+\NR & 0 & 0 & 48 & 48 \\
+\midrule
+Total & 61 & 98 & 205 & 364 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Interpretation and Disagreement Analysis:} Batfish designated 205 verdicts as \textsc{Review} (unmodeled by Batfish's parser or vendor-independent model). In particular, for all 10 Internet2 production configurations on \texttt{CIS-JUNOS-MGMT-FILTER}, Batfish's VI model does not extract Junos loopback interface filters (\texttt{lo0.0 filter input}), reporting \texttt{incomingFilter: None}. Because Batfish does not model these directives, they are correctly categorized as unmodeled by the oracle rather than semantic disagreements.
+
+All disagreements on decided verdicts are preserved, classified, and analyzed in Table~\ref{tab:disagree}. Both Junos differences occurred in fixture \texttt{sample\_01.junos}:
+\begin{enumerate}
+\item \emph{Root password hashing:} The configuration contains an \texttt{encrypted-password} directive followed by a trailing comment. The in-proof parser failed to strip the trailing comment before checking the salt format, emitting \Fail instead of \Pass. This is an \emph{auditor defect}, but in the \emph{conservative direction} (false negative); it cannot produce false compliance. To preserve experimental audit integrity, this parser defect is not patched in the reported benchmark numbers.
+\item \emph{Syslog destination:} \texttt{sample\_01.junos} configures logging exclusively to local files. \sys accepts local file destinations, whereas Batfish's model captures only remote syslog servers. Under a strict remote-host reading of the control, \sys's verdict represents a \emph{potential false pass}. We report it as such rather than altering the benchmark retrospectively.
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\caption{Classification of all disagreements between \sys and independent oracles on decided verdicts. Conservative disagreements produce strict \Fail/\NR verdicts, precluding false compliance.}
+\label{tab:disagree}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{2.0cm} L{0.9cm} L{2.7cm} L{2.1cm} Y L{2.0cm} Y@{}}
+\toprule
+Oracle & Dialect & Configuration & Control & Discrepancy & Direction & Resolution \\
+\midrule
+CiscoConfParse2 & IOS & \texttt{sample\_08.ios} & VTY access class & Oracle checks \emph{any} VTY line; CIS requires \emph{every} line & \sys stricter & \sys enforces CIS standard; Batfish agrees \\
+CiscoConfParse2 & IOS & 8 verdicts & SSH version, HTTP server & Release-dependent defaults: oracle forces binary, \sys emits \NR & Conservative & Intended behavior under Kleene logic \\
+Batfish & Junos & \texttt{sample\_01.junos} & Root password hash & Hash with trailing comment not recognized & Conservative (\Fail) & Auditor parser defect (trailing comment); conservative failure mode \\
+Batfish & Junos & \texttt{sample\_01.junos} & Syslog destination & Local file logging counted as destination & Potential false pass & Reported transparently; rule ambiguity (local syslog destination) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\noindent\textbf{Limitation:} The AST oracle queries were written after identifying the initial logging defect, serving as confirmation rather than strict blind validation; Batfish serves as the independent blind baseline.
+
+\subsection{RQ2: Compliance-Sensitive Mutation}\label{sec:rq2}
+
+\noindent\textbf{Research Question:} Does the auditor reliably detect intentional, semantic security regressions across diverse control classes?
+
+\noindent\textbf{Method:} We generate 325 targeted mutants from 26 production configurations across 13 control classes (authentication, banners, timeouts, logging, ACLs, HTTP, transport, NTP, passwords, SNMP, SSH). Each mutant injects a semantic vulnerability where a control passed, or hardens a control where it failed. Mutators are format-aware to prevent grammar corruptions.
+
+\noindent\textbf{Result:} \sys detected \textbf{325/325 mutants} (100\% detection rate; 95\% Clopper--Pearson CI 98.9--100\%) with zero false passes and zero collateral divergence on unrelated controls.
+
+\noindent\textbf{Interpretation:} Format-aware mutation confirms that the auditor is sensitive to subtle syntactic weakenings in operational contexts.
+
+\noindent\textbf{Limitation:} Mutation tests the 13 modeled control classes; unmodeled vendor directives evaluate safely to \NR rather than undergoing mutation.
+
+\subsection{RQ3: Quantitative Information Flow and Disclosure Leakage}\label{sec:rq3}
+
+\noindent\textbf{Research Question:} How much sensitive configuration information is leaked through authorized disclosure policies, and how does leakage accumulate over repeated audits?
+
+\noindent\textbf{Method:} We compute Shannon mutual information $I(V;O)$, min-entropy leakage $\mathcal{L}_{\mathrm{ML}}$, and \emph{attack leakage} (the adversary's posterior gain in predicting exploitable vulnerabilities) via exact enumeration over all $3^{13} = 1,594,323$ possible verdict vectors without Monte Carlo sampling. We simulate multi-epoch temporal leakage over 12 monthly audits ($T=12$) using a Markov churn model across 400,000 sampled trajectories with Miller--Madow bias correction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth, trim=0 0 0 0, clip]{figs/fig_leakage_priors_nolegend}\\[1pt]
+\begin{tikzpicture}[font=\scriptsize]
+\fill[gray!65!black] (0,0) rectangle (0.18,0.24); \node[anchor=west] at (0.22,0.12) {\polname{full} (current practice)};
+\fill[gray!45] (2.95,0) rectangle (3.13,0.24); \node[anchor=west] at (3.17,0.12) {\polname{counts}};
+\draw (4.45,0) rectangle (4.63,0.24); \node[anchor=west] at (4.67,0.12) {\polname{threshold}};
+\draw[dashed, thick] (6.25,0.12) -- (6.65,0.12); \node[anchor=west] at (6.7,0.12) {bound};
+\end{tikzpicture}
+\caption{Information leakage across disclosure policies under varying priors (empirical to uniform). Min-entropy leakage for \polname{threshold} is strictly bounded by 1.0 bit under all priors (dashed line).}
+\label{fig:priors}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Shannon leakage (bits) under correlated template priors by exact enumeration across all $3^{13}=1{,}594{,}323$ verdict vectors. Attack leakage for \polname{threshold} is zero across all priors.}
+\label{tab:priors}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l rrrrr@{}}
+\toprule
+Prior Distribution & $H(V)$ & \polname{full} & \polname{counts} & \polname{thr.} & Attack (\polname{counts}) \\
+\midrule
+Template $\varepsilon=0.02$ & 5.60 & 5.60 & 4.00 & 0.000 & 1.11 \\
+Template $\varepsilon=0.05$ & 7.75 & 7.75 & 4.39 & 0.000 & 0.90 \\
+Template $\varepsilon=0.10$ & 10.55 & 10.55 & 4.70 & 0.000 & 0.59 \\
+Template $\varepsilon=0.25$ & 16.08 & 16.08 & 5.09 & 0.000 & 0.15 \\
+Independent & 10.63 & 10.63 & 4.30 & 0.000 & 0.62 \\
+Uniform & 20.61 & 20.61 & 5.39 & 0.001 & 0.11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Result:} For a single evaluation, \polname{threshold} leakage is bounded by $\log_2 2 = 1.0$ bit under any prior (Fig.~\ref{fig:priors}). Under correlated template priors, \polname{full} leaks up to 16.08 bits, while \polname{threshold} leaks $\le 0.001$ bits of mutual information and 0.00 bits of attack leakage (Table~\ref{tab:priors}).
+
+Over 12 simulated monthly audits, static configurations ($\rho=0$) leak exactly 0.966 bits total (identical to a single audit; Fig.~\ref{fig:temporal}). Under simulated Markov configuration churn ($\rho \in [0.01, 0.10]$) across 400,000 synthetic trajectories, trajectory entropy rises to 6.8 bits, but adversary advantage in guessing current vulnerabilities increases by at most 0.15 bits. Under the deployed $\polname{threshold}(80, \mathrm{high})$ policy, the output bit is highly stable, leaking $\le 0.006$ bits over the year.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_leakage_temporal}
+\caption{Temporal leakage across 12 monthly audits (400,000 trajectories). Static configurations ($\rho=0$) leak 0.966 bits total. Under churn, trajectory leakage increases but reflects configuration change events rather than actionable attack surface (attack leakage $\le 0.15$ bits).}
+\label{fig:temporal}
+\end{figure}
+
+\noindent\textbf{Interpretation and Temporal Framing:} The 1-bit bound is an invariant mathematical property of a single binary query under Smith's theorem. However, in production deployments, verifiers audit systems repeatedly. Our multi-epoch evaluation demonstrates that temporal leakage under churn discloses the presence of operational maintenance events rather than specific exploitable vulnerabilities.
+
+\noindent\textbf{Limitation:} Multi-epoch temporal leakage estimates depend on the modeled Markov transition assumptions.
+
+\subsection{RQ4: Fleet Scaling and Omission Resistance}\label{sec:rq4}
+
+\noindent\textbf{Research Question:} Does recursive fleet attestation scale with fleet size while preventing device omission, duplication, or substitution?
+
+\noindent\textbf{Method:} We benchmark recursive fleet aggregation over 2, 4, and 8 attested devices, measuring prover duration, verification time, and receipt size.
+
+\noindent\textbf{Result:} Prover time scales linearly with total member segments (28--33\,s per segment, least-squares fit 29\,s; Fig.~\ref{fig:fleet}). Verifier cost and receipt size remain strictly constant: succinct receipts measure 222,668 bytes and verify in 11.9--12.8\,ms regardless of fleet cardinality. The honest fleet proof was accepted (F1), and all seven fleet tampering tests (F2--F8 in Table~\ref{tab:attacks}) were rejected.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_fleet}
+\caption{Recursive fleet attestation over 2, 4, and 8 devices. Prover time scales linearly with member segments; verifier latency ($\approx 12.8$\,ms) and succinct proof size (222\,KB) remain constant.}
+\label{fig:fleet}
+\end{figure}
+
+\noindent\textbf{Interpretation:} Merkle inventory aggregation decouples verifier overhead from network fleet size while enforcing complete inventory coverage.
+
+\noindent\textbf{Limitation:} Fleet proofs guarantee coverage of the committed inventory $\rho$, but cannot detect unmanaged physical devices missing from $\rho$.
+
+\subsection{RQ5: Resistance to Active Evasion (Software-TPM Testbed)}\label{sec:rq5}
+
+\noindent\textbf{Research Question:} Can an untrusted administrator possessing root privileges subvert the attestation pipeline to forge a compliant receipt for an insecure configuration?
+
+\noindent\textbf{Method:} We execute an adversary test suite on our Fedora/QEMU/\texttt{swtpm} testbed appliance, executing attacks as root to bypass MAC restrictions, quote forged commitments, alter golden policies, or manipulate receipts. Every row in Table~\ref{tab:attacks} represents an executed script, not a theoretical claim.
+
+\begin{table}[t]
+\centering
+\caption{Executed security attack suite on the locked-down testbed appliance. Rows X, C, and P evaluate local root attacks against the software attestation path (Level B). Rows F evaluate verifier-side fleet checks.}
+\label{tab:attacks}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l L{4.9cm} l l@{}}
+\toprule
+ID & Attack Vector & Expected & Observed \\
+\midrule
+X1 & Forged $com'$: root calls \texttt{tpm2\_quote} on \texttt{/dev/tpmrm0} & refused & refused \\
+X2 & Forged $com'$: root calls \texttt{tpm2\_quote} on \texttt{/dev/tpm0} & refused & refused \\
+X3 & Forged $com'$: root creates new device node via \texttt{mknod} & refused & refused \\
+X4a & Disable enforcing mode (\texttt{setenforce 0}) & refused & refused \\
+X4b & Clear MAC lock (\texttt{setsebool secure\_mode\_policyload off}) & refused & refused \\
+X4c & Unload exporter module (\texttt{semodule -r zkexporter}) & refused & refused \\
+X4d & Reload SELinux policy (\texttt{load\_policy}) & refused & refused \\
+X4e & Relabel TPM device node via \texttt{chcon} & refused & refused \\
+X5 & Execute offline-modified exporter binary & refused & refused \\
+C0 & Honest baseline: genuine exporter evidence & accepted & accepted \\
+P1 & Prove sanitized config under genuine quote & refused & refused \\
+P2 & Genuine export after running unapproved binary & refused & refused \\
+\midrule
+F1 & Honest fleet proof, public statement pinned & accept & accept \\
+F2 & Omission: aggregate 2 of 3 enrolled routers & reject & reject \\
+F3 & Duplication: duplicate router receipt & reject & reject \\
+F4 & Substitution: quote by unenrolled AK & reject & reject \\
+F5 & Mixed golden policy: one member under lax $H(\Pg)$ & reject & reject \\
+F6 & Altered fleet golden policy demanded & reject & reject \\
+F7 & Altered rule-pack digest demanded & reject & reject \\
+F8 & Weakened threshold policy demanded & reject & reject \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Result:} Direct root access to TPM nodes was blocked by SELinux (X1--X3). Attempts to lift the MAC lockdown or unload policies failed under \texttt{secure\_mode\_policyload} (X4a--e). Modifying the exporter binary offline produced a measurement mismatch during in-proof IMA appraisal (\texttt{NotInPolicy}, X5). Proving a sanitized configuration under a valid quote failed because $\mathit{extraData} \neq q$ (P1), and exports taken after executing unauthorized binaries were rejected by IMA appraisal (P2). Flipping one byte in receipt $\pi$ triggered zkVM verification failure. The honest baseline was accepted (F1), and all seven verifier-side fleet tampering tests (F2--F8) were rejected.
+
+\noindent\textbf{Interpretation:} These tests validate the software attestation path (Level B). None of the executed root-level attacks produced an accepted receipt; circumventing the design requires compromising kernel memory or breaking cryptographic primitives.
+
+\noindent\textbf{Limitation:} These tests do not evaluate physical hardware bus interposition or cold-boot key extraction (Level C).
+
+\subsection{RQ6: Rule-Pack Evolution and Baseline Scaling}\label{sec:rq6}
+
+\noindent\textbf{Research Question:} Does \sys support migrating to stricter security baselines and scaling to expanded rule sets without re-engineering the zkVM guest?
+
+\noindent\textbf{Method:} We benchmark migration from a 13-control CIS baseline to a 14-control DoD STIG-style profile over 827 configurations, and scale to an expanded 35-control CIS baseline over 26 configurations (910 verdicts).
+
+\noindent\textbf{Result:} The STIG profile executed across all 827 configurations with 100\% reference agreement. Guest cycle counts varied by at most 0.7\% (Table~\ref{tab:stig}), confirming that execution cost is dominated by parsing rather than rule evaluation. Receipts proved under the CIS digest were rejected by verifiers requiring STIG compliance.
+
+\begin{table}[t]
+\centering
+\caption{Migration to a stricter STIG rule pack across 827 configurations. Cycle counts (L0) vary by $\le 0.7\%$, dominated by parsing overhead.}
+\label{tab:stig}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l rrr rr@{}}
+\toprule
+Rule Baseline & Rules & Verdicts & Agreement & \texttt{bbrb} & \texttt{yoza} \\
+\midrule
+CIS Benchmark (IOS) & 13 & 10,751 & 100\% & 498,345 & 3,111,638 \\
+STIG-style (IOS) & 14 & 11,578 & 100\% & 495,053 & 3,108,333 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the 35-control baseline (910 verdicts: 150 \Pass, 434 \Fail, 326 \NR), tripling the control count increased guest cycles by only 10.0\% overall (19.1\% mean per configuration). Because older campus configurations omitted modern directives, 35.8\% of verdicts evaluated to \NR. Under $\polname{Threshold}(\tau,\mathit{crit})$, \NR counts conservatively as non-compliant, preventing false passes.
+
+\noindent\textbf{Interpretation:} Rule packs can evolve modularly by updating pinned digest $H(R)$ without modifying the underlying zkVM proof circuit.
+
+\noindent\textbf{Limitation:} High \NR rates on legacy configurations require tiered auditing profiles (e.g., CIS Level~1 vs Level~2) to prevent threshold failures.
+
+\subsection{RQ7: Prover and Verifier Performance}\label{sec:rq7}
+
+\noindent\textbf{Research Question:} What are the computational proving and verification costs of \sys, and how do they scale with configuration and attestation complexity?
+
+\noindent\textbf{Optimization Target:} \sys is optimized for verifier efficiency and evidence privacy in periodic audits (conducted monthly or quarterly), not for low-latency operational packet forwarding. We systematically evaluate performance across five distinct execution tiers: (1)~native execution; (2)~zkVM guest executor cycles; (3)~STARK proof generation; (4)~recursive aggregation; and (5)~receipt verification.
+
+\begin{table*}[t]
+\centering
+\caption{Proof generation and verification costs across configurations, with and without attestation. L1 rows measure prover duration and cycle costs on production-sized configuration workloads using IMA logs replayed from a host TPM to benchmark computational overhead only (Section~\ref{sec:limits}). Wall-clock proving times are single runs on an AMD Ryzen~7 250 CPU (variance reported where multiple runs exist). Composite receipts; one segment $= 2^{20}$ cycles.}
+\label{tab:cost}
+\footnotesize
+\begin{tabular}{@{}l r rr rrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{L0 (No Attestation)} & \multicolumn{4}{c}{With Attestation (L1)} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+Configuration & Size & Segments & Prover Time & Segments & Prover Time & Verify Time & Seal Size \\
+\midrule
+\texttt{bbrb} (IOS) & 8\,KB & 1 & 153\,s & 2 & 311\,s & 34\,ms & 562\,KB \\
+\texttt{roza} (IOS) & 15\,KB & 1 & 171\,s & 3 & 406\,s & 54\,ms & 806\,KB \\
+\texttt{bbra} (IOS) & 22\,KB & 2 & 304\,s & 3 & 478\,s & 56\,ms & 830\,KB \\
+\texttt{soza} (IOS) & 32\,KB & 2 & 341\,s & 3 & 565\,s & 64\,ms & 843\,KB \\
+\texttt{yoza} (IOS) & 77\,KB & 4 & 709\,s & 5 & 803\,s & 104\,ms & 1.41\,MB \\
+\texttt{salt} (Junos) & 156\,KB & 10 & 1,560\,s & 11 & 1,636\,s & 212\,ms & 3.07\,MB \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\noindent\textbf{Result:}
+\begin{itemize}
+\item \emph{Native execution:} Native evaluation of the Rust auditor requires only 372--629\,$\mu$s on an 8--77\,KB configuration (100-run mean, Table~\ref{tab:native}), establishing the raw execution baseline.
+\item \emph{zkVM executor cycles:} The unconstrained RISC-V executor completes execution in 1,131,518 cycles on the testbed appliance (Table~\ref{tab:phases}). Guest cycle counts are fully deterministic. Attestation introduces a fixed overhead of $\approx 1.02$ million cycles (197K quote check, 772K IMA replay) regardless of configuration size.
+\item \emph{STARK proof generation:} Proof generation requires 311--1,636\,s across configurations with attestation (Table~\ref{tab:cost}). On our testbed appliance, proving requires 2 segments and $297.9 \pm 17.1$\,s across 3 benchmark runs. Proving is computationally intensive because the STARK prover must arithmetize CPU execution traces over the BabyBear field ($p = 15 \cdot 2^{27} + 1$), compute Reed--Solomon proximity tests, and commit to execution polynomials via FRI Merkle trees. Proving duration scales linearly with padded cycles at $\approx 159$\,s per million cycles on a single commodity CPU.
+\item \emph{Recursive fleet aggregation:} Aggregating member proofs scales linearly with the total number of member segments ($\approx 29$\,s per segment; Fig.~\ref{fig:fleet}).
+\item \emph{Proof verification:} Verification is independent of proving complexity because verifiers evaluate logarithmic-depth FRI queries and public Merkle paths. Composite receipts verify in 34--212\,ms. Succinct receipts verify in 12.3\,ms for seal verification and \textbf{12.8\,ms end to end}, including journal parameter checks.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{End-to-end attestation guest cycle breakdown on testbed appliance (357-byte FRRouting config, 316-entry IMA log). Total executor cycles: 1,131,518. Proving: 2 segments, $297.9 \pm 17.1$\,s; verification: 12.3\,ms (seal), 12.8\,ms (end to end).}
+\label{tab:phases}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{5.1cm} rr@{}}
+\toprule
+Phase & Cycles & Share \\
+\midrule
+Quote verification (\texttt{TPMS\_ATTEST}, AK ECDSA, $q$ check) & 197,430 & 17.4\% \\
+IMA replay and appraisal against $\Pg$ & 771,606 & 68.2\% \\
+Parse and evaluate (decode, grammar, Kleene logic) & 93,145 & 8.2\% \\
+Commitments ($rp$, $com$) and input parsing & 37,580 & 3.3\% \\
+Journal commit & 31,757 & 2.8\% \\
+\midrule
+Total (executor) & 1,131,518 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_cycles_history_nolegend}\\[2pt]
+\begin{tikzpicture}[font=\scriptsize]
+\definecolor{cA}{gray}{0.447}\definecolor{cB}{gray}{0.698}\definecolor{cC}{gray}{0.878}\definecolor{cD}{gray}{0.298}
+\foreach \x/\y/\c/\t in {0/0.32/cA/input decode, 2.4/0.32/cB/parse, 4.3/0.32/cC/rule pack, 0/0/cD/commitment, 2.4/0/white/evaluate + journal}{
+  \draw[fill=\c] (\x,\y) rectangle ++(0.2,0.2); \node[anchor=west, inner sep=2pt] at (\x+0.22,\y+0.1) {\t};}
+\end{tikzpicture}
+\caption{Development history: cycle breakdown across execution phases for an 8\,KB config before and after optimizations O1--O4 (measured on early guest without attestation). Raw byte streaming (O1) and letter-bucket indexing (O2) reduce cycles from 2.69M to 681K (74.7\%), and all four optimizations (O1--O4) reduce cycles to 499K (81.4\% total reduction).}
+\label{fig:history}
+\end{figure}
+
+\noindent\textbf{Interpretation and Fleet Scaling Budget:} Proving latency (several minutes per device) is intentionally traded for evidence confidentiality and hardware platform independence. While unacceptable for real-time control-plane convergence, this budget is practical for periodic audits (monthly, quarterly, or pre-deployment). Member proofs are independent and can run in parallel; aggregation adds about 29\,s per member segment (Fig.~\ref{fig:fleet}).
+
+
+\noindent\textbf{Limitation:} Benchmarks reflect CPU-only execution; GPU proving would accelerate proving times but was not evaluated.
+
+\subsection{RQ8: Behavioral Grounding with Live Device Probes}\label{sec:rq8}
+
+\noindent\textbf{Research Question:} Does the in-proof compliance verdict on exported text align with the empirical behavior of an active network operating system?
+
+\noindent\textbf{Method:} We instantiate 7 distinct runtime states on a live FRRouting daemon, execute \sys over \texttt{show running-config}, and probe runtime behavior via independent functional tests (socket listeners, banner delivery, idle timeouts, cleartext credential storage, and ACL enforcement).
+
+\begin{table}[t]
+\centering
+\caption{Layer~4 behavioral probing on running FRRouting daemon across 7 device states. Zero instances of false assurance.}
+\label{tab:probes}
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Outcome Category & Count \\
+\midrule
+Exact agreement & 7 \\
+Conservative disagreement & 5 \\
+ACL harness validation & 1 \\
+Export-completeness finding (Assumption A5) & 1 \\
+False assurance & \textbf{0} \\
+\midrule
+Total evaluated probes & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Result:} Across 14 evaluated behavioral probes on 7 device states (12 graded compliance controls, 1 ACL dual-source test harness validation, and 1 export-completeness inspection), 7 exhibited exact agreement, 5 exhibited conservative disagreement, and \textbf{zero produced false assurance} (Table~\ref{tab:probes}). Detailed probe traces are cataloged in Table~\ref{tab:probetrace} (Appendix~\ref{app:extra}).
+
+Crucially, the probes revealed an active logging destination that was completely missing from the exported \texttt{show running-config} (an empirical violation of Assumption~A5).
+
+\noindent\textbf{Interpretation:} This finding illustrates the critical boundary between C1 and C2: no cryptographic proof can detect non-compliance if the device exporter silently omits active configuration state. Behavioral probing tests whether runtime behavior conforms to exported configuration text on the probed platform, but 14 probes on one operating system cannot universally validate export completeness (Assumption~A5).

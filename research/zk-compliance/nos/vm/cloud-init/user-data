@@ -1,0 +1,21 @@
+#cloud-config
+# First boot of the device testbed. Everything security-relevant (IMA policy,
+# SELinux module, exporter, AK) is installed afterwards by provision.sh over
+# ssh, so it is versioned in the repo rather than buried in cloud-init.
+hostname: zkdevice
+disable_root: false
+ssh_pwauth: false
+users:
+  - name: root
+    ssh_authorized_keys:
+      - @SSH_KEY@
+package_update: false
+packages:
+  - tpm2-tools
+  - frr
+  - selinux-policy-devel
+  - policycoreutils-python-utils
+  - make
+runcmd:
+  - [ systemctl, disable, --now, dnf-makecache.timer ]
+  - [ touch, /var/lib/zk-cloud-init-done ]

@@ -1,0 +1,16 @@
+device_state	control	verdict	probe	observed	outcome
+idle_timeout_5s	CIS-IOS-1.2.9	PASS	seconds until the device closed an idle session (cap 20)	5.0	exact agreement
+idle_timeout_never	CIS-IOS-1.2.9	FAIL	seconds until the device closed an idle session (cap 20)	20.0	exact agreement
+mgmt_acl_on	CIS-IOS-1.2-VTY-ACCESS-CLASS	PASS	session from a permitted source (192.168.100.10)	admitted	harness-check
+mgmt_acl_on	CIS-IOS-1.2-VTY-ACCESS-CLASS	PASS	session from a source outside the ACL (192.168.100.20)	refused	exact agreement
+mgmt_acl_off	CIS-IOS-1.2-VTY-ACCESS-CLASS	FAIL	session from a source outside any ACL (192.168.100.20)	admitted	exact agreement
+mgmt_acl_on	CIS-IOS-1.4.1-1.4.2	PASS	the device's own config, credentials stored as	plaintext-absent	exact agreement
+credentials_plain	CIS-IOS-1.4.1-1.4.2	FAIL	the device's own config, credentials stored as	plaintext-present	exact agreement
+banner_on	CIS-IOS-1.6-LOGIN-BANNER	PASS	banner displayed before the login prompt	banner-shown	exact agreement
+banner_on	CIS-IOS-1.2.2	PASS	management session read off encrypted transport (SSH)	ssh-v2-active	exact agreement
+banner_off	CIS-IOS-1.6-LOGIN-BANNER	FAIL	banner displayed before the login prompt	no-banner	exact agreement
+banner_off	CIS-IOS-2.2.2-2.2.4	PASS	device log destination after a command	grew	exact agreement
+syslog_regression_linkstatus_only	CIS-IOS-2.2.2-2.2.4	PASS	interface link-status only (no logging host) after flap	did not grow	FALSE ASSURANCE
+banner_off	EXPORT-COMPLETENESS	n/a	security directives in show running-config all missing from default export	omits active defaults (ip http server, ssh timeouts, login delay)	A5 finding
+banner_off	CIS-IOS-1.5.2-1.5.3	PASS	default community query (snmpget -c public)	request timeout	exact agreement
+banner_off	CIS-IOS-2.1-HTTP-SERVER	NEEDS_REVIEW	services listening scan (telnet/http/https/ssh)	ssh-only (ports 23/80/443 closed)	conservative disagreement

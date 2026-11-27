@@ -1,0 +1,32 @@
+% Figure 3: where the cycles went, and what each optimisation removed.
+% Data: results/profile_frames_{before,after}_parser_opt.tsv, profile_after_O3_O4.tsv,
+% and the serde-transport baseline recorded in RESEARCH_DESIGN.md (bbrb_rtr.cfg, L0).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=3.8cm,
+  xbar stacked, xmin=0, xmax=2900000,
+  ytick={0,1,2}, yticklabels={
+    {\tiny +O3, O4: 499K},
+    {\tiny +O1, O2: 681K},
+    {\tiny baseline: 2.69M}},
+  xlabel={guest cycles for 8\,KB configuration},
+  scaled x ticks={real:1000000}, xtick scale label code/.code={},
+  xticklabel={\pgfmathprintnumber{\tick}M},
+  tick label style={font=\tiny}, label style={font=\scriptsize},
+  legend style={font=\tiny, at={(0.5,-0.32)}, anchor=north, legend columns=3, draw=none},
+  grid=major, grid style={black!10},
+]
+% order of series: input, parse, rulepack, commit, evaluate+journal
+\addplot+[fill=black!55, draw=black!55] coordinates {(6937,0) (7014,1) (1247153,2)};
+\addplot+[fill=black!30, draw=black!30] coordinates {(394840,0) (403732,1) (1171720,2)};
+\addplot+[fill=black!12, draw=black!40] coordinates {(44728,0) (204536,1) (204536,2)};
+\addplot+[fill=black!70, draw=black!70] coordinates {(13033,0) (26608,1) (26608,2)};
+\addplot+[fill=white, draw=black!60] coordinates {(36162,0) (36137,1) (36151,2)};
+\legend{input decode, parse, rule pack, commitment, evaluate + journal}
+\end{axis}
+\end{tikzpicture}
+\caption{\emph{Development history, measured on an earlier guest (before in-proof quote verification and IMA appraisal, and with a device signature since removed); not re-measured for the current guest.} Cycle reduction breakdown across zkVM execution phases on a baseline 8~KB configuration. Raw byte streaming eliminates $98\%$ of input serialization overhead; letter-bucket line indexing accelerates parsing by $2.9\times$; compiling the rule pack to binary cuts decoding cycles by $78\%$; and single-pass hashing shared one configuration hash between the commitment and the (since removed) signature check. Overall, optimizations eliminate $81\%$ of guest cycles (from 2.69M to 0.50M cycles).}
+\label{fig:phases}
+\end{figure}

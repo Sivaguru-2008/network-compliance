@@ -1,0 +1,74 @@
+{
+ "testbed": "Fedora Cloud 44 VM (QEMU TCG) with swtpm TPM 2.0, SeaBIOS measured boot, IMA (sha256, ima-ng/ima-buf), SELinux enforcing + secure_mode_policyload, FRRouting; AK enrolled via MakeCredential/ActivateCredential",
+ "enrolment": "AK enrolled: the device recovered the MakeCredential secret, so the AK is resident in the TPM holding this EK",
+ "evidence_source": "the VM's measured exporter, in a boot after the reference boot P_golden was built from",
+ "policy": "threshold:60:high",
+ "po2": 19,
+ "config_bytes": 357,
+ "ima_entries": 320,
+ "ima_log_bytes": 40469,
+ "segments": 4,
+ "total_cycles_padded": 2097152,
+ "user_cycles": 1416319,
+ "paging_cycles": 484617,
+ "executor_cycles": 1416319,
+ "phase_cycles": {
+  "input": 38362,
+  "commit": 5348,
+  "quote": 192889,
+  "ima": 1051397,
+  "rulepack": 45074,
+  "parse": 32278,
+  "evaluate": 15793,
+  "commit-journal": 31757
+ },
+ "phase_cycles_grouped": {
+  "quote_verify": 192889,
+  "ima_replay_appraisal": 1051397,
+  "parse_evaluate": 93145,
+  "commitments": 43710,
+  "journal": 31757,
+  "ecdsa_device_signature": null
+ },
+ "receipt_kind": "succinct",
+ "seal_bytes": 222668,
+ "prove_runs_s": [
+  739.16,
+  832.15,
+  851.68
+ ],
+ "prove_mean_s": 807.6633333333333,
+ "prove_sd_s": 60.12391565203761,
+ "verify_seal_ms": {
+  "runs": [
+   19.18,
+   20.21,
+   19.18,
+   20.01,
+   22.42,
+   22.31,
+   20.49,
+   19.52,
+   18.19
+  ],
+  "mean": 20.16777777777778,
+  "sd": 1.4175134724031528
+ },
+ "verify_end_to_end_ms": {
+  "runs": [
+   19.94,
+   20.62,
+   19.81,
+   20.56,
+   22.88,
+   22.87,
+   21.61,
+   20.04,
+   18.72
+  ],
+  "mean": 20.78333333333333,
+  "sd": 1.4132674906046627
+ },
+ "verifier_accepted": "9/9",
+ "disclosure": "threshold(false)"
+}

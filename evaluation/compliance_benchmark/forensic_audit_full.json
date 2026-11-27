@@ -1,0 +1,563 @@
+[
+  {
+    "index": 1,
+    "rule": "aaa_enabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_aaa_enabled",
+    "original_violation": "Replaced 'aaa new-model' with 'no aaa new-model'",
+    "remediation_summary": "Enable the AAA subsystem, then define authentication methods before disconnecting.",
+    "remediation_commands": [
+      "configure terminal",
+      " aaa new-model",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "aaa_enabled=True (required: is_true)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 2,
+    "rule": "aaa_enabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_aaa_enabled",
+    "original_violation": "Removed authentication-order and tacplus-server blocks",
+    "remediation_summary": "Configure a TACACS+ or RADIUS server and name it in the authentication order, keeping local password as the fallback.",
+    "remediation_commands": [
+      "configure",
+      "set system tacplus-server 10.20.30.45 secret <shared-secret>",
+      "set system tacplus-server 10.20.30.45 source-address 10.20.0.1",
+      "set system authentication-order [ tacplus password ]",
+      "commit confirmed 5",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "aaa_enabled=True (required: is_true)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 3,
+    "rule": "secure_vty_transport",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_secure_vty_transport",
+    "original_violation": "Changed 'transport input ssh' to 'transport input telnet ssh'",
+    "remediation_summary": "Restrict every VTY line to the SSH transport.",
+    "remediation_commands": [
+      "configure terminal",
+      " line vty 0 15",
+      "  transport input ssh",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "telnet_enabled=False (required: is_false); vty_transport_input=['ssh'] (required: subset_of ['ssh'])",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 4,
+    "rule": "secure_vty_transport",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_secure_vty_transport",
+    "original_violation": "Added 'telnet;' service under system services",
+    "remediation_summary": "Delete every cleartext service and keep SSH only.",
+    "remediation_commands": [
+      "configure",
+      "delete system services telnet",
+      "delete system services ftp",
+      "delete system services finger",
+      "delete system services xnm-clear-text",
+      "set system services ssh protocol-version v2",
+      "commit confirmed 5",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "telnet_enabled=False (required: is_false); vty_transport_input=['ssh'] (required: subset_of ['ssh'])",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 5,
+    "rule": "vty_idle_timeout",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_vty_idle_timeout",
+    "original_violation": "Changed exec-timeout to 15 minutes (900 seconds > 600 limit)",
+    "remediation_summary": "Set an idle timeout of 10 minutes or less on every VTY line.",
+    "remediation_commands": [
+      "configure terminal",
+      " line vty 0 15",
+      "  exec-timeout 10 0",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "vty_exec_timeout_seconds=600 (required: greater_than 0); vty_exec_timeout_seconds=600 (required: less_or_equal 600)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 6,
+    "rule": "vty_idle_timeout",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_vty_idle_timeout",
+    "original_violation": "Set login class idle-timeout to 20 minutes (1200 seconds > 600)",
+    "remediation_summary": "Apply an idle timeout on the login class used by administrative accounts.",
+    "remediation_commands": [
+      "configure",
+      "set system login class secure-ops idle-timeout 10",
+      "set system login class secure-ops permissions all",
+      "set system login user netops class secure-ops",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "vty_exec_timeout_seconds=600 (required: greater_than 0); vty_exec_timeout_seconds=600 (required: less_or_equal 600)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 7,
+    "rule": "vty_idle_timeout",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_absent_vty_idle_timeout",
+    "original_violation": "Real Internet2 config lacking system login idle-timeout (evaluates to 0 seconds)",
+    "remediation_summary": "Apply an idle timeout on the login class used by administrative accounts.",
+    "remediation_commands": [
+      "configure",
+      "set system login class secure-ops idle-timeout 10",
+      "set system login class secure-ops permissions all",
+      "set system login user netops class secure-ops",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "vty_exec_timeout_seconds=600 (required: greater_than 0); vty_exec_timeout_seconds=600 (required: less_or_equal 600)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 8,
+    "rule": "enable_secret_encrypted",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_enable_secret_encrypted",
+    "original_violation": "Replaced hashed enable secret with plaintext enable password and disabled password-encryption",
+    "remediation_summary": "Configure a hashed enable secret and turn on password encryption; remove the legacy enable password.",
+    "remediation_commands": [
+      "configure terminal",
+      " enable secret <strong-password>",
+      " no enable password",
+      " service password-encryption",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "FAIL",
+    "re_audit_message": "password_encryption=False (required: is_true)",
+    "category": "INTERACTIVE_REQUIRED",
+    "failure_reason": "Requires operator-supplied input or credential prompt: '<strong-password>'"
+  },
+  {
+    "index": 9,
+    "rule": "enable_secret_encrypted",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_enable_secret_encrypted",
+    "original_violation": "Configured plain-text-password under root-authentication",
+    "remediation_summary": "Set a root password (Junos prompts and stores it hashed) and pin the hash format.",
+    "remediation_commands": [
+      "configure",
+      "set system login password format sha512",
+      "set system root-authentication plain-text-password",
+      "# Junos prompts for the password and writes it back as encrypted-password",
+      "commit and-quit"
+    ],
+    "re_audit_result": "FAIL",
+    "re_audit_message": "enable_secret_set=False (required: is_true); password_encryption=False (required: is_true)",
+    "category": "INTERACTIVE_REQUIRED",
+    "failure_reason": "Requires operator-supplied input or credential prompt: 'plain-text-password'"
+  },
+  {
+    "index": 10,
+    "rule": "no_default_snmp_community",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_no_default_snmp_community",
+    "original_violation": "Added default community 'public'",
+    "remediation_summary": "Remove default community strings and replace them with unique, non-guessable values restricted by an ACL.",
+    "remediation_commands": [
+      "configure terminal",
+      " no snmp-server community public",
+      " no snmp-server community private",
+      " access-list 99 permit <nms-subnet> <wildcard>",
+      " snmp-server community <unique-string> RO 99",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "snmp_communities.name=['<unique-string>'] (required: contains_none ['public', 'private'])",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 11,
+    "rule": "no_default_snmp_community",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_no_default_snmp_community",
+    "original_violation": "Defined SNMP community 'public'",
+    "remediation_summary": "Delete the default communities; prefer SNMPv3, or at minimum a non-default read-only string restricted by client prefix.",
+    "remediation_commands": [
+      "configure",
+      "delete snmp community public",
+      "delete snmp community private",
+      "set snmp community <non-default-string> authorization read-only",
+      "set snmp community <non-default-string> clients 10.20.30.0/24",
+      "set snmp community <non-default-string> clients 0.0.0.0/0 restrict",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "snmp_communities.name=['<non-default-string>'] (required: contains_none ['public', 'private'])",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 12,
+    "rule": "http_server_disabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_http_server_disabled",
+    "original_violation": "Explicitly enabled 'ip http server'",
+    "remediation_summary": "Disable the HTTP server; use HTTPS or SSH if a management interface is genuinely required.",
+    "remediation_commands": [
+      "configure terminal",
+      " no ip http server",
+      " no ip http secure-server",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "http_server_enabled=False (required: is_false)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 13,
+    "rule": "http_server_disabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_http_server_disabled",
+    "original_violation": "Enabled web-management http service under system services",
+    "remediation_summary": "Delete the HTTP listener; serve J-Web over HTTPS only, or remove web management entirely.",
+    "remediation_commands": [
+      "configure",
+      "delete system services web-management http",
+      "set system services web-management https system-generated-certificate",
+      "set system services web-management https interface ge-0/0/1.0",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "http_server_enabled=False (required: is_false)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 14,
+    "rule": "ssh_version_2",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_ssh_version_2",
+    "original_violation": "Configured 'ip ssh version 1'",
+    "remediation_summary": "Generate an adequate RSA key and pin SSH to version 2.",
+    "remediation_commands": [
+      "configure terminal",
+      " ip domain name <your.domain>",
+      " crypto key generate rsa modulus 2048",
+      " ip ssh version 2",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "FAIL",
+    "re_audit_message": "ssh_version=1 (required: equals 2)",
+    "category": "INTERACTIVE_REQUIRED",
+    "failure_reason": "Requires operator-supplied input or credential prompt: '<your.domain>'"
+  },
+  {
+    "index": 15,
+    "rule": "ssh_version_2",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_ssh_version_2",
+    "original_violation": "Set SSH protocol-version v1",
+    "remediation_summary": "Pin the SSH protocol version explicitly rather than relying on the release default.",
+    "remediation_commands": [
+      "configure",
+      "set system services ssh protocol-version v2",
+      "set system services ssh root-login deny",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "ssh_version=2 (required: equals 2)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 16,
+    "rule": "logging_enabled",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_logging_enabled",
+    "original_violation": "Replaced logging configuration with 'no logging on'",
+    "remediation_summary": "Enable logging to a sized local buffer and to a remote syslog collector.",
+    "remediation_commands": [
+      "configure terminal",
+      " logging on",
+      " logging buffered 64000 informational",
+      " logging host <syslog-server-ip>",
+      " logging trap informational",
+      " service timestamps log datetime msec show-timezone",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "FAIL",
+    "re_audit_message": "logging_enabled=False (required: is_true)",
+    "category": "INTERACTIVE_REQUIRED",
+    "failure_reason": "Requires operator-supplied input or credential prompt: '<syslog-server-ip>'"
+  },
+  {
+    "index": 17,
+    "rule": "logging_enabled",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_logging_enabled",
+    "original_violation": "Removed all syslog host and file definitions",
+    "remediation_summary": "Send logs to a remote collector and keep a local file as a fallback.",
+    "remediation_commands": [
+      "configure",
+      "set system syslog host 10.20.30.40 any notice",
+      "set system syslog host 10.20.30.40 authorization info",
+      "set system syslog file messages any notice",
+      "set system syslog file interactive-commands interactive-commands any",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "logging_enabled=True (required: is_true); logging_hosts=['10.20.30.40'] (required: is_not_empty); logging_buffered=True (required: is_true)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 18,
+    "rule": "management_acl",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_management_acl",
+    "original_violation": "Removed 'access-class 99 in' from VTY line definitions",
+    "remediation_summary": "Permit only the management network, and apply the list inbound on every VTY line.",
+    "remediation_commands": [
+      "configure terminal",
+      " access-list 99 remark MANAGEMENT-HOSTS",
+      " access-list 99 permit 10.20.30.0 0.0.0.255",
+      " line vty 0 15",
+      "  access-class 99 in",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "management_acl_applied=True (required: is_true)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 19,
+    "rule": "management_acl",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_management_acl",
+    "original_violation": "Removed input firewall filter from lo0.0 interface",
+    "remediation_summary": "Build a routing-engine protection filter and apply it inbound on lo0.0.",
+    "remediation_commands": [
+      "configure",
+      "set firewall family inet filter PROTECT-RE term MGMT from source-address 10.20.30.0/24",
+      "set firewall family inet filter PROTECT-RE term MGMT from protocol tcp",
+      "set firewall family inet filter PROTECT-RE term MGMT from destination-port ssh",
+      "set firewall family inet filter PROTECT-RE term MGMT then accept",
+      "set firewall family inet filter PROTECT-RE term ESSENTIAL from protocol [ ospf vrrp icmp ]",
+      "set firewall family inet filter PROTECT-RE term ESSENTIAL then accept",
+      "set firewall family inet filter PROTECT-RE term DEFAULT then discard",
+      "set interfaces lo0 unit 0 family inet filter input PROTECT-RE",
+      "commit confirmed 5",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "management_acl_applied=True (required: is_true)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 20,
+    "rule": "login_banner",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_login_banner",
+    "original_violation": "Removed login banner and motd definitions",
+    "remediation_summary": "Set a login banner stating that access is restricted and activity is monitored.",
+    "remediation_commands": [
+      "configure terminal",
+      " banner login ^C",
+      "Authorised access only. Activity is logged and monitored.",
+      "^C",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "login_banner_present=True (required: is_true)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 21,
+    "rule": "login_banner",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_login_banner",
+    "original_violation": "Removed login message from system login configuration",
+    "remediation_summary": "Set a pre-login message stating that access is restricted and activity is monitored.",
+    "remediation_commands": [
+      "configure",
+      "set system login message \"Authorised access only. Activity is logged and monitored.\"",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "login_banner_present=True (required: is_true)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 22,
+    "rule": "password_min_length",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_password_min_length",
+    "original_violation": "Reduced security passwords min-length to 4 (< 8)",
+    "remediation_summary": "Enforce a minimum length for every locally configured password.",
+    "remediation_commands": [
+      "configure terminal",
+      " security passwords min-length 8",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "password_min_length=8 (required: greater_or_equal 8)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 23,
+    "rule": "password_min_length",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_password_min_length",
+    "original_violation": "Set system login password minimum-length to 6 (< 8)",
+    "remediation_summary": "State the minimum length explicitly rather than relying on the release default.",
+    "remediation_commands": [
+      "configure",
+      "set system login password minimum-length 8",
+      "set system login password format sha512",
+      "set system login password change-type character-sets",
+      "set system login password minimum-character-changes 4",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "password_min_length=8 (required: greater_or_equal 8)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 24,
+    "rule": "ntp_configured",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_ntp_configured",
+    "original_violation": "Removed all ntp server configuration statements",
+    "remediation_summary": "Point the device at two or more internal time sources.",
+    "remediation_commands": [
+      "configure terminal",
+      " ntp server 10.20.30.41",
+      " ntp server 10.20.30.42",
+      " clock timezone UTC 0 0",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "ntp_servers=['10.20.30.41', '10.20.30.42'] (required: is_not_empty)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 25,
+    "rule": "ntp_configured",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_ntp_configured",
+    "original_violation": "Removed all ntp server configuration blocks",
+    "remediation_summary": "Point the device at two or more internal time sources.",
+    "remediation_commands": [
+      "configure",
+      "set system ntp server 10.20.30.41",
+      "set system ntp server 10.20.30.42",
+      "set system time-zone UTC",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "ntp_servers=['10.20.30.41', '10.20.30.42'] (required: is_not_empty)",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  },
+  {
+    "index": 26,
+    "rule": "no_write_snmp_community",
+    "vendor": "cisco",
+    "platform": "cisco_ios",
+    "case_id": "cisco_viol_no_write_snmp_community",
+    "original_violation": "Configured read-write SNMP community with RW privilege",
+    "remediation_summary": "Remove every read-write community; use read-only with an ACL, or SNMPv3 for write access.",
+    "remediation_commands": [
+      "configure terminal",
+      " no snmp-server community <rw-string> RW",
+      " snmp-server community <new-ro-string> RO 99",
+      " end",
+      "copy running-config startup-config"
+    ],
+    "re_audit_result": "FAIL",
+    "re_audit_message": "snmp_communities.access=['rw', 'ro'] (required: contains_none ['rw'])",
+    "category": "INTERACTIVE_REQUIRED",
+    "failure_reason": "Requires operator-supplied input or credential prompt: '<rw-string>'"
+  },
+  {
+    "index": 27,
+    "rule": "no_write_snmp_community",
+    "vendor": "juniper",
+    "platform": "juniper_junos",
+    "case_id": "junos_viol_no_write_snmp_community",
+    "original_violation": "Configured SNMP community with 'authorization read-write'",
+    "remediation_summary": "Remove every read-write community; use read-only with a client list, or SNMPv3 for write access.",
+    "remediation_commands": [
+      "configure",
+      "delete snmp community <rw-string>",
+      "set snmp community <new-ro-string> authorization read-only",
+      "set snmp community <new-ro-string> clients 10.20.30.0/24",
+      "set snmp community <new-ro-string> clients 0.0.0.0/0 restrict",
+      "commit and-quit"
+    ],
+    "re_audit_result": "PASS",
+    "re_audit_message": "snmp_communities.access=['ro'] (required: contains_none ['rw'])",
+    "category": "AUTOMATED_VERIFIED",
+    "failure_reason": "None (remediation executed and verified to satisfy control)"
+  }
+]

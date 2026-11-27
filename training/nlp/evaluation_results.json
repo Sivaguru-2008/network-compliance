@@ -1,0 +1,491 @@
+{
+  "dataset": {
+    "train": {
+      "total": 202,
+      "mapped": 16,
+      "unmapped": 169,
+      "ambiguous": 17,
+      "vendors": [
+        "Arista",
+        "Cisco",
+        "Extreme",
+        "Huawei",
+        "Juniper",
+        "Mikrotik",
+        "Nokia",
+        "Ubiquiti",
+        "Vyatta",
+        "host-sflow"
+      ],
+      "concepts": [
+        "AMBIGUOUS",
+        "NON_SECURITY",
+        "SNMP Agent Activation",
+        "SNMP Community Access",
+        "Session Idle Inactivity Timeout"
+      ],
+      "files": 52
+    },
+    "validation": {
+      "total": 63,
+      "mapped": 6,
+      "unmapped": 41,
+      "ambiguous": 16
+    },
+    "test": {
+      "total": 54,
+      "mapped": 6,
+      "unmapped": 37,
+      "ambiguous": 11
+    },
+    "data_leakage": "NO",
+    "leakage_detail": "No file-level leakage detected."
+  },
+  "model": {
+    "type": "TF-IDF + Logistic Regression",
+    "features": "word(1,2) + char_wb(3,5)",
+    "classifier": "LogisticRegression(C=1.0, class_weight='balanced', multinomial)",
+    "random_seed": 42,
+    "training_metadata": {
+      "n_samples": 202,
+      "n_classes": 5,
+      "classes": [
+        "AMBIGUOUS",
+        "NON_SECURITY",
+        "SNMP Agent Activation",
+        "SNMP Community Access",
+        "Session Idle Inactivity Timeout"
+      ],
+      "class_distribution": {
+        "AMBIGUOUS": 17,
+        "NON_SECURITY": 169,
+        "SNMP Agent Activation": 3,
+        "SNMP Community Access": 11,
+        "Session Idle Inactivity Timeout": 2
+      },
+      "random_seed": 42
+    }
+  },
+  "confidence_policy": {
+    "high_threshold": 0.44999999999999996,
+    "medium_threshold": 0.2,
+    "low_threshold": 0.1
+  },
+  "validation_metrics": {
+    "total_examples": 63,
+    "concept_accuracy": 0.8889,
+    "concept_top3_accuracy": 1.0,
+    "precision_macro": 0.9447,
+    "recall_macro": 0.9002,
+    "f1_macro": 0.9151,
+    "precision_weighted": 0.892,
+    "recall_weighted": 0.8889,
+    "f1_weighted": 0.8818,
+    "field_accuracy": 1.0,
+    "value_accuracy": 0.5,
+    "exact_match_accuracy": 0.8889,
+    "unknown_detection_accuracy": 0.9756,
+    "ambiguous_detection_accuracy": 0.625,
+    "false_mapping_rate": 0.0,
+    "human_review_rate": 0.0159,
+    "per_class": {
+      "AMBIGUOUS": {
+        "precision": 0.9090909090909091,
+        "recall": 0.625,
+        "f1": 0.7407407407407407,
+        "support": 16.0
+      },
+      "NON_SECURITY": {
+        "precision": 0.8695652173913043,
+        "recall": 0.975609756097561,
+        "f1": 0.9195402298850575,
+        "support": 41.0
+      },
+      "SNMP Agent Activation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3.0
+      },
+      "SNMP Community Access": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3.0
+      }
+    },
+    "confidence_calibration": {
+      "bin_0.4_0.6_observed": 0.0,
+      "bin_0.4_0.6_count": 7,
+      "bin_0.6_0.8_observed": 1.0,
+      "bin_0.6_0.8_count": 17,
+      "bin_0.8_1.0_observed": 1.0,
+      "bin_0.8_1.0_count": 39,
+      "expected_calibration_error": 0.1953
+    }
+  },
+  "test_metrics": {
+    "deterministic": {
+      "total_examples": 54,
+      "concept_accuracy": 0.7222,
+      "concept_top3_accuracy": 0.7222,
+      "precision_macro": 0.4279,
+      "recall_macro": 0.375,
+      "f1_macro": 0.3745,
+      "precision_weighted": 0.5616,
+      "recall_weighted": 0.7222,
+      "f1_weighted": 0.6191,
+      "field_accuracy": 0.3333,
+      "value_accuracy": 1.0,
+      "exact_match_accuracy": 0.7222,
+      "unknown_detection_accuracy": 1.0,
+      "ambiguous_detection_accuracy": 0.0,
+      "false_mapping_rate": 0.0,
+      "human_review_rate": 0.0,
+      "per_class": {
+        "AMBIGUOUS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11.0
+        },
+        "NON_SECURITY": {
+          "precision": 0.7115384615384616,
+          "recall": 1.0,
+          "f1": 0.8314606741573034,
+          "support": 37.0
+        },
+        "SNMP Agent Activation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2.0
+        },
+        "SNMP Community Access": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4.0
+        }
+      },
+      "confidence_calibration": null
+    },
+    "nlp": {
+      "total_examples": 54,
+      "concept_accuracy": 0.9444,
+      "concept_top3_accuracy": 1.0,
+      "precision_macro": 0.8958,
+      "recall_macro": 0.9797,
+      "f1_macro": 0.9286,
+      "precision_weighted": 0.9583,
+      "recall_weighted": 0.9444,
+      "f1_weighted": 0.9474,
+      "field_accuracy": 1.0,
+      "value_accuracy": 0.6,
+      "exact_match_accuracy": 0.9444,
+      "unknown_detection_accuracy": 0.9189,
+      "ambiguous_detection_accuracy": 1.0,
+      "false_mapping_rate": 0.037,
+      "human_review_rate": 0.0185,
+      "per_class": {
+        "AMBIGUOUS": {
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
+          "f1": 0.9565217391304348,
+          "support": 11.0
+        },
+        "NON_SECURITY": {
+          "precision": 1.0,
+          "recall": 0.918918918918919,
+          "f1": 0.9577464788732394,
+          "support": 37.0
+        },
+        "SNMP Agent Activation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2.0
+        },
+        "SNMP Community Access": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 4.0
+        }
+      },
+      "confidence_calibration": {
+        "bin_0.4_0.6_observed": 0.0,
+        "bin_0.4_0.6_count": 1,
+        "bin_0.6_0.8_observed": 0.8571,
+        "bin_0.6_0.8_count": 14,
+        "bin_0.8_1.0_observed": 1.0,
+        "bin_0.8_1.0_count": 39,
+        "expected_calibration_error": 0.1186
+      }
+    },
+    "hybrid": {
+      "total_examples": 54,
+      "concept_accuracy": 0.9444,
+      "concept_top3_accuracy": 0.9444,
+      "precision_macro": 0.8958,
+      "recall_macro": 0.9797,
+      "f1_macro": 0.9286,
+      "precision_weighted": 0.9583,
+      "recall_weighted": 0.9444,
+      "f1_weighted": 0.9474,
+      "field_accuracy": 1.0,
+      "value_accuracy": 0.6,
+      "exact_match_accuracy": 0.9444,
+      "unknown_detection_accuracy": 0.9189,
+      "ambiguous_detection_accuracy": 1.0,
+      "false_mapping_rate": 0.037,
+      "human_review_rate": 0.0185,
+      "per_class": {
+        "AMBIGUOUS": {
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
+          "f1": 0.9565217391304348,
+          "support": 11.0
+        },
+        "NON_SECURITY": {
+          "precision": 1.0,
+          "recall": 0.918918918918919,
+          "f1": 0.9577464788732394,
+          "support": 37.0
+        },
+        "SNMP Agent Activation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2.0
+        },
+        "SNMP Community Access": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 4.0
+        }
+      },
+      "confidence_calibration": null
+    }
+  },
+  "vendor_held_out": {
+    "Arista": {
+      "held_out_vendor": "Arista",
+      "train_size": 277,
+      "test_size": 42,
+      "train_mapped": 28,
+      "test_mapped": 0,
+      "metrics": {
+        "concept_accuracy": 1.0,
+        "concept_f1_macro": 1.0,
+        "field_accuracy": 0.0,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    },
+    "Cisco": {
+      "held_out_vendor": "Cisco",
+      "train_size": 178,
+      "test_size": 141,
+      "train_mapped": 20,
+      "test_mapped": 8,
+      "metrics": {
+        "concept_accuracy": 0.9078,
+        "concept_f1_macro": 0.6566,
+        "field_accuracy": 0.75,
+        "unknown_detection_accuracy": 0.9804,
+        "false_mapping_rate": 0.0142
+      }
+    },
+    "Extreme": {
+      "held_out_vendor": "Extreme",
+      "train_size": 306,
+      "test_size": 13,
+      "train_mapped": 28,
+      "test_mapped": 0,
+      "metrics": {
+        "concept_accuracy": 1.0,
+        "concept_f1_macro": 1.0,
+        "field_accuracy": 0.0,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    },
+    "Huawei": {
+      "held_out_vendor": "Huawei",
+      "train_size": 314,
+      "test_size": 5,
+      "train_mapped": 26,
+      "test_mapped": 2,
+      "metrics": {
+        "concept_accuracy": 1.0,
+        "concept_f1_macro": 1.0,
+        "field_accuracy": 1.0,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    },
+    "Juniper": {
+      "held_out_vendor": "Juniper",
+      "train_size": 271,
+      "test_size": 48,
+      "train_mapped": 14,
+      "test_mapped": 14,
+      "metrics": {
+        "concept_accuracy": 0.8333,
+        "concept_f1_macro": 0.5167,
+        "field_accuracy": 0.4286,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    },
+    "Mikrotik": {
+      "held_out_vendor": "Mikrotik",
+      "train_size": 314,
+      "test_size": 5,
+      "train_mapped": 25,
+      "test_mapped": 3,
+      "metrics": {
+        "concept_accuracy": 1.0,
+        "concept_f1_macro": 1.0,
+        "field_accuracy": 1.0,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    },
+    "Nokia": {
+      "held_out_vendor": "Nokia",
+      "train_size": 304,
+      "test_size": 15,
+      "train_mapped": 28,
+      "test_mapped": 0,
+      "metrics": {
+        "concept_accuracy": 1.0,
+        "concept_f1_macro": 1.0,
+        "field_accuracy": 0.0,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    },
+    "Silver-Peak": {
+      "held_out_vendor": "Silver-Peak",
+      "train_size": 315,
+      "test_size": 4,
+      "train_mapped": 28,
+      "test_mapped": 0,
+      "metrics": {
+        "concept_accuracy": 1.0,
+        "concept_f1_macro": 1.0,
+        "field_accuracy": 0.0,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    },
+    "Ubiquiti": {
+      "held_out_vendor": "Ubiquiti",
+      "train_size": 285,
+      "test_size": 34,
+      "train_mapped": 27,
+      "test_mapped": 1,
+      "metrics": {
+        "concept_accuracy": 1.0,
+        "concept_f1_macro": 1.0,
+        "field_accuracy": 1.0,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    },
+    "Vyatta": {
+      "held_out_vendor": "Vyatta",
+      "train_size": 309,
+      "test_size": 10,
+      "train_mapped": 28,
+      "test_mapped": 0,
+      "metrics": {
+        "concept_accuracy": 1.0,
+        "concept_f1_macro": 1.0,
+        "field_accuracy": 0.0,
+        "unknown_detection_accuracy": 1.0,
+        "false_mapping_rate": 0.0
+      }
+    }
+  },
+  "hard_negatives": {
+    "total_hard_negatives": 5,
+    "false_positives": 1,
+    "false_positive_rate": 0.2,
+    "examples": [
+      {
+        "text": "# snmp community string documentation",
+        "predicted": "SNMP Community Access",
+        "confidence": 0.8092806973508264,
+        "needs_review": false
+      }
+    ]
+  },
+  "human_in_the_loop": {
+    "total_unknown_processed": 20,
+    "suggestions": 20,
+    "approved": 2,
+    "rejected": 0,
+    "needs_review": 0,
+    "learned_mappings_stored": 2,
+    "nlp_produced_pass": false,
+    "nlp_produced_fail": false
+  },
+  "ablation": {
+    "deterministic_only": {
+      "concept_accuracy": 0.7222,
+      "concept_f1_macro": 0.3745,
+      "field_accuracy": 0.3333,
+      "unknown_detection": 1.0,
+      "false_mapping_rate": 0.0,
+      "human_review_rate": 0.0
+    },
+    "nlp_only": {
+      "concept_accuracy": 0.9444,
+      "concept_f1_macro": 0.9286,
+      "field_accuracy": 1.0,
+      "unknown_detection": 0.9189,
+      "false_mapping_rate": 0.037,
+      "human_review_rate": 0.0185
+    },
+    "hybrid": {
+      "concept_accuracy": 0.9444,
+      "concept_f1_macro": 0.9286,
+      "field_accuracy": 1.0,
+      "unknown_detection": 0.9189,
+      "false_mapping_rate": 0.037,
+      "human_review_rate": 0.0185
+    },
+    "hybrid_no_threshold": {
+      "concept_accuracy": 0.9444,
+      "concept_f1_macro": 0.9286,
+      "field_accuracy": 1.0,
+      "unknown_detection": 0.9189,
+      "false_mapping_rate": 0.037,
+      "human_review_rate": 0.0
+    }
+  },
+  "performance": {
+    "training_time_seconds": 0.094,
+    "inference_time_val_seconds": 0.036,
+    "inference_time_test_seconds": 0.034,
+    "total_pipeline_seconds": 2.485
+  },
+  "security_guarantees": {
+    "nlp_produced_pass": false,
+    "nlp_produced_fail": false,
+    "false_compliance_results": 0
+  },
+  "environment": {
+    "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]"
+  },
+  "data_limitations": {
+    "real_device_configurations": 0,
+    "total_labeled_security_examples": 28,
+    "security_classes_represented": 3,
+    "vendor_coverage": 12
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "classes": {
+    "fragment": {
+      "configs": 790,
+      "configs_all_agree": 790,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 12640,
+      "fields_agree": 12640,
+      "line_diffs": 0,
+      "verdicts": 10270,
+      "verdicts_agree": 10270
+    },
+    "full_config": {
+      "configs": 21,
+      "configs_all_agree": 21,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 336,
+      "fields_agree": 336,
+      "line_diffs": 0,
+      "verdicts": 273,
+      "verdicts_agree": 273
+    },
+    "real_production": {
+      "configs": 16,
+      "configs_all_agree": 16,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 256,
+      "fields_agree": 256,
+      "line_diffs": 0,
+      "verdicts": 208,
+      "verdicts_agree": 208
+    }
+  },
+  "reference": "reference_cisco_ios.jsonl",
+  "rulepack": "rulepack_cis_cisco_ios.json",
+  "rules": 13,
+  "total": {
+    "configs": 827,
+    "configs_all_agree": 827,
+    "errors_agree": 0,
+    "errors_disagree": 0,
+    "fields": 13232,
+    "fields_agree": 13232,
+    "line_diffs": 0,
+    "verdicts": 10751,
+    "verdicts_agree": 10751
+  }
+}

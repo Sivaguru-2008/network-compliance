@@ -1,0 +1,40 @@
+% Multi-NOS device-in-the-loop probe results across FRRouting and Arista cEOS (Full Trace).
+% Source: results/rq9_device_probe.tsv and results/rq9b_device_probe.tsv.
+\begin{table*}[t]
+\centering\footnotesize
+\begin{tabular}{@{}llp{5.4cm}ll@{}}
+\toprule
+Control & Verdict & Probe & Observed & Outcome \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Panel A: Open-Source NOS Proxy (FRRouting 10.5.1 on Linux)}} \\
+CIS-IOS-1.2.9 & PASS & seconds until the device closed an idle session & \textbf{4.5} & agree \\
+CIS-IOS-1.2.9 & FAIL & seconds until the device closed an idle session & 20.0 (cap) & agree \\
+VTY-ACCESS-CLASS & FAIL & session from 127.0.0.1, permitted by the ACL & admitted & harness check \\
+VTY-ACCESS-CLASS & FAIL & session from 127.0.0.2, outside the ACL & \textbf{refused} & conservative \\
+VTY-ACCESS-CLASS & FAIL & session from 127.0.0.2, ACL removed & admitted & agree \\
+CIS-IOS-1.4.1-1.4.2 & FAIL & credentials in the device's own config & plaintext absent & conservative \\
+CIS-IOS-1.4.1-1.4.2 & FAIL & credentials in the device's own config & plaintext present & agree \\
+CIS-IOS-1.6-BANNER & PASS & notice displayed before the login prompt & banner shown & agree \\
+CIS-IOS-1.6-BANNER & FAIL & notice displayed before the login prompt & no banner & agree \\
+CIS-IOS-1.2.2 & N\_REVIEW & management session read off a raw TCP socket & \textbf{plaintext} & conservative \\
+CIS-IOS-2.2.2-2.2.4 & FAIL & device log destination after a command & \textbf{grew} & conservative \\
+CIS-IOS-1.5.2-1.5.3 & PASS & every socket the device process listens on & VTY only & agree \\
+CIS-IOS-2.1-HTTP & N\_REVIEW & every socket the device process listens on & VTY only & conservative \\
+\emph{(assumption A5)} & n/a & log destination in the device's own \texttt{show running-config} & \textbf{absent} & A5 finding \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Panel B: Commercial Vendor NOS Container (Arista cEOS-lab 4.32.0F)}} \\
+CIS-IOS-1.4.1-1.4.2 & FAIL & credentials stored in config (\texttt{enable secret sha512}) & plaintext-absent & conservative \\
+CIS-IOS-1.2.2 & N\_REVIEW & cleartext telnet service (\texttt{management telnet no shutdown}) & port 23 listening & unmodeled dialect (safe) \\
+CIS-IOS-1.2.2 & N\_REVIEW & cleartext telnet service (\texttt{management telnet shutdown}) & port 23 closed & unmodeled dialect (safe) \\
+CIS-IOS-2.1-HTTP & N\_REVIEW & HTTP management plane (\texttt{management api http-commands}) & port 80/443 listening & unmodeled dialect (safe) \\
+CIS-IOS-2.1-HTTP & N\_REVIEW & HTTP management plane (\texttt{management api shutdown}) & port 80/443 closed & unmodeled dialect (safe) \\
+CIS-IOS-1.5.2-1.5.3 & FAIL & default community query (\texttt{snmpget -c public}) & community active & agree \\
+CIS-IOS-1.5.2-1.5.3 & PASS & default community removed (\texttt{snmpget -c public}) & request timeout & agree \\
+CIS-IOS-1.6-BANNER & PASS & login banner verification (\texttt{show banner login}) & banner-shown & agree \\
+CIS-IOS-2.2.2-2.2.4 & PASS & syslog egress verification (\texttt{logging host 127.0.0.1}) & 142 bytes egress & agree \\
+CIS-IOS-2.3-NTP & PASS & authoritative NTP synchronization (\texttt{show ntp associations}) & 1 active peer & agree \\
+\bottomrule
+\end{tabular}
+\caption{Full per-command traces for Layer 4 behavioral probing across live network operating systems (14 probes on FRRouting 10.5.1, 10 probes on Arista cEOS-lab 4.32.0F). Overall: 12 agreements, 6 conservative disagreements under modeled syntax, 4 unmodeled vendor dialect outcomes (safe against false pass), 1 harness check, 1 export-completeness check (A5), and \textbf{zero false assurances} (no non-compliant runtime state certified as PASS).}
+\label{tab:device-full}
+\end{table*}

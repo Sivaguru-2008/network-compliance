@@ -1,0 +1,336 @@
+{
+  "answerElements": [
+    {
+      "class": "org.batfish.datamodel.table.TableAnswerElement",
+      "metadata": {
+        "columnMetadata": [
+          {
+            "description": "Node",
+            "isKey": true,
+            "isValue": false,
+            "name": "Node",
+            "schema": "Node"
+          },
+          {
+            "description": "Names of AS path access lists",
+            "isKey": false,
+            "isValue": true,
+            "name": "AS_Path_Access_Lists",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of authentication keychains",
+            "isKey": false,
+            "isValue": true,
+            "name": "Authentication_Key_Chains",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of expressions for matching a community",
+            "isKey": false,
+            "isValue": true,
+            "name": "Community_Match_Exprs",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of expressions representing a community-set",
+            "isKey": false,
+            "isValue": true,
+            "name": "Community_Set_Exprs",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of expressions for matching a ommunity-set",
+            "isKey": false,
+            "isValue": true,
+            "name": "Community_Set_Match_Exprs",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of community-sets",
+            "isKey": false,
+            "isValue": true,
+            "name": "Community_Sets",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Configuration format of the node",
+            "isKey": false,
+            "isValue": true,
+            "name": "Configuration_Format",
+            "schema": "String"
+          },
+          {
+            "description": "Configured DNS servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "DNS_Servers",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Source interface to use for communicating with DNS servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "DNS_Source_Interface",
+            "schema": "String"
+          },
+          {
+            "description": "Default action (PERMIT, DENY) for traffic that traverses firewall zones (null for non-firewall nodes)",
+            "isKey": false,
+            "isValue": true,
+            "name": "Default_Cross_Zone_Action",
+            "schema": "String"
+          },
+          {
+            "description": "Default action (PERMIT, DENY) for traffic destined for this node",
+            "isKey": false,
+            "isValue": true,
+            "name": "Default_Inbound_Action",
+            "schema": "String"
+          },
+          {
+            "description": "Domain name of the node",
+            "isKey": false,
+            "isValue": true,
+            "name": "Domain_Name",
+            "schema": "String"
+          },
+          {
+            "description": "Hostname of the node",
+            "isKey": false,
+            "isValue": true,
+            "name": "Hostname",
+            "schema": "String"
+          },
+          {
+            "description": "Names of IKE Phase 1 keys",
+            "isKey": false,
+            "isValue": true,
+            "name": "IKE_Phase1_Keys",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of IKE Phase 1 policies",
+            "isKey": false,
+            "isValue": true,
+            "name": "IKE_Phase1_Policies",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of IKE Phase 1 proposals",
+            "isKey": false,
+            "isValue": true,
+            "name": "IKE_Phase1_Proposals",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "(Deprecated) Names of IPv6 filters (ACLs, firewall rule sets)",
+            "isKey": false,
+            "isValue": true,
+            "name": "IP6_Access_Lists",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of IPv4 filters (ACLs, firewall rule sets)",
+            "isKey": false,
+            "isValue": true,
+            "name": "IP_Access_Lists",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of IPSec peers",
+            "isKey": false,
+            "isValue": true,
+            "name": "IPsec_Peer_Configs",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of IPSec Phase 2 policies",
+            "isKey": false,
+            "isValue": true,
+            "name": "IPsec_Phase2_Policies",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of IPSec Phase 2 proposals",
+            "isKey": false,
+            "isValue": true,
+            "name": "IPsec_Phase2_Proposals",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of interfaces",
+            "isKey": false,
+            "isValue": true,
+            "name": "Interfaces",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Configured logging servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "Logging_Servers",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Source interface for communicating with logging servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "Logging_Source_Interface",
+            "schema": "String"
+          },
+          {
+            "description": "Configured NTP servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "NTP_Servers",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Source interface for communicating with NTP servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "NTP_Source_Interface",
+            "schema": "String"
+          },
+          {
+            "description": "Names of policy-based routing (PBR) policies",
+            "isKey": false,
+            "isValue": true,
+            "name": "PBR_Policies",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "(Deprecated) Names of structures that filter IPv6 routes (e.g., prefix lists)",
+            "isKey": false,
+            "isValue": true,
+            "name": "Route6_Filter_Lists",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of structures that filter IPv4 routes (e.g., prefix lists)",
+            "isKey": false,
+            "isValue": true,
+            "name": "Route_Filter_Lists",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of policies that manipulate routes (e.g., route maps)",
+            "isKey": false,
+            "isValue": true,
+            "name": "Routing_Policies",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Source interface to use for communicating with SNMP servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "SNMP_Source_Interface",
+            "schema": "String"
+          },
+          {
+            "description": "Configured SNMP trap servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "SNMP_Trap_Servers",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Configured TACACS servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "TACACS_Servers",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Source interface to use for communicating with TACACS servers",
+            "isKey": false,
+            "isValue": true,
+            "name": "TACACS_Source_Interface",
+            "schema": "String"
+          },
+          {
+            "description": "Names of VRFs present on the node",
+            "isKey": false,
+            "isValue": true,
+            "name": "VRFs",
+            "schema": "Set<String>"
+          },
+          {
+            "description": "Names of firewall zones on the node",
+            "isKey": false,
+            "isValue": true,
+            "name": "Zones",
+            "schema": "Set<String>"
+          }
+        ],
+        "textDesc": "Properties of node ${Node}."
+      },
+      "excludedRows": [],
+      "rows": [],
+      "summary": {
+        "notes": "Found 0 results",
+        "numFailed": 0,
+        "numPassed": 0,
+        "numResults": 0
+      },
+      "warnings": []
+    }
+  ],
+  "question": {
+    "class": "org.batfish.question.nodeproperties.NodePropertiesQuestion",
+    "nodes": "bbra_rtr|boza_rtr|rozb_rtr",
+    "properties": null,
+    "assertion": null,
+    "differential": false,
+    "displayHints": null,
+    "exclusions": null,
+    "includeOneTableKeys": true,
+    "instance": {
+      "description": "Returns configuration settings of nodes.",
+      "instanceName": "__nodeProperties_b6c841c6-949b-4199-b0b6-58a32af9648c",
+      "longDescription": "Lists global settings of devices in the network. Settings that are specific to interfaces, routing protocols, etc. are available via other questions.",
+      "orderedVariableNames": [
+        "nodes",
+        "properties"
+      ],
+      "tags": [
+        "configuration"
+      ],
+      "variables": {
+        "nodes": {
+          "allowedValues": [],
+          "description": "Include nodes matching this name or regex.",
+          "displayName": "Nodes",
+          "fields": null,
+          "longDescription": null,
+          "minElements": null,
+          "minLength": null,
+          "optional": true,
+          "type": "nodeSpec",
+          "value": "bbra_rtr|boza_rtr|rozb_rtr",
+          "values": []
+        },
+        "properties": {
+          "allowedValues": [],
+          "description": "Include properties matching this regex.",
+          "displayName": "Properties",
+          "fields": null,
+          "longDescription": null,
+          "minElements": null,
+          "minLength": null,
+          "optional": true,
+          "type": "nodePropertySpec",
+          "values": []
+        }
+      }
+    }
+  },
+  "status": "SUCCESS",
+  "summary": {
+    "notes": "Found 0 results",
+    "numFailed": 0,
+    "numPassed": 0,
+    "numResults": 0
+  }
+}

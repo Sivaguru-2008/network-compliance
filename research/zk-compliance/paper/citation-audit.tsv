@@ -1,0 +1,57 @@
+key	verdict	title_found	year	venue
+prabhu2020plankton	year 2019 vs 2020	Plankton: Scalable network configuration verification throug	2019	arXiv (Cornell University)
+abhashkumar2020tiramisu	match	Tiramisu: Fast Multilayer Network Verification	2020	Networked Systems Design and Implementation
+zhang2020incremental	match	Incremental Network Configuration Verification	2020	
+xiang2023distributed	error	HTTP Error 400: Bad Request		
+liu2023modular	match	Modular Data Plane Verification for Compositional Networks	2023	Proceedings of the ACM on Networking
+wen2024parallel	match	Scaling Data Plane Verification via Parallelization	2024	
+elhassany2017synthesis	match	Network-Wide Configuration Synthesis	2017	Lecture notes in computer science
+nagendra2021maverick	match	MAVERICK: Proactively detecting network control plane bugs u	2021	arXiv (Cornell University)
+mahajan2002bgp	match	Understanding BGP misconfiguration	2002	
+feamster2005rcc	match	Detecting BGP configuration faults with static analysis	2005	
+mai2011anteater	match	Debugging the data plane with anteater	2011	
+khurshid2013veriflow	match	VeriFlow: verifying network-wide invariants in real time	2013	
+beckett2016propane	year 2019 vs 2016	Don't mind the gap: Bridging network-wide objectives and dev	2019	ACM SIGCOMM Computer Communication Review
+elhassany2018netcomplete	not-found	NetComplete: Practical Network-Wide Configuration Synthesis 	2018	
+kim2011evolution	not-found	The Evolution of Network Configuration: A Tale of Two Campus	2011	
+benson2009complexity	match	Unraveling the complexity of network management	2009	
+fujita2025static	match	Proposal of an Automatic Verification Method for Network Con	2025	arXiv (Cornell University)
+nakamura2025extract	match	A Method to Automatically Extract a Network Device Configura	2025	arXiv (Cornell University)
+xu2013blame	match	Do not blame users for misconfigurations	2013	
+xu2015knobs	error	HTTP Error 400: Bad Request		
+bauer2011policy	match	Detecting and resolving policy misconfigurations in access-c	2011	ACM Transactions on Information and System Se
+rahman2023kubernetes	match	Security Misconfigurations in Open Source Kubernetes Manifes	2023	ACM Transactions on Software Engineering and 
+li2021injection	match	Challenges and opportunities: an in-depth empirical study on	2021	
+sun2020ctest	match	Testing Configuration Changes in Context to Prevent Producti	2020	Operating Systems Design and Implementation
+bufalino2025kubernetes	match	Inside Job: Defending Kubernetes Clusters Against Network Mi	2025	Proceedings of the ACM on Networking
+stoeckle2022scapolite	not-found	Hardening with Scapolite: A DevOps-Based Approach for Improv	2022	
+hardening2025paranoia	year 2026 vs 2025	From Paranoia to Compliance: The Bumpy Road of System Harden	2026	
+chen2006pbaprotocol	match	A protocol for property-based attestation	2006	
+haldar2004semantic	match	Semantic remote attestation: a virtual machine directed appr	2004	
+garfinkel2003terra	not-found	Terra: A Virtual Machine-Based Platform for Trusted Computin	2003	
+costan2016sgx	match	Intel SGX Explained.	2016	IACR Cryptology ePrint Archive
+parno2013pinocchio	match	Pinocchio: Nearly Practical Verifiable Computation	2013	
+bunz2018bulletproofs	match	Bulletproofs: Short Proofs for Confidential Transactions and	2018	
+bensasson2018stark	error	HTTP Error 400: Bad Request		
+gabizon2019plonk	match	PLONK: Permutations over Lagrange-bases for Oecumenical Noni	2019	IACR Cryptology ePrint Archive
+setty2020spartan	match	Spartan: Efficient and General-Purpose zkSNARKs Without Trus	2020	Lecture notes in computer science
+campanelli2022batch	match	Succinct Zero-Knowledge Batch Proofs for Set Accumulators	2022	Proceedings of the 2022 ACM SIGSAC Conference
+zhao2012spider	match	Private and verifiable interdomain routing decisions	2012	
+delignatlavaud2016cinderella	match	Cinderella: Turning Shabby X.509 Certificates into Elegant A	2016	
+shannon1948	match	A Mathematical Theory of Communication	1948	Bell System Technical Journal
+alvim2012gleakage	match	Measuring Information Leakage Using Generalized Gain Functio	2012	
+mccamant2008flow	match	Quantitative information flow as network flow capacity	2008	
+kopf2007modelbased	match	An information-theoretic model for adaptive side-channel att	2007	
+kleene1952	match	Introduction to Metamathematics	1952	Medical Entomology and Zoology
+belnap1977	match	A Useful Four-Valued Logic	1977	
+reiter1978cwa	match	On Closed World Data Bases	1978	
+bruns1999threevalued	match	Model Checking Partial State Spaces with 3-Valued Temporal L	1999	Lecture notes in computer science
+yang2011csmith	match	Finding and understanding bugs in C compilers	2011	
+le2014emi	match	Compiler validation via equivalence modulo inputs	2014	
+mckeeman1998differential	match	Differential Testing for Software.	1998	
+lian2023ciri	match	Configuration Validation with Large Language Models	2023	arXiv (Cornell University)
+lira2024zerotouch	match	Large Language Models for Zero Touch Network Configuration M	2024	IEEE Communications Magazine
+protogeros2026repair	match	Benchmarking LLM-Driven Network Configuration Repair	2026	Repository for Publications and Research Data
+asadli2026agentic	match	Evaluating Agentic Configuration Repair for Computer Network	2026	arXiv (Cornell University)
+xing2025qa	not-found	Understanding Network Behaviors Through Natural Language Que	2025	
+wang2025arena	match	A Network Arena for Benchmarking AI Agents on Network Troubl	2025	arXiv (Cornell University)

@@ -1,0 +1,49 @@
+=== inventory root 6dbf8ef24ffb625be7c1f3099e3602013f1815a26b04aa3683bf069be91df81e over AKs of: bbrb rozb roza
+=== golden policy  92b5458f7437b8e63d6a570b6696fc8af8cd88ff8f0df9f510e6d3931bd869d4
+=== proving roza under the lax golden policy
+config            /mnt/d/sih/dataset/real_world/cisco_ios/roza_rtr.cfg (15075 bytes)
+segments          3 (po2 20)
+cycles            total 2228224  user 1855144  paging 264120
+prove time        437.69 s
+verify time       57.9 ms
+seal size         806200 bytes; receipt 808510 bytes
+--- journal (all the verifier learns) ---
+rule pack sha256  9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9
+config commitment 09e964bdf867257e9ba3a3c3e8b4ed853fd5243d06c2841df54e9e1e033c456d
+golden policy     f5a4be52a0eae197f4113d8f17fc6810d32ee6b44ab9f629e66b859aa467c40d
+attestation key   048173bc0b5e35d4c8f8b515e63aadbf8152269c80abf143c4ca346071345f1aa7f4b505a9fef063b7a65e7985bae187af1825c767e7e2aa48ba8d3bb1082cd6fa
+nonce             9111c59f11ca1ad1ecec1f33745d43cf90764a239a1b71c81b2aff2dba1930ab
+exported at       1790620661 (unix)
+policy            Threshold { min_pass_percent: 80, critical: ["high"] }
+disclosure        threshold(false)
+=== proving roza's config under an unenrolled AK
+config            /mnt/d/sih/dataset/real_world/cisco_ios/roza_rtr.cfg (15075 bytes)
+segments          3 (po2 20)
+cycles            total 2228224  user 1853217  paging 264803
+prove time        502.39 s
+verify time       47.3 ms
+seal size         806200 bytes; receipt 808510 bytes
+--- journal (all the verifier learns) ---
+rule pack sha256  9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9
+config commitment 54edae8465aba3243d3a6349181e6ecc7f69f47699c3b475bbb3ca3056972c94
+golden policy     92b5458f7437b8e63d6a570b6696fc8af8cd88ff8f0df9f510e6d3931bd869d4
+attestation key   0427a8aafab0c208d2c2c788374cd9267ccd1981934d7dad00e7409da32cf928370f3f9d507d27b8fff526c5547d21afdd9e0b8861676895f6d38409ae4d6b4184
+nonce             a0cecc7983f52dc0d99ea8cbe505a5d5b2df53e7258b9186a6c316da4a91ca0a
+exported at       1790621106 (unix)
+policy            Threshold { min_pass_percent: 80, critical: ["high"] }
+disclosure        threshold(false)
+=== honest fleet
+=== omission (drop roza)
+=== duplication (bbrb twice)
+=== substitution (rogue AK)
+=== mixed golden policy
+=== RQ4 results
+case                                                                     stage   expected  observed  result  detail
+honest fleet, full public statement pinned                               verify  ACCEPT    ACCEPT    PASS    
+omission: fleet proof over 2 of 3 enrolled devices (T4)                  verify  REJECT    REJECT    PASS    REJECT: --expect-inventory mismatch (proof says 1b939836c101e904cd15bdc721d3faf8062d1fde28e00d45ac1940748ae6dd94)"
+duplication: one device's proof counted twice                            prove   REJECT    REJECT    PASS    not in strictly ascending order
+substitution: a member quoted by an unenrolled AK (Task 2b)              verify  REJECT    REJECT    PASS    REJECT: --expect-inventory mismatch (proof says 018dc846fa5488aa6aa36f6b1371663e7d540b1652e67a9b208fbd3314bd1aea)"
+mixed golden policy: one member under a different H(P_golden) (Task 2a)  prove   REJECT    REJECT    PASS    appraised against a different golden policy
+honest fleet, a different golden policy demanded                         verify  REJECT    REJECT    PASS    REJECT: --expect-golden mismatch (proof says 92b5458f7437b8e63d6a570b6696fc8af8cd88ff8f0df9f510e6d3931bd869d4)"
+honest fleet, wrong rule pack demanded                                   verify  REJECT    REJECT    PASS    REJECT: --expect-rulepack mismatch (proof says 9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9)"
+honest fleet, a weaker per-device policy demanded                        verify  REJECT    REJECT    PASS    REJECT: --expect-policy mismatch (proof says threshold:80:high)"

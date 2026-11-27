@@ -1,0 +1,177 @@
+{
+  "controls": 13,
+  "templates": 12,
+  "method": "exact enumeration over all 3^13 = 1,594,323 verdict vectors",
+  "priors": {
+    "template_eps0.02": {
+      "H_V_bits": 5.599,
+      "vectors_with_nonzero_probability": 1594323,
+      "policies": {
+        "full": {
+          "outputs": 1594323,
+          "shannon_leakage_bits": 5.599,
+          "min_entropy_leakage_bits": 3.934,
+          "attack_leakage_bits": 1.333,
+          "attack_guess_before": 0.397,
+          "attack_guess_after": 1.0
+        },
+        "counts": {
+          "outputs": 105,
+          "shannon_leakage_bits": 4.001,
+          "min_entropy_leakage_bits": 3.476,
+          "attack_leakage_bits": 1.111,
+          "attack_guess_before": 0.397,
+          "attack_guess_after": 0.8578
+        },
+        "threshold:100": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.397,
+          "attack_guess_after": 0.397
+        },
+        "threshold:80": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.397,
+          "attack_guess_after": 0.397
+        }
+      }
+    },
+    "template_eps0.05": {
+      "H_V_bits": 7.753,
+      "vectors_with_nonzero_probability": 1594323,
+      "policies": {
+        "full": {
+          "outputs": 1594323,
+          "shannon_leakage_bits": 7.753,
+          "min_entropy_leakage_bits": 4.471,
+          "attack_leakage_bits": 1.438,
+          "attack_guess_before": 0.369,
+          "attack_guess_after": 1.0
+        },
+        "counts": {
+          "outputs": 105,
+          "shannon_leakage_bits": 4.389,
+          "min_entropy_leakage_bits": 3.502,
+          "attack_leakage_bits": 0.899,
+          "attack_guess_before": 0.369,
+          "attack_guess_after": 0.688
+        },
+        "threshold:100": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.369,
+          "attack_guess_after": 0.369
+        },
+        "threshold:80": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.369,
+          "attack_guess_after": 0.369
+        }
+      }
+    },
+    "template_eps0.10": {
+      "H_V_bits": 10.555,
+      "vectors_with_nonzero_probability": 1594323,
+      "policies": {
+        "full": {
+          "outputs": 1594323,
+          "shannon_leakage_bits": 10.555,
+          "min_entropy_leakage_bits": 5.401,
+          "attack_leakage_bits": 1.618,
+          "attack_guess_before": 0.3259,
+          "attack_guess_after": 1.0
+        },
+        "counts": {
+          "outputs": 105,
+          "shannon_leakage_bits": 4.702,
+          "min_entropy_leakage_bits": 3.55,
+          "attack_leakage_bits": 0.586,
+          "attack_guess_before": 0.3259,
+          "attack_guess_after": 0.4892
+        },
+        "threshold:100": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.3259,
+          "attack_guess_after": 0.3259
+        },
+        "threshold:80": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.3259,
+          "attack_guess_after": 0.3259
+        }
+      }
+    },
+    "template_eps0.25": {
+      "H_V_bits": 16.082,
+      "vectors_with_nonzero_probability": 1594323,
+      "policies": {
+        "full": {
+          "outputs": 1594323,
+          "shannon_leakage_bits": 16.082,
+          "min_entropy_leakage_bits": 8.501,
+          "attack_leakage_bits": 2.18,
+          "attack_guess_before": 0.2207,
+          "attack_guess_after": 1.0
+        },
+        "counts": {
+          "outputs": 105,
+          "shannon_leakage_bits": 5.091,
+          "min_entropy_leakage_bits": 3.762,
+          "attack_leakage_bits": 0.151,
+          "attack_guess_before": 0.2207,
+          "attack_guess_after": 0.245
+        },
+        "threshold:100": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "min_entropy_leakage_bits": 0.0,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.2207,
+          "attack_guess_after": 0.2207
+        },
+        "threshold:80": {
+          "outputs": 2,
+          "shannon_leakage_bits": 0.0,
+          "min_entropy_leakage_bits": 0.001,
+          "attack_leakage_bits": 0.0,
+          "attack_guess_before": 0.2207,
+          "attack_guess_after": 0.2207
+        }
+      }
+    }
+  },
+  "worst_case_over_all_priors": {
+    "full": {
+      "distinct_outputs": 1594323,
+      "max_min_entropy_leakage_bits": 20.605
+    },
+    "counts": {
+      "distinct_outputs": 105,
+      "max_min_entropy_leakage_bits": 6.714
+    },
+    "threshold:100": {
+      "distinct_outputs": 2,
+      "max_min_entropy_leakage_bits": 1.0
+    },
+    "threshold:80": {
+      "distinct_outputs": 2,
+      "max_min_entropy_leakage_bits": 1.0
+    }
+  }
+}

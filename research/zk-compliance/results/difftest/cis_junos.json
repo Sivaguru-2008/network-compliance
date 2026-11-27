@@ -1,0 +1,51 @@
+{
+  "classes": {
+    "fragment": {
+      "configs": 368,
+      "configs_all_agree": 325,
+      "errors_agree": 43,
+      "errors_disagree": 0,
+      "fields": 5200,
+      "fields_agree": 5200,
+      "line_diffs": 0,
+      "verdicts": 4225,
+      "verdicts_agree": 4225
+    },
+    "full_config": {
+      "configs": 18,
+      "configs_all_agree": 18,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 288,
+      "fields_agree": 288,
+      "line_diffs": 0,
+      "verdicts": 234,
+      "verdicts_agree": 234
+    },
+    "real_production": {
+      "configs": 10,
+      "configs_all_agree": 10,
+      "errors_agree": 0,
+      "errors_disagree": 0,
+      "fields": 160,
+      "fields_agree": 160,
+      "line_diffs": 0,
+      "verdicts": 130,
+      "verdicts_agree": 130
+    }
+  },
+  "reference": "reference_juniper_junos.jsonl",
+  "rulepack": "rulepack_cis_juniper_junos.json",
+  "rules": 13,
+  "total": {
+    "configs": 396,
+    "configs_all_agree": 353,
+    "errors_agree": 43,
+    "errors_disagree": 0,
+    "fields": 5648,
+    "fields_agree": 5648,
+    "line_diffs": 0,
+    "verdicts": 4589,
+    "verdicts_agree": 4589
+  }
+}

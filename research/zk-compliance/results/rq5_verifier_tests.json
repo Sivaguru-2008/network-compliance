@@ -1,0 +1,71 @@
+{
+ "receipt": "nos/vm/e2e.sh succinct receipt (device testbed evidence)",
+ "rows": [
+  {
+   "threat": "-",
+   "case": "honest receipt, every public input pinned",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "result": "PASS",
+   "message": ""
+  },
+  {
+   "threat": "T1",
+   "case": "receipt bytes tampered (seal/journal)",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "message": "Error: verification indicates proof is invalid"
+  },
+  {
+   "threat": "T2",
+   "case": "quoted by an AK not in the inventory",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "message": "Error: \"REJECT: config was quoted by an attestation key not in the inventory\""
+  },
+  {
+   "threat": "T3",
+   "case": "replay: nonce not the one this verifier issued",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "message": "Error: \"REJECT: nonce is not the one this verifier issued (replay?)\""
+  },
+  {
+   "threat": "T3",
+   "case": "stale: export older than the freshness window",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "message": "Error: \"REJECT: device export is older than the allowed window\""
+  },
+  {
+   "threat": "T5",
+   "case": "weaker rule pack demanded (VTY timeout 600->6000)",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "message": "Error: \"REJECT: receipt was produced against a different rule pack\""
+  },
+  {
+   "threat": "T5",
+   "case": "a different disclosure policy demanded",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "message": "Error: \"REJECT: proof used policy threshold:60:high , not the one required\""
+  },
+  {
+   "threat": "T5",
+   "case": "a different golden software policy demanded",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "result": "PASS",
+   "message": "Error: \"REJECT: device was appraised against a different golden policy\""
+  }
+ ],
+ "passed": 8,
+ "total": 8
+}

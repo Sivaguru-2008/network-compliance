@@ -1,0 +1,17 @@
+[package]
+name = "zkaudit-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Config parser, Kleene evaluator and disclosure policies shared by the zkVM guest and host."
+
+[dependencies]
+postcard = { version = "1", default-features = false, features = ["alloc"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["std"] }
+# Real SHA-256 / P-256 for the TPM-quote fixture test (tests/attest_fixture.rs).
+sha2 = "0.10"
+p256 = { version = "0.13", features = ["ecdsa"] }

@@ -1,0 +1,15 @@
+class	applicable	detected	missed	false_pass	mean_collateral
+aaa	10	10	0	0	0.00
+banner	10	10	0	0	0.00
+credentials	10	10	0	0	0.00
+idle-timeout	10	10	0	0	0.00
+logging	10	10	0	0	0.00
+mgmt-acl	10	10	0	0	0.00
+mgmt-http	10	10	0	0	0.00
+mgmt-transport	10	10	0	0	0.00
+ntp	10	10	0	0	0.00
+password-policy	10	10	0	0	0.00
+snmp-default	10	10	0	0	0.00
+snmp-write	10	10	0	0	0.00
+ssh-version	13	13	0	0	0.00
+TOTAL	133	133	0	0	0.00

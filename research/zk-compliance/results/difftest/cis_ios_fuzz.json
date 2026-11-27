@@ -1,0 +1,29 @@
+{
+  "classes": {
+    "fuzz": {
+      "configs": 2000,
+      "configs_all_agree": 1791,
+      "errors_agree": 209,
+      "errors_disagree": 0,
+      "fields": 28656,
+      "fields_agree": 28656,
+      "line_diffs": 0,
+      "verdicts": 23283,
+      "verdicts_agree": 23283
+    }
+  },
+  "reference": "reference_fuzz.jsonl",
+  "rulepack": "rulepack_cis_cisco_ios.json",
+  "rules": 13,
+  "total": {
+    "configs": 2000,
+    "configs_all_agree": 1791,
+    "errors_agree": 209,
+    "errors_disagree": 0,
+    "fields": 28656,
+    "fields_agree": 28656,
+    "line_diffs": 0,
+    "verdicts": 23283,
+    "verdicts_agree": 23283
+  }
+}

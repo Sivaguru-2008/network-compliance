@@ -112,10 +112,12 @@ class PaloAltoParser(VendorParser):
     def detect(cls, config_text: str) -> float:
         if not config_text or not config_text.strip():
             return 0.0
-        # Palo Alto configs are XML files containing <configuration> and <deviceconfig> or <mgt-config>
+        # Palo Alto configs are XML files containing <config> or <configuration> and <deviceconfig> or <mgt-config>
         score = 0.0
-        if "<configuration" in config_text:
-            score += 0.5
+        if "<config" in config_text or "<configuration" in config_text:
+            score += 0.3
+        if "<devices" in config_text:
+            score += 0.2
         if "<deviceconfig" in config_text:
             score += 0.2
         if "<mgt-config" in config_text:

@@ -1,0 +1,326 @@
+{
+  "timestamp": "2026-09-04T07:25:06Z",
+  "total_files_scanned": 304,
+  "external_benchmarks_count": 122,
+  "public_reference_count": 182,
+  "duplicates_count": 2,
+  "provenance_breakdown": {
+    "TEST_FIXTURE": 22,
+    "SYNTHETIC": 117,
+    "PUBLIC_REFERENCE": 165
+  },
+  "dataset_breakdown": {
+    "Batfish Grammar Corpus": 5,
+    "Config2Spec WAN Zoo": 60,
+    "Metha Differential Testing": 32,
+    "NetConfEval": 25,
+    "Public Reference (a10_acos)": 2,
+    "Public Reference (alcatel_aos)": 1,
+    "Public Reference (arista_eos)": 5,
+    "NAPALM Driver Fixtures": 5,
+    "AWS VPC Reference": 56,
+    "Public Reference (barracuda_cloudgen)": 1,
+    "Check Point Gaia Reference": 26,
+    "Azure Network Reference": 2,
+    "Public Reference (cisco_asa)": 1,
+    "Public Reference (extreme_exos)": 1,
+    "F5 BIG-IP TMOS Reference": 22,
+    "Public Reference (forcepoint_ngfw)": 1,
+    "Public Reference (fortinet_fortios)": 3,
+    "Public Reference (hillstone_stoneos)": 1,
+    "Public Reference (hpe_aruba_aos_cx)": 1,
+    "Public Reference (hpe_aruba_aos_switch)": 1,
+    "Huawei VRP Test Corpus": 12,
+    "Public Reference (juniper_junos)": 1,
+    "MikroTik RouterOS Reference": 20,
+    "pfSense/OPNsense Reference": 3,
+    "Nokia Containerlab Reference": 1,
+    "Palo Alto Iron-Skillet": 8,
+    "Public Reference (ruckus_fastiron)": 1,
+    "Public Reference (sangfor_ngaf)": 1,
+    "Public Reference (sonicwall_sonicos)": 1,
+    "Public Reference (sophos_sfos)": 1,
+    "Public Reference (stormshield_sns)": 1,
+    "Public Reference (ubiquiti_edgeos)": 1,
+    "Public Reference (versa_versos)": 1,
+    "Public Reference (watchguard_fireware)": 1
+  },
+  "platform_detection": {
+    "unrecognized_or_non_config": 155,
+    "arista_eos": 7,
+    "cisco_ios": 62,
+    "a10_acos": 3,
+    "ubiquiti_edgeos": 2,
+    "alcatel_aos": 1,
+    "barracuda_cloudgen": 1,
+    "checkpoint_gaia": 1,
+    "cisco_asa": 1,
+    "extreme_exos": 1,
+    "f5_bigip_tmos": 22,
+    "forcepoint_ngfw": 1,
+    "versa_versos": 2,
+    "fortinet_fortios": 3,
+    "hillstone_stoneos": 1,
+    "hpe_aruba_aos_cx": 1,
+    "hpe_aruba": 1,
+    "huawei_vrp": 2,
+    "juniper_junos": 1,
+    "mikrotik_routeros": 20,
+    "ubiquiti": 1,
+    "netgate_pfsense": 1,
+    "nokia_sros": 1,
+    "paloalto_panos": 7,
+    "pfsense": 1,
+    "ruckus_fastiron": 1,
+    "sangfor_ngaf": 1,
+    "sophos_sfos": 1,
+    "stormshield": 1,
+    "watchguard": 1
+  },
+  "parser_success": {
+    "arista_eos": 7,
+    "cisco_ios": 62,
+    "a10_acos": 3,
+    "ubiquiti_edgeos": 2,
+    "alcatel_aos": 1,
+    "barracuda_cloudgen": 1,
+    "checkpoint_gaia": 1,
+    "cisco_asa": 1,
+    "extreme_exos": 1,
+    "f5_bigip_tmos": 22,
+    "forcepoint_ngfw": 1,
+    "versa_versos": 2,
+    "fortinet_fortios": 3,
+    "hillstone_stoneos": 1,
+    "hpe_aruba_aos_cx": 1,
+    "hpe_aruba": 1,
+    "huawei_vrp": 2,
+    "juniper_junos": 1,
+    "mikrotik_routeros": 20,
+    "ubiquiti": 1,
+    "netgate_pfsense": 1,
+    "nokia_sros": 1,
+    "paloalto_panos": 7,
+    "pfsense": 1,
+    "ruckus_fastiron": 1,
+    "sangfor_ngaf": 1,
+    "sophos_sfos": 1,
+    "stormshield": 1,
+    "watchguard": 1
+  },
+  "parser_failures": {
+    "a10_acos": 0,
+    "alcatel_aos": 0,
+    "arista_eos": 0,
+    "barracuda_cloudgen": 0,
+    "checkpoint_gaia": 0,
+    "cisco_asa": 0,
+    "cisco_ios": 0,
+    "extreme_exos": 0,
+    "f5_bigip_tmos": 0,
+    "forcepoint_ngfw": 0,
+    "fortinet_fortios": 0,
+    "hillstone_stoneos": 0,
+    "hpe_aruba": 0,
+    "hpe_aruba_aos_cx": 0,
+    "huawei_vrp": 0,
+    "juniper_junos": 0,
+    "mikrotik_routeros": 0,
+    "netgate_pfsense": 0,
+    "nokia_sros": 0,
+    "paloalto_panos": 0,
+    "pfsense": 0,
+    "ruckus_fastiron": 0,
+    "sangfor_ngaf": 0,
+    "sophos_sfos": 0,
+    "stormshield": 0,
+    "ubiquiti": 0,
+    "ubiquiti_edgeos": 0,
+    "versa_versos": 0,
+    "watchguard": 0
+  },
+  "semantic_observations": {
+    "arista_eos": 88,
+    "cisco_ios": 928,
+    "a10_acos": 22,
+    "ubiquiti_edgeos": 27,
+    "alcatel_aos": 14,
+    "barracuda_cloudgen": 11,
+    "checkpoint_gaia": 31,
+    "cisco_asa": 12,
+    "extreme_exos": 21,
+    "f5_bigip_tmos": 352,
+    "forcepoint_ngfw": 6,
+    "versa_versos": 32,
+    "fortinet_fortios": 92,
+    "hillstone_stoneos": 5,
+    "hpe_aruba_aos_cx": 21,
+    "hpe_aruba": 16,
+    "huawei_vrp": 40,
+    "juniper_junos": 19,
+    "mikrotik_routeros": 444,
+    "ubiquiti": 14,
+    "netgate_pfsense": 11,
+    "nokia_sros": 16,
+    "paloalto_panos": 175,
+    "pfsense": 12,
+    "ruckus_fastiron": 19,
+    "sangfor_ngaf": 5,
+    "sophos_sfos": 0,
+    "stormshield": 18,
+    "watchguard": 34
+  },
+  "compliance_summary": {
+    "arista_eos": {
+      "passed": 21,
+      "failed": 70,
+      "total_controls": 91
+    },
+    "cisco_ios": {
+      "passed": 188,
+      "failed": 618,
+      "total_controls": 806
+    },
+    "a10_acos": {
+      "passed": 8,
+      "failed": 31,
+      "total_controls": 39
+    },
+    "ubiquiti_edgeos": {
+      "passed": 10,
+      "failed": 16,
+      "total_controls": 26
+    },
+    "alcatel_aos": {
+      "passed": 6,
+      "failed": 7,
+      "total_controls": 13
+    },
+    "barracuda_cloudgen": {
+      "passed": 5,
+      "failed": 8,
+      "total_controls": 13
+    },
+    "checkpoint_gaia": {
+      "passed": 7,
+      "failed": 6,
+      "total_controls": 13
+    },
+    "cisco_asa": {
+      "passed": 6,
+      "failed": 7,
+      "total_controls": 13
+    },
+    "extreme_exos": {
+      "passed": 7,
+      "failed": 6,
+      "total_controls": 13
+    },
+    "f5_bigip_tmos": {
+      "passed": 130,
+      "failed": 156,
+      "total_controls": 286
+    },
+    "forcepoint_ngfw": {
+      "passed": 2,
+      "failed": 11,
+      "total_controls": 13
+    },
+    "versa_versos": {
+      "passed": 15,
+      "failed": 11,
+      "total_controls": 26
+    },
+    "fortinet_fortios": {
+      "passed": 12,
+      "failed": 27,
+      "total_controls": 39
+    },
+    "hillstone_stoneos": {
+      "passed": 2,
+      "failed": 11,
+      "total_controls": 13
+    },
+    "hpe_aruba_aos_cx": {
+      "passed": 9,
+      "failed": 4,
+      "total_controls": 13
+    },
+    "hpe_aruba": {
+      "passed": 9,
+      "failed": 4,
+      "total_controls": 13
+    },
+    "huawei_vrp": {
+      "passed": 14,
+      "failed": 12,
+      "total_controls": 26
+    },
+    "juniper_junos": {
+      "passed": 6,
+      "failed": 7,
+      "total_controls": 13
+    },
+    "mikrotik_routeros": {
+      "passed": 64,
+      "failed": 196,
+      "total_controls": 260
+    },
+    "ubiquiti": {
+      "passed": 8,
+      "failed": 5,
+      "total_controls": 13
+    },
+    "netgate_pfsense": {
+      "passed": 5,
+      "failed": 8,
+      "total_controls": 13
+    },
+    "nokia_sros": {
+      "passed": 8,
+      "failed": 5,
+      "total_controls": 13
+    },
+    "paloalto_panos": {
+      "passed": 41,
+      "failed": 50,
+      "total_controls": 91
+    },
+    "pfsense": {
+      "passed": 7,
+      "failed": 6,
+      "total_controls": 13
+    },
+    "ruckus_fastiron": {
+      "passed": 5,
+      "failed": 8,
+      "total_controls": 13
+    },
+    "sangfor_ngaf": {
+      "passed": 1,
+      "failed": 12,
+      "total_controls": 13
+    },
+    "sophos_sfos": {
+      "passed": 0,
+      "failed": 13,
+      "total_controls": 13
+    },
+    "stormshield": {
+      "passed": 5,
+      "failed": 8,
+      "total_controls": 13
+    },
+    "watchguard": {
+      "passed": 11,
+      "failed": 2,
+      "total_controls": 13
+    }
+  },
+  "performance": {
+    "total_time_seconds": 11.532,
+    "avg_latency_ms": 35.66,
+    "throughput_configs_per_sec": 26.4
+  },
+  "sample_failures": []
+}

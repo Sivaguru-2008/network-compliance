@@ -1,0 +1,21 @@
+{
+  "n_samples": 202,
+  "n_classes": 5,
+  "classes": [
+    "AMBIGUOUS",
+    "NON_SECURITY",
+    "SNMP Agent Activation",
+    "SNMP Community Access",
+    "Session Idle Inactivity Timeout"
+  ],
+  "class_distribution": {
+    "AMBIGUOUS": 17,
+    "NON_SECURITY": 169,
+    "SNMP Agent Activation": 3,
+    "SNMP Community Access": 11,
+    "Session Idle Inactivity Timeout": 2
+  },
+  "random_seed": 42,
+  "model_type": "TF-IDF + Logistic Regression",
+  "feature_pipeline": "word(1,2) + char_wb(3,5)"
+}

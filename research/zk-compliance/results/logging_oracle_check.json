@@ -1,0 +1,48 @@
+{
+ "claim_checked": "an AST regex matches `logging event link-status` as a remote syslog host",
+ "cases": {
+  "interface-level logging event link-status": {
+   "paper_regex": {
+    "matches": [],
+    "calls_it_a_host": false
+   },
+   "oracle_regex": {
+    "matches": [],
+    "calls_it_a_host": false
+   }
+  },
+  "top-level logging event link-status": {
+   "paper_regex": {
+    "matches": [
+     "logging event link-status"
+    ],
+    "calls_it_a_host": true
+   },
+   "oracle_regex": {
+    "matches": [
+     "logging event link-status"
+    ],
+    "calls_it_a_host": true
+   }
+  },
+  "logging buffered only (no remote host)": {
+   "paper_regex": {
+    "matches": [
+     "logging buffered 4096"
+    ],
+    "calls_it_a_host": true
+   },
+   "oracle_regex": {
+    "matches": [
+     "logging buffered 4096"
+    ],
+    "calls_it_a_host": true
+   }
+  }
+ },
+ "oracle_logging_control_verdicts": {
+  "zk=FAIL oracle=FAIL": 26,
+  "zk=PASS oracle=PASS": 11
+ },
+ "note": "CiscoConfParse2 matches ^ against the line text including indentation, so an interface-level line never matches a ^logging query; only a top-level line can."
+}

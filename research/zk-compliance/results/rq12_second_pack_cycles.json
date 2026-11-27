@@ -1,0 +1,10 @@
+{
+ "rulepack_cis_cisco_ios": {
+  "bbrb": 498345,
+  "yoza": 3111638
+ },
+ "rulepack_stig_cisco_ios": {
+  "bbrb": 495053,
+  "yoza": 3108333
+ }
+}

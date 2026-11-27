@@ -872,6 +872,10 @@ def platform_key(baseline: SecurityBaselineModel) -> str:
         return "ruckus_fastiron"
     if baseline.provenance.vendor == "ubiquiti" and baseline.provenance.os_family == "edgeos":
         return "ubiquiti_edgeos"
+    if baseline.provenance.vendor == "aws":
+        return "aws_security_group"
+    if baseline.provenance.vendor == "azure":
+        return "azure_nsg"
     return f"{baseline.provenance.vendor}_{baseline.provenance.os_family}"
 
 

@@ -1,0 +1,6 @@
+# Fedora 42+ merges /usr/local/sbin into /usr/local/bin, and file contexts match the
+# real path, so the exporter is labelled under bin/ (sbin/ kept for unmerged systems).
+/usr/local/bin/zk-exporter	--	gen_context(system_u:object_r:zkexporter_exec_t,s0)
+/usr/local/sbin/zk-exporter	--	gen_context(system_u:object_r:zkexporter_exec_t,s0)
+/dev/tpm0	-c	gen_context(system_u:object_r:zk_tpm_device_t,s0)
+/dev/tpmrm0	-c	gen_context(system_u:object_r:zk_tpm_device_t,s0)

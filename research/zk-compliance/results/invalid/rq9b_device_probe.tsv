@@ -1,0 +1,11 @@
+scenario	control	auditor_verdict	probe	observed	device_compliant	outcome
+credentials_hashed	CIS-IOS-1.4.1-1.4.2	FAIL	the device's own config, credentials stored as	plaintext-absent	yes	conservative
+telnet_on	CIS-IOS-1.2.2	NEEDS_REVIEW	device listening on the telnet port (23)	yes	no	unmodeled dialect (safe)
+telnet_off	CIS-IOS-1.2.2	NEEDS_REVIEW	device listening on the telnet port (23)	no	yes	unmodeled dialect (safe)
+http_on	CIS-IOS-2.1-HTTP-SERVER	NEEDS_REVIEW	device listening on an HTTP management port (80/443)	yes/no	no	unmodeled dialect (safe)
+http_off	CIS-IOS-2.1-HTTP-SERVER	NEEDS_REVIEW	device listening on an HTTP management port (80/443)	no/no	yes	unmodeled dialect (safe)
+snmp_default	CIS-IOS-1.5.2-1.5.3	FAIL	default community query (snmpget -c public)	community active	no	agree
+snmp_none	CIS-IOS-1.5.2-1.5.3	PASS	default community query (snmpget -c public)	request timeout	yes	agree
+banner_on	CIS-IOS-1.6-LOGIN-BANNER	PASS	banner the device reports it will show	banner-shown	yes	agree
+logging_ntp	CIS-IOS-2.2.2-2.2.4	PASS	bytes the device sent to the configured syslog host	142	yes	agree
+logging_ntp	CIS-IOS-2.3-NTP-CONFIGURED	PASS	device has an NTP association for the configured server	1	yes	agree

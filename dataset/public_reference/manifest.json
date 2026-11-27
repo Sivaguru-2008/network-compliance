@@ -1,0 +1,1822 @@
+[
+  {
+    "file": "dataset\\public_reference\\a10_acos\\a10_acos_adc.conf",
+    "filename": "a10_acos_adc.conf",
+    "size_bytes": 399,
+    "sha256": "2a53c6ff10c141182596a5a281205edc298a477d2f0e58c81e0f364c955466e6",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (a10_acos)",
+    "detected_platform": "a10_acos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\a10_acos\\a10_thunder_adc_lb42.cfg",
+    "filename": "a10_thunder_adc_lb42.cfg",
+    "size_bytes": 24559,
+    "sha256": "62b5d16d1914338db35924b173b552bc82701ee16aafd79f983fa79a0d4657b3",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (a10_acos)",
+    "detected_platform": "ubiquiti_edgeos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\alcatel_aos\\alcatel_aos_switch.conf",
+    "filename": "alcatel_aos_switch.conf",
+    "size_bytes": 237,
+    "sha256": "1f4be1ce5b19df1301be6bfd70e1892135316b999fcdb786aeba684922b76b29",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (alcatel_aos)",
+    "detected_platform": "alcatel_aos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\arista_eos\\arista_avd_leaf1a.cfg",
+    "filename": "arista_avd_leaf1a.cfg",
+    "size_bytes": 32792,
+    "sha256": "f2d1fbf65f807b5c903894bcc5d5764143a02e17ebebd68aeea399763302c830",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (arista_eos)",
+    "detected_platform": "arista_eos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\arista_eos\\arista_avd_spine1.cfg",
+    "filename": "arista_avd_spine1.cfg",
+    "size_bytes": 5380,
+    "sha256": "bc84b2dbf822a2c38e31c900771990c47658712a8433c6539bf002fba2fa3f1b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (arista_eos)",
+    "detected_platform": "arista_eos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\arista_eos\\arista_avd_spine2.cfg",
+    "filename": "arista_avd_spine2.cfg",
+    "size_bytes": 5380,
+    "sha256": "64b400c5d28f0e5ea76c960665b3a72efda741f3157aab68e4da9847dc792330",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (arista_eos)",
+    "detected_platform": "arista_eos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\arista_eos\\arista_dc1_leaf1a.cfg",
+    "filename": "arista_dc1_leaf1a.cfg",
+    "size_bytes": 7114,
+    "sha256": "dca6f1627b81097a8daee86ed8a302cb534b0d8564e33739c24d10c2f74cf805",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (arista_eos)",
+    "detected_platform": "arista_eos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\arista_eos\\arista_dc1_spine1.cfg",
+    "filename": "arista_dc1_spine1.cfg",
+    "size_bytes": 5372,
+    "sha256": "1b692ad81736991a9f3f0c03e2623066d90387c18f538a03e26f6de9f19b80a4",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (arista_eos)",
+    "detected_platform": "arista_eos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\arista_eos\\arista_napalm_running.cfg",
+    "filename": "arista_napalm_running.cfg",
+    "size_bytes": 950,
+    "sha256": "5c3ac19bb7f0c1d27481f4a774eeaacc18fe6e8c2f534fa6526bd76e239d0dbd",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "NAPALM Driver Fixtures",
+    "detected_platform": "arista_eos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_.pre-commit-config.yaml",
+    "filename": "aws_vpc_.pre-commit-config.yaml",
+    "size_bytes": 287,
+    "sha256": "d126be34ad296062350e2fe33e705e3279360311ae0ab60e1e1659e9f1fb6a6e",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_.terraform-docs.yaml",
+    "filename": "aws_vpc_.terraform-docs.yaml",
+    "size_bytes": 286,
+    "sha256": "7b8045334ddcc757e79d799d3546c78d3e4165cc2a8953affa95c485c18b8199",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_data.tf",
+    "filename": "aws_vpc_data.tf",
+    "size_bytes": 10017,
+    "sha256": "405da1308566a0cfb01d0120fda83db2a082719ab356358f5e0dc239e6be7532",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_main.tf",
+    "filename": "aws_vpc_examples_advanced_main.tf",
+    "size_bytes": 1170,
+    "sha256": "8322d6a05872f3a8b3e778b762f29addcc6c833d061577b2e48bdca9bc5bfe69",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_outputs.tf",
+    "filename": "aws_vpc_examples_advanced_outputs.tf",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_providers.tf",
+    "filename": "aws_vpc_examples_advanced_providers.tf",
+    "size_bytes": 218,
+    "sha256": "5ec4d048cc246bd769ce4dbfc3e8b946d503b54c9c63e9c270e4d0fcc9797342",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_advanced_variables.tf",
+    "filename": "aws_vpc_examples_advanced_variables.tf",
+    "size_bytes": 104,
+    "sha256": "1d2312035546ff063e3afe63b94752bfd6c2fc6cc3e617af9aa51121d7b19397",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_basic_main.tf",
+    "filename": "aws_vpc_examples_basic_main.tf",
+    "size_bytes": 958,
+    "sha256": "feafeb70b019f5f69b394cb1bdec53484090eb198dd578260ead13f2b15cfd80",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_basic_outputs.tf",
+    "filename": "aws_vpc_examples_basic_outputs.tf",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_basic_providers.tf",
+    "filename": "aws_vpc_examples_basic_providers.tf",
+    "size_bytes": 218,
+    "sha256": "5ec4d048cc246bd769ce4dbfc3e8b946d503b54c9c63e9c270e4d0fcc9797342",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_basic_variables.tf",
+    "filename": "aws_vpc_examples_basic_variables.tf",
+    "size_bytes": 104,
+    "sha256": "1d2312035546ff063e3afe63b94752bfd6c2fc6cc3e617af9aa51121d7b19397",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_cwan_policy.tf",
+    "filename": "aws_vpc_examples_cloud_wan_cwan_policy.tf",
+    "size_bytes": 943,
+    "sha256": "b6a8a3818478a03b2fc08b66144ab8b71a1f768631a87bbef699c620dc60e853",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_main.tf",
+    "filename": "aws_vpc_examples_cloud_wan_main.tf",
+    "size_bytes": 2785,
+    "sha256": "a7d5eb26c48d4a1dbae105cc1eb963cbfe29238a0474011dfebe726701a2b065",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_outputs.tf",
+    "filename": "aws_vpc_examples_cloud_wan_outputs.tf",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_providers.tf",
+    "filename": "aws_vpc_examples_cloud_wan_providers.tf",
+    "size_bytes": 401,
+    "sha256": "f67d6cf82f1d49b3190dad776f8cd59c3e2ca153e9c576098e394cc3b890c00b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_cloud_wan_variables.tf",
+    "filename": "aws_vpc_examples_cloud_wan_variables.tf",
+    "size_bytes": 240,
+    "sha256": "a7a341f1b7a1e5c3f6d04cf0f1d196521085167c94c9c9b1ff877650a34be25b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_main.tf",
+    "filename": "aws_vpc_examples_ipam_main.tf",
+    "size_bytes": 600,
+    "sha256": "61bb4b531d9a9cc231974c1c6d5d540cf7cc745f54c42289a6d34f0b966c935c",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_outputs.tf",
+    "filename": "aws_vpc_examples_ipam_outputs.tf",
+    "size_bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_providers.tf",
+    "filename": "aws_vpc_examples_ipam_providers.tf",
+    "size_bytes": 218,
+    "sha256": "5ec4d048cc246bd769ce4dbfc3e8b946d503b54c9c63e9c270e4d0fcc9797342",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_secondary_cidr_main.tf",
+    "filename": "aws_vpc_examples_ipam_secondary_cidr_main.tf",
+    "size_bytes": 1713,
+    "sha256": "91e3917bec28a66ae4e7347538150eabb300bedf0f53b5671b8b83897332ef4e",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_secondary_cidr_outputs.tf",
+    "filename": "aws_vpc_examples_ipam_secondary_cidr_outputs.tf",
+    "size_bytes": 272,
+    "sha256": "17587c18d08f686a237573f0454c6b80cc1dd94cb19b953f44ec07ac70dfa54b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_secondary_cidr_providers.tf",
+    "filename": "aws_vpc_examples_ipam_secondary_cidr_providers.tf",
+    "size_bytes": 218,
+    "sha256": "53e8dca779a82c631e1505a500c9d7bacbff7d3c3ec83a988db3441a88da26b6",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_secondary_cidr_variables.tf",
+    "filename": "aws_vpc_examples_ipam_secondary_cidr_variables.tf",
+    "size_bytes": 107,
+    "sha256": "d7001f12d80699e635465ea88ee984978e4f214041b6f8e921863288d2d237ee",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_ipam_variables.tf",
+    "filename": "aws_vpc_examples_ipam_variables.tf",
+    "size_bytes": 104,
+    "sha256": "1d2312035546ff063e3afe63b94752bfd6c2fc6cc3e617af9aa51121d7b19397",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_nat_byoip_main.tf",
+    "filename": "aws_vpc_examples_nat_byoip_main.tf",
+    "size_bytes": 1459,
+    "sha256": "ae61d6e4d73fa31ab107deecf8f9481b0785a9c05217824cecd7e86ca21eceb1",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_nat_byoip_outputs.tf",
+    "filename": "aws_vpc_examples_nat_byoip_outputs.tf",
+    "size_bytes": 701,
+    "sha256": "44f72df5b2a57c5b49f07a775efcf9d0c02a2aeaa73c908ef2e3e240f009baa3",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_nat_byoip_providers.tf",
+    "filename": "aws_vpc_examples_nat_byoip_providers.tf",
+    "size_bytes": 193,
+    "sha256": "564c5244d8ba340282c1e62c1858e40bb7637925a23f975ea778f4e51e3d3b01",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_nat_byoip_variables.tf",
+    "filename": "aws_vpc_examples_nat_byoip_variables.tf",
+    "size_bytes": 452,
+    "sha256": "9656a303e714801f4e7c5cf69ba84576a336f2cec9b660fb2db6c4374a3550bd",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_transit_gateway_main.tf",
+    "filename": "aws_vpc_examples_transit_gateway_main.tf",
+    "size_bytes": 1633,
+    "sha256": "f3971d514f1a88699ee692e430e54d280f1ca5b38a0f4df4a74ea8faa33ae9aa",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_transit_gateway_outputs.tf",
+    "filename": "aws_vpc_examples_transit_gateway_outputs.tf",
+    "size_bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_transit_gateway_providers.tf",
+    "filename": "aws_vpc_examples_transit_gateway_providers.tf",
+    "size_bytes": 220,
+    "sha256": "4f49f9bfdd9467c4057ed1be9d852dfc9db9900fcb39bf244955cf7839c4ea2b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_transit_gateway_variables.tf",
+    "filename": "aws_vpc_examples_transit_gateway_variables.tf",
+    "size_bytes": 270,
+    "sha256": "f80093a0cb8abfe5ea2b54259d626535faf9f5c805749b159d30aa792545125e",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_main.tf",
+    "filename": "aws_vpc_examples_vpc_lattice_main.tf",
+    "size_bytes": 1474,
+    "sha256": "1d3df55800274fd4239f657bae550f4b35801189ec63399c582ca8eea20da1f1",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_outputs.tf",
+    "filename": "aws_vpc_examples_vpc_lattice_outputs.tf",
+    "size_bytes": 1,
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_providers.tf",
+    "filename": "aws_vpc_examples_vpc_lattice_providers.tf",
+    "size_bytes": 220,
+    "sha256": "4f49f9bfdd9467c4057ed1be9d852dfc9db9900fcb39bf244955cf7839c4ea2b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_examples_vpc_lattice_variables.tf",
+    "filename": "aws_vpc_examples_vpc_lattice_variables.tf",
+    "size_bytes": 104,
+    "sha256": "cfa0cd5afdce8e2b4f1b1d7882ca9f7d3d0c2d6445610f72edaf06ceecc522e9",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_main.tf",
+    "filename": "aws_vpc_main.tf",
+    "size_bytes": 24295,
+    "sha256": "5709085262c2e0c84d9a879112a16d19ae8636a675a0d32fc57b60a660136f26",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_ipv6_main.tf",
+    "filename": "aws_vpc_modules_calculate_subnets_ipv6_main.tf",
+    "size_bytes": 1175,
+    "sha256": "ee7e040377a4a4fee5891718ebca52469fb518ad50ad64d89fe2568a59b95f71",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_ipv6_outputs.tf",
+    "filename": "aws_vpc_modules_calculate_subnets_ipv6_outputs.tf",
+    "size_bytes": 265,
+    "sha256": "edc1828285a08c66425af59a550e8c1b21e690a73fc591ff59bd5a8557b2144a",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_ipv6_providers.tf",
+    "filename": "aws_vpc_modules_calculate_subnets_ipv6_providers.tf",
+    "size_bytes": 233,
+    "sha256": "d3d67c24463d0564493ceec67c39aacbad57cd8fac2e9d4ae03fada575e03976",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_ipv6_variables.tf",
+    "filename": "aws_vpc_modules_calculate_subnets_ipv6_variables.tf",
+    "size_bytes": 542,
+    "sha256": "fd07d2b2548843aa83c79aaa31723a302b8dbd7b808135361b30d87c894990ba",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_main.tf",
+    "filename": "aws_vpc_modules_calculate_subnets_main.tf",
+    "size_bytes": 2430,
+    "sha256": "6d29ca884f6483a5671b8e2bb138274efa6addd0cceae3a28013435d17fcc24b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_outputs.tf",
+    "filename": "aws_vpc_modules_calculate_subnets_outputs.tf",
+    "size_bytes": 412,
+    "sha256": "60904e304fa5f6cad1cc0782d5894fe6bb1b25d0fae22631bfce97b77a968e54",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_providers.tf",
+    "filename": "aws_vpc_modules_calculate_subnets_providers.tf",
+    "size_bytes": 151,
+    "sha256": "9a51931753f5fe932d2e7f67475c42b767b3bfc0c81185410ca51265fc7ccf61",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_calculate_subnets_variables.tf",
+    "filename": "aws_vpc_modules_calculate_subnets_variables.tf",
+    "size_bytes": 713,
+    "sha256": "0b925b765c0f52108781b6fe98227c51de2bad5e5fabbc7fc057b54f4c28ea06",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_main.tf",
+    "filename": "aws_vpc_modules_flow_logs_main.tf",
+    "size_bytes": 3871,
+    "sha256": "8ae8dd85a302ccb5090aed72f642d73a558e5825d27b822b39bef77ffbfaf266",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_modules_s3_log_bucket_main.tf",
+    "filename": "aws_vpc_modules_flow_logs_modules_s3_log_bucket_main.tf",
+    "size_bytes": 1091,
+    "sha256": "1aecf9296a20f11c53f1eee384f8b2b1f0ed4a9de1d56e0b3eea22bfb3745b4b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_modules_s3_log_bucket_outputs.tf",
+    "filename": "aws_vpc_modules_flow_logs_modules_s3_log_bucket_outputs.tf",
+    "size_bytes": 170,
+    "sha256": "e99bc94a96407f25a66b332e1a7eff7c5a38eba114c9b96717458f33a383c3bc",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_modules_s3_log_bucket_providers.tf",
+    "filename": "aws_vpc_modules_flow_logs_modules_s3_log_bucket_providers.tf",
+    "size_bytes": 151,
+    "sha256": "c567005c738be52373cb29e5fa4b3fac221436ccba3b68b28c0c7d992ab2d1a5",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_modules_s3_log_bucket_variables.tf",
+    "filename": "aws_vpc_modules_flow_logs_modules_s3_log_bucket_variables.tf",
+    "size_bytes": 243,
+    "sha256": "1d1fe729fa3d67451f76d04f477083f59df1562c4481222a7ae4f12480b8edbb",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_outputs.tf",
+    "filename": "aws_vpc_modules_flow_logs_outputs.tf",
+    "size_bytes": 96,
+    "sha256": "0f0fe589ec7482676ae4026ace2687437e7c9c5a813a92b4f6b45d6ab659ac09",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_providers.tf",
+    "filename": "aws_vpc_modules_flow_logs_providers.tf",
+    "size_bytes": 151,
+    "sha256": "9a51931753f5fe932d2e7f67475c42b767b3bfc0c81185410ca51265fc7ccf61",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_modules_flow_logs_variables.tf",
+    "filename": "aws_vpc_modules_flow_logs_variables.tf",
+    "size_bytes": 709,
+    "sha256": "486237f136d2ef0f3ac7d92a7c36b1490d337ac18ef6ec8c13a9b05e426e082d",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_outputs.tf",
+    "filename": "aws_vpc_outputs.tf",
+    "size_bytes": 10226,
+    "sha256": "801a6ce79edf06b02a65b54196f7b23cb0c6f5f905394c895b3f0253095c53d3",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_providers.tf",
+    "filename": "aws_vpc_providers.tf",
+    "size_bytes": 151,
+    "sha256": "5888af71c488c0b43e2b5bc12dccc96a6162bfaa1b47458667215c8ccacd3bbf",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\aws\\aws_vpc_variables.tf",
+    "filename": "aws_vpc_variables.tf",
+    "size_bytes": 24451,
+    "sha256": "482c15ff85a321c8e945d3aadcbd1e9e23d9bef2fa51367e19e1eb83d72ce889",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "AWS VPC Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\barracuda_cloudgen\\barracuda_cloudgen_box.conf",
+    "filename": "barracuda_cloudgen_box.conf",
+    "size_bytes": 251,
+    "sha256": "b911764bc05c4fe7a0882b5e98ba129d5a359604a304eae478c6c713a4b00e61",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (barracuda_cloudgen)",
+    "detected_platform": "barracuda_cloudgen",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_alias_interface.rst",
+    "filename": "checkpoint_docs_cp_gaia_alias_interface.rst",
+    "size_bytes": 1203,
+    "sha256": "343c806ce72372c80b5d62a3f8922ad9679f2b5961e1ee603af049e97d994c46",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_alias_interface_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_alias_interface_facts.rst",
+    "size_bytes": 1324,
+    "sha256": "10d903710c80b77c696c91d15c709c2bbc3bb4d79389a8849b4ac48b8c84cf95",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_allowed_clients.rst",
+    "filename": "checkpoint_docs_cp_gaia_allowed_clients.rst",
+    "size_bytes": 1467,
+    "sha256": "b11b3fd30034bb497367aa0dc388d2c6e1821ee2a59d3324eb57c8528d77467e",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_allowed_clients_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_allowed_clients_facts.rst",
+    "size_bytes": 1299,
+    "sha256": "d892ef1308ddaee75c0abd0de05867bf0e2ba7245ef30a892e941431270f2884",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_api_versions_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_api_versions_facts.rst",
+    "size_bytes": 1117,
+    "sha256": "2281970e82edfa0e08a2243c7c1aaa55087b5cad90c21de17a3f2cc12d8af909",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_asset_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_asset_facts.rst",
+    "size_bytes": 2042,
+    "sha256": "c52dff9cb3dd777f60128a910bee47978f2037e254499e38fba82bb8d48a1f04",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_banner.rst",
+    "filename": "checkpoint_docs_cp_gaia_banner.rst",
+    "size_bytes": 966,
+    "sha256": "b709d6b7c604da02441829ea89b683677d5e91b8c180d237e155bd0511dd3514",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_banner_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_banner_facts.rst",
+    "size_bytes": 993,
+    "sha256": "bc0637058c9ace2855fd6309a74393c68b89eb8962a532b9ae62f15b1587c1ec",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_bond_interface.rst",
+    "filename": "checkpoint_docs_cp_gaia_bond_interface.rst",
+    "size_bytes": 3173,
+    "sha256": "7a5ef0aa67397bb2d9b883eeffb81ea7189a311734790656a134257952c2e2b3",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_bond_interface_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_bond_interface_facts.rst",
+    "size_bytes": 3794,
+    "sha256": "00ef419cee6090ee5df5922460f2f5939833c40973fc2c1ea072b439c6a7febb",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_bridge_interface.rst",
+    "filename": "checkpoint_docs_cp_gaia_bridge_interface.rst",
+    "size_bytes": 2708,
+    "sha256": "53418cd5efd81af249c7d0e89aeebea5b1f744b36bdb6feacd8de541002b4780",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_bridge_interface_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_bridge_interface_facts.rst",
+    "size_bytes": 3267,
+    "sha256": "d1a097e13ed7919cc3821cc2e57bcb715b5733c6ea0269252815240dda6fad08",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_dhcp_server.rst",
+    "filename": "checkpoint_docs_cp_gaia_dhcp_server.rst",
+    "size_bytes": 2903,
+    "sha256": "a7e584edaaca6d331f758585af5ae5b7b7549d1b3dcf684d70d6530f169ff0d5",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_dhcp_server_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_dhcp_server_facts.rst",
+    "size_bytes": 2447,
+    "sha256": "982c170edbba0f70d994ddc273d3e0698021fef46df14d7555cd2f95f651f39f",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_diagnostics_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_diagnostics_facts.rst",
+    "size_bytes": 1232,
+    "sha256": "143163cbeefdc78883fc91e88e7d0342e707f6db9b755e9c1b05de32206d8d31",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_diagnostics_topics_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_diagnostics_topics_facts.rst",
+    "size_bytes": 1017,
+    "sha256": "96ff861df89e08169f05e41a31b92344de839ea170de474d9ca2aa93bc9c476d",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_dns.rst",
+    "filename": "checkpoint_docs_cp_gaia_dns.rst",
+    "size_bytes": 1319,
+    "sha256": "4d92d979b4575534e4765e468874f2db83d8a95da611a70a6f46d7d300404d50",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_dns_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_dns_facts.rst",
+    "size_bytes": 1199,
+    "sha256": "3f5fefddaeec3aebae4f5d472ccb56c05f1af92796af54c6b98a3e1109a704a0",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_dynamic_content.rst",
+    "filename": "checkpoint_docs_cp_gaia_dynamic_content.rst",
+    "size_bytes": 1380,
+    "sha256": "9a50cea4607bf0cf2f39a76505e21cbdc6f3944da0d8151ea1b6390cdbdd9ecc",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_dynamic_content_layers_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_dynamic_content_layers_facts.rst",
+    "size_bytes": 913,
+    "sha256": "3d7b59093ee4bcedd49865701a21a5ab0f052cc6f6361fa9b7030577d616e6be",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_dynamic_content_layer_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_dynamic_content_layer_facts.rst",
+    "size_bytes": 1001,
+    "sha256": "a7441d04aa654e3be7002098979886c093b4ad9fc0bd8eca3212bdbcb89586d1",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_expert_password.rst",
+    "filename": "checkpoint_docs_cp_gaia_expert_password.rst",
+    "size_bytes": 1070,
+    "sha256": "4a1c8009fd4f3be2ada4ddab13d9c13695df4f35e687c88b1492aa8aa2b3bb43",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_expert_password_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_expert_password_facts.rst",
+    "size_bytes": 1022,
+    "sha256": "107826f099ac1dfc60dccd174c8d25be2404027938febe66a3e4a78bda99c0bf",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_extended_commands_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_extended_commands_facts.rst",
+    "size_bytes": 1216,
+    "sha256": "5d3866a7440b913d68879e9b1b98fc21b5c3be0d7127e84df67aee2f70c661fd",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint\\checkpoint_docs_cp_gaia_features_facts.rst",
+    "filename": "checkpoint_docs_cp_gaia_features_facts.rst",
+    "size_bytes": 1043,
+    "sha256": "0a476a4bb341407532e2477938ab0848634646e13ca10042742ed44eeb61894c",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\checkpoint_gaia\\checkpoint_gaia_clish.conf",
+    "filename": "checkpoint_gaia_clish.conf",
+    "size_bytes": 350,
+    "sha256": "2b88ea9e7b46efc47205675ba6bdc362252e745f5dd2cf7057bfac58cff13eeb",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Check Point Gaia Reference",
+    "detected_platform": "checkpoint_gaia",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\cisco_asa\\cisco_asa_azure_vpn.cfg",
+    "filename": "cisco_asa_azure_vpn.cfg",
+    "size_bytes": 4917,
+    "sha256": "7c63937a0ab67edbd4eb893690c50139ddf3800f70b106f004a9e0daf2867949",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Azure Network Reference",
+    "detected_platform": "cisco_asa",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\cisco_asa\\cisco_asa_legacy.cfg",
+    "filename": "cisco_asa_legacy.cfg",
+    "size_bytes": 4938,
+    "sha256": "6aa9648b05e2acd075806d608d6bc37787b419f72fa4667c5be04caed57ca865",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (cisco_asa)",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\extreme_exos\\extreme_exos_switch.conf",
+    "filename": "extreme_exos_switch.conf",
+    "size_bytes": 385,
+    "sha256": "02ec28c49bd58c4f2bf43c5a49f2632b89cdfeeb15be9240e1b0cf2fe3d42684",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (extreme_exos)",
+    "detected_platform": "extreme_exos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_bgp_neighbor_update_source.conf",
+    "filename": "f5_bigip_structured_bgp_neighbor_update_source.conf",
+    "size_bytes": 1686,
+    "sha256": "68a5662b1febde03698bb504583c53d563b1628d760916ef7aa9d55a14b7c570",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_bgp_process_references.conf",
+    "filename": "f5_bigip_structured_bgp_process_references.conf",
+    "size_bytes": 272,
+    "sha256": "b38a60024f54a5b5660bd35a91bddf89a34b053b8c946be05ebd02d3412daa30",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_bgp_router_id_auto.conf",
+    "filename": "f5_bigip_structured_bgp_router_id_auto.conf",
+    "size_bytes": 300,
+    "sha256": "95291382b720e8ceb589ea3810a31e11d97f8b7a84039780ca2dfc8e0c484036",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_bgp_router_id_manual.conf",
+    "filename": "f5_bigip_structured_bgp_router_id_manual.conf",
+    "size_bytes": 160,
+    "sha256": "dd1f8e2aa33e874e767e3a7382558fee63ffbf885ef90fc340b6828552606d73",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_cm.conf",
+    "filename": "f5_bigip_structured_cm.conf",
+    "size_bytes": 4819,
+    "sha256": "13af99def50534f7922399579b213d6d17cf75fe53a0f2b7e9f94bbd9e279f22",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_hostname.conf",
+    "filename": "f5_bigip_structured_hostname.conf",
+    "size_bytes": 71,
+    "sha256": "bc25e0f413e7ae0e37a4ed25f417bb080ea89c527641d3362f41e58c03921872",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_hostname_capital.conf",
+    "filename": "f5_bigip_structured_hostname_capital.conf",
+    "size_bytes": 71,
+    "sha256": "2a40289d31b78bf1e50c3f186152d774e9b363538d3f5c4fef8a335942cdcb13",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_interface.conf",
+    "filename": "f5_bigip_structured_interface.conf",
+    "size_bytes": 215,
+    "sha256": "ca49c8cfcc8e93e40123f413d8c3fc40aea03942c5d2d2c9696e627ffc777438",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_interface_references.conf",
+    "filename": "f5_bigip_structured_interface_references.conf",
+    "size_bytes": 228,
+    "sha256": "df1da63d49f0025fcf771bdf7dea49a12b4ad02dea4e2e8cb51e754e228ae9c5",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm.conf",
+    "filename": "f5_bigip_structured_ltm.conf",
+    "size_bytes": 7135,
+    "sha256": "31aea034ff7d4f628de7c4ca50f61db99f7be24bc635a1fc69bf3e39bd379e61",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_data_group.conf",
+    "filename": "f5_bigip_structured_ltm_data_group.conf",
+    "size_bytes": 467,
+    "sha256": "d4e290f0332ea99bb338f0475e94f84afd46cb4659e9bff20ce5ac87dcde69db",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_references.conf",
+    "filename": "f5_bigip_structured_ltm_references.conf",
+    "size_bytes": 28426,
+    "sha256": "0396812643d677d4125770802f4124a734e6c748fe085d10f965d33ba7d9e929",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_rule.conf",
+    "filename": "f5_bigip_structured_ltm_rule.conf",
+    "size_bytes": 1866,
+    "sha256": "c3ca3971de112b5abda385d8fc5fa7a9881a2f4072e6f84f0f864b11cdf1d6a5",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_snat_cases.conf",
+    "filename": "f5_bigip_structured_ltm_snat_cases.conf",
+    "size_bytes": 892,
+    "sha256": "7f4a54f1325db97eeb6b6bcc3af03611a648d50fdcb45ec32736ebf4a4f190ca",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_virtual_address_arp_disabled.conf",
+    "filename": "f5_bigip_structured_ltm_virtual_address_arp_disabled.conf",
+    "size_bytes": 667,
+    "sha256": "91889ac51dac4131e28970737ad451669c6480cdb4c912cc51cab8de7f22e481",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_virtual_address_icmp_echo_disabled.conf",
+    "filename": "f5_bigip_structured_ltm_virtual_address_icmp_echo_disabled.conf",
+    "size_bytes": 703,
+    "sha256": "21baa9b80a71a7625a8fdc1fca71ece21b76704aa233cd4aab09f422c7d5fc89",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_virtual_cases.conf",
+    "filename": "f5_bigip_structured_ltm_virtual_cases.conf",
+    "size_bytes": 1203,
+    "sha256": "4aa17495a1babe13a19505b78d385172379784b37510349115b8f347d65175b7",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_virtual_disabled.conf",
+    "filename": "f5_bigip_structured_ltm_virtual_disabled.conf",
+    "size_bytes": 2917,
+    "sha256": "73aa87dcb162df3a56f889a9f848bcf0a91b99af72f51da993c6f05e27820575",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_ltm_virtual_ip_protocol.conf",
+    "filename": "f5_bigip_structured_ltm_virtual_ip_protocol.conf",
+    "size_bytes": 472,
+    "sha256": "543d82931f04a51ab2d9be7c3f3ef1c76d57dfa53cb53698ca31991fe3f24fd4",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip\\f5_bigip_structured_net_interface_description.conf",
+    "filename": "f5_bigip_structured_net_interface_description.conf",
+    "size_bytes": 172,
+    "sha256": "45a0611ca6dc534ee2252288805f36555862f93b347288d9cc4db21e972fa56c",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip_tmos\\f5_bigip_initial.conf",
+    "filename": "f5_bigip_initial.conf",
+    "size_bytes": 10129,
+    "sha256": "653197ae5bf2de065fcf6afaccc7c4e7a3d80af8b64d020f4c5f4e60a48e448f",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\f5_bigip_tmos\\f5_bigip_new.conf",
+    "filename": "f5_bigip_new.conf",
+    "size_bytes": 12067,
+    "sha256": "524b0308e88f142dd703752913e24fd835eade59d9b99c8d24e24de04afb2d29",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "F5 BIG-IP TMOS Reference",
+    "detected_platform": "f5_bigip_tmos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\forcepoint_ngfw\\forcepoint_ngfw_smc.xml",
+    "filename": "forcepoint_ngfw_smc.xml",
+    "size_bytes": 220,
+    "sha256": "35fb5f972aa29f7c0e903b5ea2e4a2ca19a4a270e67356eea8526043b5cd9cfb",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (forcepoint_ngfw)",
+    "detected_platform": "forcepoint_ngfw",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\fortinet_fortios\\fortigate_azure_vpn.conf",
+    "filename": "fortigate_azure_vpn.conf",
+    "size_bytes": 332953,
+    "sha256": "5ee0b598dfc2c69158c3f85847a31d647268c44f1690b7b4b944f58af3760962",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Azure Network Reference",
+    "detected_platform": "versa_versos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\fortinet_fortios\\fortigate_hq_official_ref.conf",
+    "filename": "fortigate_hq_official_ref.conf",
+    "size_bytes": 1026,
+    "sha256": "6c1f8628d53b4464b95a029f85b7f846b611ecea1781dc6ec34174edf89b5ff9",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (fortinet_fortios)",
+    "detected_platform": "fortinet_fortios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\fortinet_fortios\\fortios_fgt_initial.conf",
+    "filename": "fortios_fgt_initial.conf",
+    "size_bytes": 102773,
+    "sha256": "03b113b3f1da890e19692b23c121bb285508a6d8ef00ba29efb85f11cf9b8e7c",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (fortinet_fortios)",
+    "detected_platform": "fortinet_fortios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\fortinet_fortios\\fortios_fgt_new.conf",
+    "filename": "fortios_fgt_new.conf",
+    "size_bytes": 101992,
+    "sha256": "d3c1e2f4ea0992a9a18857ebb85c7613f214e7eb23f1a46a4933ca833ccc55cd",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (fortinet_fortios)",
+    "detected_platform": "fortinet_fortios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\hillstone_stoneos\\hillstone_stoneos_fw.conf",
+    "filename": "hillstone_stoneos_fw.conf",
+    "size_bytes": 260,
+    "sha256": "e934a5d4ca110fbf498f1689d70f3680efa16d72863dad622aedc6535f81d573",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (hillstone_stoneos)",
+    "detected_platform": "hillstone_stoneos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\hpe_aruba_aos_cx\\aruba_aoscx_campus_sw01.conf",
+    "filename": "aruba_aoscx_campus_sw01.conf",
+    "size_bytes": 498,
+    "sha256": "4632831b376afe8e602b6c5c665bc8d165039784f62edb79dcbf42ff5e0887c0",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (hpe_aruba_aos_cx)",
+    "detected_platform": "hpe_aruba_aos_cx",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\hpe_aruba_aos_switch\\hpe_aruba_switch.cfg",
+    "filename": "hpe_aruba_switch.cfg",
+    "size_bytes": 302,
+    "sha256": "fbaaae2b3d77ad4e55aac473aaafabe00aadae925cdbedd13e19a3a1179c39e8",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (hpe_aruba_aos_switch)",
+    "detected_platform": "hpe_aruba",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_conftest.py",
+    "filename": "huawei_test_unit_conftest.py",
+    "size_bytes": 1636,
+    "sha256": "9e7866e3eff55be35e9cd0b6f23bdb95c23c9688f1f3c966d19cef32cf71a16b",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_arp_table_vrp5_display_arp_all.txt",
+    "filename": "huawei_test_unit_mocked_data_test_get_arp_table_vrp5_display_arp_all.txt",
+    "size_bytes": 985,
+    "sha256": "06581ce5053103c80132bf7d61d9bec56f5f5810f4fab0b2c7e52cf78d23acdc",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_arp_table_vrp8_display_arp_all.txt",
+    "filename": "huawei_test_unit_mocked_data_test_get_arp_table_vrp8_display_arp_all.txt",
+    "size_bytes": 703,
+    "sha256": "d2168e1d153ec6515497df86a1c5e59adef9d2687d8ce932e5e0d0009d39a8f4",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp5_display_arp_all.txt",
+    "filename": "huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp5_display_arp_all.txt",
+    "size_bytes": 985,
+    "sha256": "06581ce5053103c80132bf7d61d9bec56f5f5810f4fab0b2c7e52cf78d23acdc",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp8_display_arp_all.txt",
+    "filename": "huawei_test_unit_mocked_data_test_get_bgp_neighbors_vrp8_display_arp_all.txt",
+    "size_bytes": 703,
+    "sha256": "d2168e1d153ec6515497df86a1c5e59adef9d2687d8ce932e5e0d0009d39a8f4",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit_TestVRPDriver.py",
+    "filename": "huawei_test_unit_TestVRPDriver.py",
+    "size_bytes": 6641,
+    "sha256": "228dc9e8859040dfefce3393a544511db8f2646df3ddfc48d5fe491193b3502a",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_test_unit___init__.py",
+    "filename": "huawei_test_unit___init__.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_test___init__.py",
+    "filename": "huawei_test___init__.py",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_vrp_core.cfg",
+    "filename": "huawei_vrp_core.cfg",
+    "size_bytes": 1363,
+    "sha256": "38f50cb3c4b76af19b7a39dbf513a9b35e9c245b58762e311039e076003c89f5",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "huawei_vrp",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_vrp_initial.conf",
+    "filename": "huawei_vrp_initial.conf",
+    "size_bytes": 36,
+    "sha256": "a5b5f42b88fcbcbbbd000880cbe9b8ae3a2ce87d90f512a4620325b7fbac3b7a",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_vrp_merge.conf",
+    "filename": "huawei_vrp_merge.conf",
+    "size_bytes": 90,
+    "sha256": "39f82523bf4a96ea952601748f1186eb9829e8c092a088374d9ae36e23ce4527",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\huawei_vrp\\huawei_vrp_s6720.cfg",
+    "filename": "huawei_vrp_s6720.cfg",
+    "size_bytes": 565,
+    "sha256": "6bbdd3c82a8f19979fed9de2480cffbd60b3e1f32bd5d01430fd7eedd69bc354",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "Huawei VRP Test Corpus",
+    "detected_platform": "huawei_vrp",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\juniper_junos\\junos_srx_baseline.conf",
+    "filename": "junos_srx_baseline.conf",
+    "size_bytes": 1773,
+    "sha256": "5d9f16e796c64e96697485e845d09fe491b0a703fff6d7091882ea8cd98295e9",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (juniper_junos)",
+    "detected_platform": "juniper_junos",
+    "is_duplicate": true
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_accesslist-duplicates.capsman.rsc",
+    "filename": "mikrotik_accesslist-duplicates.capsman.rsc",
+    "size_bytes": 1287,
+    "sha256": "2bfc312222b0f757c6491deda6525f5b046807ce215e8ea40a0a0245da1d9bf2",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_accesslist-duplicates.local.rsc",
+    "filename": "mikrotik_accesslist-duplicates.local.rsc",
+    "size_bytes": 1325,
+    "sha256": "e366d2dd6790282b030cf5ca404d580bae43b04bbb09f9f08bbd35d84f965312",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_accesslist-duplicates.template.rsc",
+    "filename": "mikrotik_accesslist-duplicates.template.rsc",
+    "size_bytes": 1971,
+    "sha256": "cb31a97e7e47c7c314326f516ed0df3846601c74425270db84b3a90de64e60a5",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_accesslist-duplicates.wifi.rsc",
+    "filename": "mikrotik_accesslist-duplicates.wifi.rsc",
+    "size_bytes": 1308,
+    "sha256": "cc14be8a324597c8d27aab77a1fcfafebed367a18904c4399388bc3c1b52f836",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_backup-cloud.rsc",
+    "filename": "mikrotik_backup-cloud.rsc",
+    "size_bytes": 3427,
+    "sha256": "32d7f695d3c49698724a17d644c9d3f85970d1d7a981b81e28f10968b04335cb",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_backup-email.rsc",
+    "filename": "mikrotik_backup-email.rsc",
+    "size_bytes": 4647,
+    "sha256": "48cadc66367e30ffeee49a53481d593f0765dc0d0807185fa3b8aa35ef7602b0",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_backup-partition.rsc",
+    "filename": "mikrotik_backup-partition.rsc",
+    "size_bytes": 4307,
+    "sha256": "fefb280f5ce70cdc77b83942fc7f9c000ddfcadee9cadbe7ac54d76c3d54014a",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_backup-upload.rsc",
+    "filename": "mikrotik_backup-upload.rsc",
+    "size_bytes": 5827,
+    "sha256": "98a250dd1180445a117b555c008f01b2c9ece510e7419b78367dbbe3bf8440a6",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_capsman-download-packages.capsman.rsc",
+    "filename": "mikrotik_capsman-download-packages.capsman.rsc",
+    "size_bytes": 3063,
+    "sha256": "f86ac3ed56d7f51760fa9ed902208fb591a0aab9655b8c77a846cb8896bf5bee",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_capsman-download-packages.template.rsc",
+    "filename": "mikrotik_capsman-download-packages.template.rsc",
+    "size_bytes": 3613,
+    "sha256": "ed40bc098ae2aaf73eca40f942058f87c61f9130017496b2928d18bc499973a7",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_capsman-download-packages.wifi.rsc",
+    "filename": "mikrotik_capsman-download-packages.wifi.rsc",
+    "size_bytes": 3204,
+    "sha256": "e007dff2a67bbc1ca1963fa12cd62f99a9f7584bf64abdf19aa79e294fdc2fdd",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_capsman-rolling-upgrade.capsman.rsc",
+    "filename": "mikrotik_capsman-rolling-upgrade.capsman.rsc",
+    "size_bytes": 1707,
+    "sha256": "5fb6820aaa293ad4eff73327cfc55c04edec8521f3237a27588b89426d13c598",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_capsman-rolling-upgrade.template.rsc",
+    "filename": "mikrotik_capsman-rolling-upgrade.template.rsc",
+    "size_bytes": 2197,
+    "sha256": "1de83a1d010e8e04339bd821f3d63866e62b30a6bb24117edfd2dca3db387fe1",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_capsman-rolling-upgrade.wifi.rsc",
+    "filename": "mikrotik_capsman-rolling-upgrade.wifi.rsc",
+    "size_bytes": 1826,
+    "sha256": "63e54e34e682ecd15d08949e487f0bd6b4b9ba294b113beb3a41c2d9a19cc31d",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_certificate-renew-issued.rsc",
+    "filename": "mikrotik_certificate-renew-issued.rsc",
+    "size_bytes": 2059,
+    "sha256": "21b6e09a9b25c2e1472d8790d1dc43eda7d706b52a5b6e93cdc6ebcadc94654c",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_check-certificates.rsc",
+    "filename": "mikrotik_check-certificates.rsc",
+    "size_bytes": 11019,
+    "sha256": "2edbc15487721672ee5d4ea38379c1380e94cdc082a52d3894dd745e9bc108b2",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_check-health.d_state.rsc",
+    "filename": "mikrotik_check-health.d_state.rsc",
+    "size_bytes": 1701,
+    "sha256": "2481c3bce60c883362e1b834b1389ed7bc493f043a6b53fb6129576e5ca2ba68",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik\\mikrotik_README.d_hello-world.rsc",
+    "filename": "mikrotik_README.d_hello-world.rsc",
+    "size_bytes": 85,
+    "sha256": "fec1ea86e8352d2397f03c41bfa43361a3b190324c93b4b5d3ce641f87888dd0",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik_routeros\\mikrotik_hardened.rsc",
+    "filename": "mikrotik_hardened.rsc",
+    "size_bytes": 913,
+    "sha256": "2152649c34d0e5d71f4e38c11a8dc2394640ca5144f9b301e77b9d5d8be885be",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\mikrotik_routeros\\routeros_base.rsc",
+    "filename": "routeros_base.rsc",
+    "size_bytes": 5079,
+    "sha256": "dc6e5a75896e07b9bbb5c6e074f474a0db09e92efcaf00dfb6e87d983dcf5a54",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "MikroTik RouterOS Reference",
+    "detected_platform": "mikrotik_routeros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\napalm\\napalm_cisco_ios_running.txt",
+    "filename": "napalm_cisco_ios_running.txt",
+    "size_bytes": 1423,
+    "sha256": "a3fd628d3144e388b0048e43224c97f2c6bce8c65cfd34c0ded71edb6c4a1a08",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "NAPALM Driver Fixtures",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\napalm\\napalm_cisco_nxos_running.txt",
+    "filename": "napalm_cisco_nxos_running.txt",
+    "size_bytes": 14499,
+    "sha256": "892c240bd2cff972f1de26c3d9e2f564a6fac5101e32929eb37a73fcdb907b08",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "NAPALM Driver Fixtures",
+    "detected_platform": "cisco_ios",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\napalm\\napalm_junos_config.xml",
+    "filename": "napalm_junos_config.xml",
+    "size_bytes": 982,
+    "sha256": "99924d64f8176cdcf16140c1cca73434177d479f6b682665539eef1b58d571ec",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "NAPALM Driver Fixtures",
+    "detected_platform": "ubiquiti",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\netgate_pfsense\\netgate_pfsense_backup.xml",
+    "filename": "netgate_pfsense_backup.xml",
+    "size_bytes": 529,
+    "sha256": "0ff8025ee080280c8a48f7abd4fbe04a55f827ede4ba6659b0b1032f0bd887ff",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "pfSense/OPNsense Reference",
+    "detected_platform": "netgate_pfsense",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\nokia_sros\\nokia_sros_core.conf",
+    "filename": "nokia_sros_core.conf",
+    "size_bytes": 618,
+    "sha256": "2a445db0c91090e168e0a4d41af3f35c7ec2f2cda0cee629575fa83f308f8c9c",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Nokia Containerlab Reference",
+    "detected_platform": "nokia_sros",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\paloalto_panos\\iron_skillet_panos_aws.xml",
+    "filename": "iron_skillet_panos_aws.xml",
+    "size_bytes": 105114,
+    "sha256": "e77e78ac492d7457a80f29c74ecfd4a91436241f706ac2c4e208c1881e0458e9",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Palo Alto Iron-Skillet",
+    "detected_platform": "paloalto_panos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\paloalto_panos\\iron_skillet_panos_static.xml",
+    "filename": "iron_skillet_panos_static.xml",
+    "size_bytes": 105013,
+    "sha256": "0be0ae05b264256177610ae5595d0675137aa92027b9ffc3c5cc794562c5839b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Palo Alto Iron-Skillet",
+    "detected_platform": "paloalto_panos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\paloalto_panos\\panos_napalm_running.xml",
+    "filename": "panos_napalm_running.xml",
+    "size_bytes": 9798,
+    "sha256": "998411f779971c9680fe5b9e6500c6519d5dec3ce67910007f88e7189804dbed",
+    "provenance": "TEST_FIXTURE",
+    "dataset": "NAPALM Driver Fixtures",
+    "detected_platform": "paloalto_panos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\palo_alto_iron_skillet\\templates_panorama_baseline_baseline.xml",
+    "filename": "templates_panorama_baseline_baseline.xml",
+    "size_bytes": 251,
+    "sha256": "74f3f21cfbca0d0cac50274884593585842357aaf168fc5b8c21a7343f9e0983",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Palo Alto Iron-Skillet",
+    "detected_platform": "paloalto_panos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\palo_alto_iron_skillet\\templates_panorama_full_iron_skillet_panorama_full.xml",
+    "filename": "templates_panorama_full_iron_skillet_panorama_full.xml",
+    "size_bytes": 102863,
+    "sha256": "296929d752feb957de849c9bef2761e568a9879938c27ff2a10bb5e6556f0e10",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Palo Alto Iron-Skillet",
+    "detected_platform": "paloalto_panos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\palo_alto_iron_skillet\\templates_panorama_set_commands_iron_skillet_panorama_full.conf",
+    "filename": "templates_panorama_set_commands_iron_skillet_panorama_full.conf",
+    "size_bytes": 93572,
+    "sha256": "748eb35043a96ba7e02562ec1f3dbca8e21e88f30949379a8dc54f27286e46b3",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Palo Alto Iron-Skillet",
+    "detected_platform": "a10_acos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\palo_alto_iron_skillet\\templates_panos_baseline_baseline.xml",
+    "filename": "templates_panos_baseline_baseline.xml",
+    "size_bytes": 7572,
+    "sha256": "18711e5bd9354c702ebd0475ac65f9dc8ad844f1e3178129725897bd41f1c0cc",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Palo Alto Iron-Skillet",
+    "detected_platform": "paloalto_panos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\palo_alto_iron_skillet\\templates_panos_full_iron_skillet_panos_full.xml",
+    "filename": "templates_panos_full_iron_skillet_panos_full.xml",
+    "size_bytes": 99123,
+    "sha256": "7d6aae7f65b222b080d1d8fa7eeee438dcfbe4f71c833a5ac34cb860680cef20",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Palo Alto Iron-Skillet",
+    "detected_platform": "paloalto_panos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\palo_alto_iron_skillet\\templates_panos_set_commands_iron_skillet_panos_full.conf",
+    "filename": "templates_panos_set_commands_iron_skillet_panos_full.conf",
+    "size_bytes": 73057,
+    "sha256": "d6292fcea0cb1d99ee292ff426dc2bd62a95abf27fe351be519b4d00432d2cda",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Palo Alto Iron-Skillet",
+    "detected_platform": "a10_acos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\pfsense_opnsense\\opnsense_default_config.xml",
+    "filename": "opnsense_default_config.xml",
+    "size_bytes": 5098,
+    "sha256": "3e3381a4535e12c34bb170b54846fff5593ad37afbfed11b9b12afb45f419ec3",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "pfSense/OPNsense Reference",
+    "detected_platform": "pfsense",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\pfsense_opnsense\\opnsense_openvpn.inc",
+    "filename": "opnsense_openvpn.inc",
+    "size_bytes": 46712,
+    "sha256": "02dcc18f9683ae493b86ee89d7938338c0c5cf06cd924d32bf15d5ead81be37a",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "pfSense/OPNsense Reference",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\ruckus_fastiron\\ruckus_fastiron_icx.conf",
+    "filename": "ruckus_fastiron_icx.conf",
+    "size_bytes": 237,
+    "sha256": "08c925e5e12657f1489a885d05de0f5c387c4a4b87decb8897d5f12c9f9590a7",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (ruckus_fastiron)",
+    "detected_platform": "ruckus_fastiron",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\sangfor_ngaf\\sangfor_ngaf_appliance.conf",
+    "filename": "sangfor_ngaf_appliance.conf",
+    "size_bytes": 260,
+    "sha256": "bedf011d85990b79fd24ffe7d4d51ada2ffe84386d80fabd89e75ab15d58161b",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (sangfor_ngaf)",
+    "detected_platform": "sangfor_ngaf",
+    "is_duplicate": true
+  },
+  {
+    "file": "dataset\\public_reference\\sonicwall_sonicos\\sonicwall_sonicos_tz.cli",
+    "filename": "sonicwall_sonicos_tz.cli",
+    "size_bytes": 341,
+    "sha256": "69f5269d6d0fd4298b009cb1a5ad1738d520b5e0cd8452638917abf52be6aa6e",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (sonicwall_sonicos)",
+    "detected_platform": "unrecognized",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\sophos_sfos\\sophos_sfos_entities.xml",
+    "filename": "sophos_sfos_entities.xml",
+    "size_bytes": 310,
+    "sha256": "f0b8f8350e1c913e361b77342c537ade73f68aa21d4389ca29953feec7ae24d1",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (sophos_sfos)",
+    "detected_platform": "sophos_sfos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\stormshield_sns\\stormshield_sns_cli.conf",
+    "filename": "stormshield_sns_cli.conf",
+    "size_bytes": 422,
+    "sha256": "58a34caa01c94651366640af578d1d3ad21ac595804cad7fcea225407234dd63",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (stormshield_sns)",
+    "detected_platform": "stormshield",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\ubiquiti_edgeos\\ubiquiti_edgeos_router.conf",
+    "filename": "ubiquiti_edgeos_router.conf",
+    "size_bytes": 793,
+    "sha256": "d74760a406bf94303b34727c1847d9c484f8818e431cb2ffcea22502d1cff507",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (ubiquiti_edgeos)",
+    "detected_platform": "ubiquiti_edgeos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\versa_versos\\versa_versos_sdwan.conf",
+    "filename": "versa_versos_sdwan.conf",
+    "size_bytes": 378,
+    "sha256": "347ee78be2cce4122926dd103af3fb791123d81c5541dc81e749f5d29a157284",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (versa_versos)",
+    "detected_platform": "versa_versos",
+    "is_duplicate": false
+  },
+  {
+    "file": "dataset\\public_reference\\watchguard_fireware\\watchguard_fireware_official.xml",
+    "filename": "watchguard_fireware_official.xml",
+    "size_bytes": 2209,
+    "sha256": "bfe667c16ecd4bb36a2490cd687789b7396db5e8a4b0760a0976b61aa836d4fd",
+    "provenance": "PUBLIC_REFERENCE",
+    "dataset": "Public Reference (watchguard_fireware)",
+    "detected_platform": "watchguard",
+    "is_duplicate": false
+  }
+]

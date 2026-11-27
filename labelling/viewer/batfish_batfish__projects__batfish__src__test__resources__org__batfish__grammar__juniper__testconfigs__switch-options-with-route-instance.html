@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance - Junos Configuration Viewer</title>
+<style>
+  :root {
+    --bg-main: #0d1117;
+    --bg-card: #161b22;
+    --border: #30363d;
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --hl-bg: #1f6feb33;
+    --gutter-bg: #161b22;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .btn-back {
+    background: #21262d;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .btn-back:hover { background: #30363d; }
+  .title-group h1 {
+    margin: 0;
+    font-size: 16px;
+    font-family: monospace;
+    color: #f0f6fc;
+  }
+  .meta-tag {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .search-box {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    color: #f0f6fc;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    width: 240px;
+  }
+  .search-box:focus { outline: 1px solid var(--accent); }
+  .notification-banner {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1f6feb;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    font-size: 13px;
+    z-index: 1000;
+  }
+  .code-table-container {
+    overflow-x: auto;
+    padding: 10px 0;
+  }
+  table.code-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  tr.code-line:target {
+    background: var(--hl-bg);
+  }
+  tr.code-line.active-select {
+    background: var(--hl-bg);
+  }
+  td.line-num {
+    width: 60px;
+    min-width: 60px;
+    text-align: right;
+    padding-right: 12px;
+    user-select: none;
+    color: var(--text-muted);
+    background: var(--gutter-bg);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td.line-num a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+  }
+  td.line-num a:hover {
+    color: var(--accent);
+  }
+  td.code-text {
+    padding-left: 15px;
+    white-space: pre;
+    color: #e6edf3;
+  }
+  td.code-text code {
+    font-family: inherit;
+  }
+  .match-highlight {
+    background-color: #f2994a55;
+    border-bottom: 2px solid #f2994a;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="index.html" class="btn-back">&larr; Config Index</a>
+    <div class="title-group">
+      <h1>batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance</h1>
+      <span class="meta-tag">Test Fixture &bull; 145 lines &bull; 3,203 bytes &bull; <code>configs/juniper_junos/batfish_batfish__projects__batfish__src__test__resources__org__batfish__grammar__juniper__testconfigs__switch-options-with-route-instance</code></span>
+    </div>
+  </div>
+  <div class="header-right">
+    <input type="text" id="searchInput" class="search-box" placeholder="Filter lines (regex supported)...">
+    <input type="number" id="jumpInput" class="search-box" style="width: 110px;" placeholder="Jump to line #">
+  </div>
+</header>
+
+<div class="notification-banner" id="notifBanner"></div>
+
+<div class="code-table-container">
+  <table class="code-table" id="codeTable">
+    <tbody>
+      <tr id="L1" class="code-line"><td class="line-num" data-line="1"><a href="#L1">1</a></td><td class="code-text"><code>system {</code></td></tr><tr id="L2" class="code-line"><td class="line-num" data-line="2"><a href="#L2">2</a></td><td class="code-text"><code>    host-name switch-options-with-route-instance;</code></td></tr><tr id="L3" class="code-line"><td class="line-num" data-line="3"><a href="#L3">3</a></td><td class="code-text"><code>}</code></td></tr><tr id="L4" class="code-line"><td class="line-num" data-line="4"><a href="#L4">4</a></td><td class="code-text"><code>chassis {</code></td></tr><tr id="L5" class="code-line"><td class="line-num" data-line="5"><a href="#L5">5</a></td><td class="code-text"><code>    fpc 0 {</code></td></tr><tr id="L6" class="code-line"><td class="line-num" data-line="6"><a href="#L6">6</a></td><td class="code-text"><code>        pic 0 {</code></td></tr><tr id="L7" class="code-line"><td class="line-num" data-line="7"><a href="#L7">7</a></td><td class="code-text"><code>            tunnel-services;</code></td></tr><tr id="L8" class="code-line"><td class="line-num" data-line="8"><a href="#L8">8</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L9" class="code-line"><td class="line-num" data-line="9"><a href="#L9">9</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L10" class="code-line"><td class="line-num" data-line="10"><a href="#L10">10</a></td><td class="code-text"><code>}</code></td></tr><tr id="L11" class="code-line"><td class="line-num" data-line="11"><a href="#L11">11</a></td><td class="code-text"><code>interfaces {</code></td></tr><tr id="L12" class="code-line"><td class="line-num" data-line="12"><a href="#L12">12</a></td><td class="code-text"><code>    ge-0/0/0 {</code></td></tr><tr id="L13" class="code-line"><td class="line-num" data-line="13"><a href="#L13">13</a></td><td class="code-text"><code>        unit 0 {</code></td></tr><tr id="L14" class="code-line"><td class="line-num" data-line="14"><a href="#L14">14</a></td><td class="code-text"><code>            family inet {</code></td></tr><tr id="L15" class="code-line"><td class="line-num" data-line="15"><a href="#L15">15</a></td><td class="code-text"><code>                address 172.31.254.43/31;</code></td></tr><tr id="L16" class="code-line"><td class="line-num" data-line="16"><a href="#L16">16</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L17" class="code-line"><td class="line-num" data-line="17"><a href="#L17">17</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L18" class="code-line"><td class="line-num" data-line="18"><a href="#L18">18</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L19" class="code-line"><td class="line-num" data-line="19"><a href="#L19">19</a></td><td class="code-text"><code>    ge-0/0/2 {</code></td></tr><tr id="L20" class="code-line"><td class="line-num" data-line="20"><a href="#L20">20</a></td><td class="code-text"><code>        unit 0 {</code></td></tr><tr id="L21" class="code-line"><td class="line-num" data-line="21"><a href="#L21">21</a></td><td class="code-text"><code>            family inet {</code></td></tr><tr id="L22" class="code-line"><td class="line-num" data-line="22"><a href="#L22">22</a></td><td class="code-text"><code>                address 10.14.18.1/23;</code></td></tr><tr id="L23" class="code-line"><td class="line-num" data-line="23"><a href="#L23">23</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L24" class="code-line"><td class="line-num" data-line="24"><a href="#L24">24</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L25" class="code-line"><td class="line-num" data-line="25"><a href="#L25">25</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L26" class="code-line"><td class="line-num" data-line="26"><a href="#L26">26</a></td><td class="code-text"><code>    fxp0 {</code></td></tr><tr id="L27" class="code-line"><td class="line-num" data-line="27"><a href="#L27">27</a></td><td class="code-text"><code>        unit 0 {</code></td></tr><tr id="L28" class="code-line"><td class="line-num" data-line="28"><a href="#L28">28</a></td><td class="code-text"><code>            family inet {</code></td></tr><tr id="L29" class="code-line"><td class="line-num" data-line="29"><a href="#L29">29</a></td><td class="code-text"><code>                dhcp {</code></td></tr><tr id="L30" class="code-line"><td class="line-num" data-line="30"><a href="#L30">30</a></td><td class="code-text"><code>                    vendor-id Juniper-vmx-VM699905144B;</code></td></tr><tr id="L31" class="code-line"><td class="line-num" data-line="31"><a href="#L31">31</a></td><td class="code-text"><code>                }</code></td></tr><tr id="L32" class="code-line"><td class="line-num" data-line="32"><a href="#L32">32</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L33" class="code-line"><td class="line-num" data-line="33"><a href="#L33">33</a></td><td class="code-text"><code>            family inet6 {</code></td></tr><tr id="L34" class="code-line"><td class="line-num" data-line="34"><a href="#L34">34</a></td><td class="code-text"><code>                dhcpv6-client {</code></td></tr><tr id="L35" class="code-line"><td class="line-num" data-line="35"><a href="#L35">35</a></td><td class="code-text"><code>                    client-type stateful;</code></td></tr><tr id="L36" class="code-line"><td class="line-num" data-line="36"><a href="#L36">36</a></td><td class="code-text"><code>                    client-ia-type ia-na;</code></td></tr><tr id="L37" class="code-line"><td class="line-num" data-line="37"><a href="#L37">37</a></td><td class="code-text"><code>                    client-identifier duid-type duid-ll;</code></td></tr><tr id="L38" class="code-line"><td class="line-num" data-line="38"><a href="#L38">38</a></td><td class="code-text"><code>                    vendor-id Juniper:vmx:VM699905144B;</code></td></tr><tr id="L39" class="code-line"><td class="line-num" data-line="39"><a href="#L39">39</a></td><td class="code-text"><code>                }</code></td></tr><tr id="L40" class="code-line"><td class="line-num" data-line="40"><a href="#L40">40</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L41" class="code-line"><td class="line-num" data-line="41"><a href="#L41">41</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L42" class="code-line"><td class="line-num" data-line="42"><a href="#L42">42</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L43" class="code-line"><td class="line-num" data-line="43"><a href="#L43">43</a></td><td class="code-text"><code>    lo0 {</code></td></tr><tr id="L44" class="code-line"><td class="line-num" data-line="44"><a href="#L44">44</a></td><td class="code-text"><code>        unit 0 {</code></td></tr><tr id="L45" class="code-line"><td class="line-num" data-line="45"><a href="#L45">45</a></td><td class="code-text"><code>            family inet {</code></td></tr><tr id="L46" class="code-line"><td class="line-num" data-line="46"><a href="#L46">46</a></td><td class="code-text"><code>                address 172.31.255.53/32;</code></td></tr><tr id="L47" class="code-line"><td class="line-num" data-line="47"><a href="#L47">47</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L48" class="code-line"><td class="line-num" data-line="48"><a href="#L48">48</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L49" class="code-line"><td class="line-num" data-line="49"><a href="#L49">49</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L50" class="code-line"><td class="line-num" data-line="50"><a href="#L50">50</a></td><td class="code-text"><code>}</code></td></tr><tr id="L51" class="code-line"><td class="line-num" data-line="51"><a href="#L51">51</a></td><td class="code-text"><code>policy-options {</code></td></tr><tr id="L52" class="code-line"><td class="line-num" data-line="52"><a href="#L52">52</a></td><td class="code-text"><code>    policy-statement Campus-vrf-export {</code></td></tr><tr id="L53" class="code-line"><td class="line-num" data-line="53"><a href="#L53">53</a></td><td class="code-text"><code>        term 1 {</code></td></tr><tr id="L54" class="code-line"><td class="line-num" data-line="54"><a href="#L54">54</a></td><td class="code-text"><code>            from protocol direct;</code></td></tr><tr id="L55" class="code-line"><td class="line-num" data-line="55"><a href="#L55">55</a></td><td class="code-text"><code>            then accept;</code></td></tr><tr id="L56" class="code-line"><td class="line-num" data-line="56"><a href="#L56">56</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L57" class="code-line"><td class="line-num" data-line="57"><a href="#L57">57</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L58" class="code-line"><td class="line-num" data-line="58"><a href="#L58">58</a></td><td class="code-text"><code>    policy-statement Campus-vrf-import {</code></td></tr><tr id="L59" class="code-line"><td class="line-num" data-line="59"><a href="#L59">59</a></td><td class="code-text"><code>        term 1 {</code></td></tr><tr id="L60" class="code-line"><td class="line-num" data-line="60"><a href="#L60">60</a></td><td class="code-text"><code>            then accept;</code></td></tr><tr id="L61" class="code-line"><td class="line-num" data-line="61"><a href="#L61">61</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L62" class="code-line"><td class="line-num" data-line="62"><a href="#L62">62</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L63" class="code-line"><td class="line-num" data-line="63"><a href="#L63">63</a></td><td class="code-text"><code>    policy-statement export-underlay-lo {</code></td></tr><tr id="L64" class="code-line"><td class="line-num" data-line="64"><a href="#L64">64</a></td><td class="code-text"><code>        term 1 {</code></td></tr><tr id="L65" class="code-line"><td class="line-num" data-line="65"><a href="#L65">65</a></td><td class="code-text"><code>            from {</code></td></tr><tr id="L66" class="code-line"><td class="line-num" data-line="66"><a href="#L66">66</a></td><td class="code-text"><code>                protocol direct;</code></td></tr><tr id="L67" class="code-line"><td class="line-num" data-line="67"><a href="#L67">67</a></td><td class="code-text"><code>                route-filter 172.31.255.53/32 exact;</code></td></tr><tr id="L68" class="code-line"><td class="line-num" data-line="68"><a href="#L68">68</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L69" class="code-line"><td class="line-num" data-line="69"><a href="#L69">69</a></td><td class="code-text"><code>            then accept;</code></td></tr><tr id="L70" class="code-line"><td class="line-num" data-line="70"><a href="#L70">70</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L71" class="code-line"><td class="line-num" data-line="71"><a href="#L71">71</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L72" class="code-line"><td class="line-num" data-line="72"><a href="#L72">72</a></td><td class="code-text"><code>    policy-statement evpn-switching {</code></td></tr><tr id="L73" class="code-line"><td class="line-num" data-line="73"><a href="#L73">73</a></td><td class="code-text"><code>        term layer2 {</code></td></tr><tr id="L74" class="code-line"><td class="line-num" data-line="74"><a href="#L74">74</a></td><td class="code-text"><code>            from community evpn-switching;</code></td></tr><tr id="L75" class="code-line"><td class="line-num" data-line="75"><a href="#L75">75</a></td><td class="code-text"><code>            then accept;</code></td></tr><tr id="L76" class="code-line"><td class="line-num" data-line="76"><a href="#L76">76</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L77" class="code-line"><td class="line-num" data-line="77"><a href="#L77">77</a></td><td class="code-text"><code>        term default-deny {</code></td></tr><tr id="L78" class="code-line"><td class="line-num" data-line="78"><a href="#L78">78</a></td><td class="code-text"><code>            then reject;</code></td></tr><tr id="L79" class="code-line"><td class="line-num" data-line="79"><a href="#L79">79</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L80" class="code-line"><td class="line-num" data-line="80"><a href="#L80">80</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L81" class="code-line"><td class="line-num" data-line="81"><a href="#L81">81</a></td><td class="code-text"><code>    community evpn-switching members target:10755:9999;</code></td></tr><tr id="L82" class="code-line"><td class="line-num" data-line="82"><a href="#L82">82</a></td><td class="code-text"><code>}</code></td></tr><tr id="L83" class="code-line"><td class="line-num" data-line="83"><a href="#L83">83</a></td><td class="code-text"><code>routing-instances {</code></td></tr><tr id="L84" class="code-line"><td class="line-num" data-line="84"><a href="#L84">84</a></td><td class="code-text"><code>    Campus {</code></td></tr><tr id="L85" class="code-line"><td class="line-num" data-line="85"><a href="#L85">85</a></td><td class="code-text"><code>        instance-type vrf;</code></td></tr><tr id="L86" class="code-line"><td class="line-num" data-line="86"><a href="#L86">86</a></td><td class="code-text"><code>        protocols {</code></td></tr><tr id="L87" class="code-line"><td class="line-num" data-line="87"><a href="#L87">87</a></td><td class="code-text"><code>            evpn {</code></td></tr><tr id="L88" class="code-line"><td class="line-num" data-line="88"><a href="#L88">88</a></td><td class="code-text"><code>                ip-prefix-routes {</code></td></tr><tr id="L89" class="code-line"><td class="line-num" data-line="89"><a href="#L89">89</a></td><td class="code-text"><code>                    advertise direct-nexthop;</code></td></tr><tr id="L90" class="code-line"><td class="line-num" data-line="90"><a href="#L90">90</a></td><td class="code-text"><code>                    encapsulation vxlan;</code></td></tr><tr id="L91" class="code-line"><td class="line-num" data-line="91"><a href="#L91">91</a></td><td class="code-text"><code>                    vni 1006;</code></td></tr><tr id="L92" class="code-line"><td class="line-num" data-line="92"><a href="#L92">92</a></td><td class="code-text"><code>                    import Campus-vrf-import;</code></td></tr><tr id="L93" class="code-line"><td class="line-num" data-line="93"><a href="#L93">93</a></td><td class="code-text"><code>                    export Campus-vrf-export;</code></td></tr><tr id="L94" class="code-line"><td class="line-num" data-line="94"><a href="#L94">94</a></td><td class="code-text"><code>                }</code></td></tr><tr id="L95" class="code-line"><td class="line-num" data-line="95"><a href="#L95">95</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L96" class="code-line"><td class="line-num" data-line="96"><a href="#L96">96</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L97" class="code-line"><td class="line-num" data-line="97"><a href="#L97">97</a></td><td class="code-text"><code>        interface ge-0/0/2.0;</code></td></tr><tr id="L98" class="code-line"><td class="line-num" data-line="98"><a href="#L98">98</a></td><td class="code-text"><code>        route-distinguisher 172.31.255.53:1006;</code></td></tr><tr id="L99" class="code-line"><td class="line-num" data-line="99"><a href="#L99">99</a></td><td class="code-text"><code>        vrf-target target:10755:1006;</code></td></tr><tr id="L100" class="code-line"><td class="line-num" data-line="100"><a href="#L100">100</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L101" class="code-line"><td class="line-num" data-line="101"><a href="#L101">101</a></td><td class="code-text"><code>}</code></td></tr><tr id="L102" class="code-line"><td class="line-num" data-line="102"><a href="#L102">102</a></td><td class="code-text"><code>routing-options {</code></td></tr><tr id="L103" class="code-line"><td class="line-num" data-line="103"><a href="#L103">103</a></td><td class="code-text"><code>    router-id 172.31.255.53;</code></td></tr><tr id="L104" class="code-line"><td class="line-num" data-line="104"><a href="#L104">104</a></td><td class="code-text"><code>    autonomous-system 65100;</code></td></tr><tr id="L105" class="code-line"><td class="line-num" data-line="105"><a href="#L105">105</a></td><td class="code-text"><code>}</code></td></tr><tr id="L106" class="code-line"><td class="line-num" data-line="106"><a href="#L106">106</a></td><td class="code-text"><code>protocols {</code></td></tr><tr id="L107" class="code-line"><td class="line-num" data-line="107"><a href="#L107">107</a></td><td class="code-text"><code>    router-advertisement {</code></td></tr><tr id="L108" class="code-line"><td class="line-num" data-line="108"><a href="#L108">108</a></td><td class="code-text"><code>        interface fxp0.0 {</code></td></tr><tr id="L109" class="code-line"><td class="line-num" data-line="109"><a href="#L109">109</a></td><td class="code-text"><code>            managed-configuration;</code></td></tr><tr id="L110" class="code-line"><td class="line-num" data-line="110"><a href="#L110">110</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L111" class="code-line"><td class="line-num" data-line="111"><a href="#L111">111</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L112" class="code-line"><td class="line-num" data-line="112"><a href="#L112">112</a></td><td class="code-text"><code>    bgp {</code></td></tr><tr id="L113" class="code-line"><td class="line-num" data-line="113"><a href="#L113">113</a></td><td class="code-text"><code>        group underlay {</code></td></tr><tr id="L114" class="code-line"><td class="line-num" data-line="114"><a href="#L114">114</a></td><td class="code-text"><code>            type external;</code></td></tr><tr id="L115" class="code-line"><td class="line-num" data-line="115"><a href="#L115">115</a></td><td class="code-text"><code>            export export-underlay-lo;</code></td></tr><tr id="L116" class="code-line"><td class="line-num" data-line="116"><a href="#L116">116</a></td><td class="code-text"><code>            local-as 65001;</code></td></tr><tr id="L117" class="code-line"><td class="line-num" data-line="117"><a href="#L117">117</a></td><td class="code-text"><code>            neighbor 172.31.254.42 {</code></td></tr><tr id="L118" class="code-line"><td class="line-num" data-line="118"><a href="#L118">118</a></td><td class="code-text"><code>                peer-as 65000;</code></td></tr><tr id="L119" class="code-line"><td class="line-num" data-line="119"><a href="#L119">119</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L120" class="code-line"><td class="line-num" data-line="120"><a href="#L120">120</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L121" class="code-line"><td class="line-num" data-line="121"><a href="#L121">121</a></td><td class="code-text"><code>        group overlay {</code></td></tr><tr id="L122" class="code-line"><td class="line-num" data-line="122"><a href="#L122">122</a></td><td class="code-text"><code>            type internal;</code></td></tr><tr id="L123" class="code-line"><td class="line-num" data-line="123"><a href="#L123">123</a></td><td class="code-text"><code>            local-address 172.31.255.53;</code></td></tr><tr id="L124" class="code-line"><td class="line-num" data-line="124"><a href="#L124">124</a></td><td class="code-text"><code>            family evpn {</code></td></tr><tr id="L125" class="code-line"><td class="line-num" data-line="125"><a href="#L125">125</a></td><td class="code-text"><code>                signaling;</code></td></tr><tr id="L126" class="code-line"><td class="line-num" data-line="126"><a href="#L126">126</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L127" class="code-line"><td class="line-num" data-line="127"><a href="#L127">127</a></td><td class="code-text"><code>            neighbor 172.31.255.0 {</code></td></tr><tr id="L128" class="code-line"><td class="line-num" data-line="128"><a href="#L128">128</a></td><td class="code-text"><code>                description SPINE-RR;</code></td></tr><tr id="L129" class="code-line"><td class="line-num" data-line="129"><a href="#L129">129</a></td><td class="code-text"><code>            }</code></td></tr><tr id="L130" class="code-line"><td class="line-num" data-line="130"><a href="#L130">130</a></td><td class="code-text"><code>        }</code></td></tr><tr id="L131" class="code-line"><td class="line-num" data-line="131"><a href="#L131">131</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L132" class="code-line"><td class="line-num" data-line="132"><a href="#L132">132</a></td><td class="code-text"><code>    evpn {</code></td></tr><tr id="L133" class="code-line"><td class="line-num" data-line="133"><a href="#L133">133</a></td><td class="code-text"><code>        encapsulation vxlan;</code></td></tr><tr id="L134" class="code-line"><td class="line-num" data-line="134"><a href="#L134">134</a></td><td class="code-text"><code>        extended-vni-list all;</code></td></tr><tr id="L135" class="code-line"><td class="line-num" data-line="135"><a href="#L135">135</a></td><td class="code-text"><code>    }</code></td></tr><tr id="L136" class="code-line"><td class="line-num" data-line="136"><a href="#L136">136</a></td><td class="code-text"><code>}</code></td></tr><tr id="L137" class="code-line"><td class="line-num" data-line="137"><a href="#L137">137</a></td><td class="code-text"><code>switch-options {</code></td></tr><tr id="L138" class="code-line"><td class="line-num" data-line="138"><a href="#L138">138</a></td><td class="code-text"><code>    vtep-source-interface lo0.0;</code></td></tr><tr id="L139" class="code-line"><td class="line-num" data-line="139"><a href="#L139">139</a></td><td class="code-text"><code>    route-distinguisher 172.31.255.53:9999;</code></td></tr><tr id="L140" class="code-line"><td class="line-num" data-line="140"><a href="#L140">140</a></td><td class="code-text"><code>    vrf-import evpn-switching;</code></td></tr><tr id="L141" class="code-line"><td class="line-num" data-line="141"><a href="#L141">141</a></td><td class="code-text"><code>    vrf-target {</code></td></tr><tr id="L142" class="code-line"><td class="line-num" data-line="142"><a href="#L142">142</a></td><td class="code-text"><code>        target:10755:9999;</code></td></tr><tr id="L143" class="code-line"><td class="line-num" data-line="143"><a href="#L143">143</a></td><td class="code-text"><code>        auto;</code></td></tr><tr id="L144" class="code-line"><td class="line-num" data-line="144"><a href="#L144">144</a></td><td class="code-text"><code>    } </code></td></tr><tr id="L145" class="code-line"><td class="line-num" data-line="145"><a href="#L145">145</a></td><td class="code-text"><code>}</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const banner = document.getElementById('notifBanner');
+  function showBanner(msg) {
+    banner.textContent = msg;
+    banner.style.display = 'block';
+    setTimeout(() => { banner.style.display = 'none'; }, 2500);
+  }
+
+  // Line selection on click
+  document.querySelectorAll('td.line-num').forEach(td => {
+    td.addEventListener('click', (e) => {
+      const lineNo = td.getAttribute('data-line');
+      document.querySelectorAll('tr.code-line.active-select').forEach(r => r.classList.remove('active-select'));
+      const row = document.getElementById('L' + lineNo);
+      if (row) row.classList.add('active-select');
+      navigator.clipboard.writeText(lineNo).then(() => {
+        showBanner(`Line ${lineNo} copied to clipboard for spreadsheet evidence.`);
+      }).catch(() => {
+        showBanner(`Line ${lineNo} selected.`);
+      });
+    });
+  });
+
+  // Jump to line
+  document.getElementById('jumpInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const target = document.getElementById('L' + e.target.value.trim());
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('active-select');
+      }
+    }
+  });
+
+  // Filter lines
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    const query = e.target.value;
+    const rows = document.querySelectorAll('tr.code-line');
+    if (!query) {
+      rows.forEach(r => r.style.display = '');
+      return;
+    }
+    try {
+      const re = new RegExp(query, 'i');
+      rows.forEach(r => {
+        const text = r.querySelector('.code-text').textContent;
+        r.style.display = re.test(text) ? '' : 'none';
+      });
+    } catch(err) {
+      // Ignore invalid regex while typing
+    }
+  });
+</script>
+
+</body>
+</html>

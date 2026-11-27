@@ -1,0 +1,4 @@
+devices	member_segments	prove_s	verify_ms	seal_bytes	satisfied
+2	3	99.28	11.8	222668	satisfied
+4	7	247.44	11.9	222668	satisfied
+8	15	451.22	11.6	222668	satisfied

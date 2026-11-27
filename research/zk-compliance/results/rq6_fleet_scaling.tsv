@@ -1,0 +1,4 @@
+devices	member_segments	prove_s	verify_ms	seal_bytes	fleet_segments	fleet_cycles	satisfied
+2	5	161.79	12.0	222668	1	131072	satisfied
+4	11	368.20	11.9	222668	1	262144	satisfied
+8	23	648.70	12.8	222668	1	262144	satisfied

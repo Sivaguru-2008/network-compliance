@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities>
+  <FirmwareVersion>SFOS 19.5.1 MR-1-Build278</FirmwareVersion>
+  <IPHost>
+    <Name>HQ_Subnet</Name>
+    <IPFamily>IPv4</IPFamily>
+    <HostType>Network</HostType>
+    <IPAddress>10.0.10.0</IPAddress>
+    <Subnet>255.255.255.0</Subnet>
+  </IPHost>
+  <FirewallRule>
+    <Name>LAN_to_WAN_Default</Name>
+    <Description>Allow corporate outbound traffic</Description>
+    <Status>Enable</Status>
+    <Position>Top</Position>
+    <PolicyType>User</PolicyType>
+    <SourceZones>
+      <Zone>LAN</Zone>
+    </SourceZones>
+    <DestinationZones>
+      <Zone>WAN</Zone>
+    </DestinationZones>
+    <Action>Accept</Action>
+  </FirewallRule>
+</Entities>

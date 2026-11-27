@@ -1,0 +1,89 @@
+=== bbrb: threshold receipt already present
+=== roza: threshold receipt already present
+=== bbra: threshold receipt already present
+=== soza: proving (policy threshold:80:high)
+config            /mnt/d/sih/dataset/real_world/cisco_ios/soza_rtr.cfg (31960 bytes)
+segments          2 (po2 20)
+cycles            total 2097152  user 1555794  paging 183963
+prove time        338.39 s
+verify time       45.4 ms
+seal size         562256 bytes; receipt 563868 bytes
+--- journal (all the verifier learns) ---
+rule pack sha256  9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9
+config commitment a1d3a35a161469ef0579480684910d456d08b5232468f54e531d1d3228b714f5
+device key        02287e38f0d05831a5b3c5194fd84c1d28a362a9d35ad50e9f074aff219455122c
+nonce             5438d1a95c3993b9edd6c8ee5f5031c8c888c0144a086391d1223fd30f4bce71
+exported at       1790082712 (unix)
+policy            Threshold { min_pass_percent: 80, critical: ["high"] }
+disclosure        threshold(false)
+3241.24 s wall, 9607016 KiB peak
+=== yoza: proving (policy threshold:80:high)
+config            /mnt/d/sih/dataset/real_world/cisco_ios/yoza_rtr.cfg (76806 bytes)
+segments          4 (po2 20)
+cycles            total 4194304  user 3328907  paging 367452
+prove time        836.58 s
+verify time       85.7 ms
+seal size         1124512 bytes; receipt 1126496 bytes
+--- journal (all the verifier learns) ---
+rule pack sha256  9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9
+config commitment 67dc6b281ef7aabeb2cf15541d70c9e73a15e0d9675baab03290b173f7a4c6ff
+device key        02f95af79ffd0ceaf2d32356639ad2c51a9ff15e011f3a72173c52875253dab6da
+nonce             2c88cf00149f862a597209c381e6b6650090c74c4ad7d9c125b0ea05024ac2f2
+exported at       1790083037 (unix)
+policy            Threshold { min_pass_percent: 80, critical: ["high"] }
+disclosure        threshold(false)
+836.91 s wall, 9609924 KiB peak
+=== published inventory root: 07a62db5c13ab5448d99a168d649d55d668ab9dbd8dac317d3f28ef3225fd1bf (bbrb roza bbra soza yoza)
+=== fleet proof over 5 devices (policy count)
+devices           5
+segments          1 (po2 20)
+cycles            total 262144  user 91594
+prove time        574.68 s
+verify time       25.1 ms
+seal size         222668 bytes; receipt 223866 bytes
+--- fleet journal (all the verifier learns) ---
+per-device program 8062698a6a0001a06f82f3d534bfcded87ec5fbfe484877d92dae66f1a6f1587
+rule pack sha256   9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9
+inventory root     07a62db5c13ab5448d99a168d649d55d668ab9dbd8dac317d3f28ef3225fd1bf
+devices covered    5
+window             1790062647 .. 1790149107 (unix)
+all satisfied      false
+satisfied          0 of 5
+=== fleet proof with policy 'all' (expected to be refused: these devices are not compliant)
+
+thread '<unnamed>' (1) panicked at src/main.rs:45:23:
+fleet statement rejected: not every enrolled device is compliant
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Error: Guest panicked: fleet statement rejected: not every enrolled device is compliant
+=== refused by the fleet statement, as expected
+=== fleet proof covering only: bbrb roza
+devices           2
+segments          1 (po2 20)
+cycles            total 131072  user 49120
+prove time        162.84 s
+verify time       13.5 ms
+seal size         222668 bytes; receipt 223866 bytes
+--- fleet journal (all the verifier learns) ---
+per-device program 8062698a6a0001a06f82f3d534bfcded87ec5fbfe484877d92dae66f1a6f1587
+rule pack sha256   9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9
+inventory root     53b63137f1e73d2bd19bfcd2d3fc07c99f1cb841bb4f4819a7dd45424600c262
+devices covered    2
+window             1790063223 .. 1790149683 (unix)
+all satisfied      false
+satisfied          0 of 2
+fleet receipt VALID for guest image 22335b67b51e68740b27688fe6a6c96618ff2381e4c31e252d9fdea7634db03d
+--- fleet journal (all the verifier learns) ---
+per-device program 8062698a6a0001a06f82f3d534bfcded87ec5fbfe484877d92dae66f1a6f1587
+rule pack sha256   9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9
+inventory root     07a62db5c13ab5448d99a168d649d55d668ab9dbd8dac317d3f28ef3225fd1bf
+devices covered    5
+window             1790062647 .. 1790149107 (unix)
+all satisfied      false
+satisfied          0 of 5
+Error: "REJECT: --expect-inventory mismatch (proof says 53b63137f1e73d2bd19bfcd2d3fc07c99f1cb841bb4f4819a7dd45424600c262)"
+Error: "REJECT: --expect-rulepack mismatch (proof says 9c29c664d18a383923526853e8a41d91499af03318b711bdd7c04f92ef55add9)"
+=== RQ4 results
+case                                                 expected  observed  result
+full fleet, correct inventory root and device count  ACCEPT    ACCEPT    PASS
+fleet proof that omits a device (T4)                 REJECT    REJECT    PASS
+full fleet, wrong rule pack expected                 REJECT    REJECT    PASS

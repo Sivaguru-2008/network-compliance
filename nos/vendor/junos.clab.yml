@@ -1,0 +1,45 @@
+# nos/vendor/junos.clab.yml
+# Containerlab topology for Juniper vJunos-router Layer 4 behavioral validation
+#
+# Nodes:
+#   1. router: Juniper vJunos-router (KVM nested virtualization)
+#   2. client: Linux netshoot container with TWO source IPs on management-side link:
+#              - 192.168.100.10/24 (Permitted by lo0 firewall filter)
+#              - 192.168.100.20/24 (Denied by lo0 firewall filter)
+#   3. syslog: Syslog receiver container writing incoming events to ./syslog-data/syslog.log
+
+name: junos-layer4
+
+mgmt:
+  network: clab-junos-mgmt
+  ipv4-subnet: 172.20.100.0/24
+
+topology:
+  nodes:
+    router:
+      kind: vr-vjunosrouter
+      image: vrnetlab/vr-vjunosrouter:23.2R1.14
+      mgmt-ipv4: 172.20.100.2
+
+    client:
+      kind: linux
+      image: nicolaka/netshoot:latest
+      mgmt-ipv4: 172.20.100.10
+      exec:
+        - ip link set eth1 up
+        - ip addr add 192.168.100.10/24 dev eth1
+        - ip addr add 192.168.100.20/24 dev eth1
+
+    syslog:
+      kind: linux
+      image: rsyslog/syslog_appliance_alpine:latest
+      mgmt-ipv4: 172.20.100.50
+      binds:
+        - ./syslog-data:/var/log
+      exec:
+        - ip link set eth1 up
+        - ip addr add 192.168.200.50/24 dev eth1
+
+  links:
+    - endpoints: ["router:eth1", "client:eth1"]
+    - endpoints: ["router:eth2", "syslog:eth1"]

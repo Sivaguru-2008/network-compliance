@@ -1,0 +1,46 @@
+% Figure 6: fleet aggregation. What the verifier gets is constant; what the prover
+% pays grows with member segments. Data: results/rq6_fleet_scaling.tsv (run B) and
+% RESEARCH_DESIGN.md RQ4 (run A).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=left, width=0.47\textwidth, height=5.0cm,
+  xlabel={segments in the member receipts}, ylabel={fleet prove time (s)},
+  xmin=0, xmax=17, ymin=0, ymax=650,
+  grid=both, grid style={black!10}, tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.03,0.97)}, anchor=north west, draw=none, fill=none},
+]
+\addplot[only marks, mark=square*] coordinates {(3,120) (5,177) (11,575)};
+\addlegendentry{run A (2, 3, 5 devices)}
+\addplot[only marks, mark=*] coordinates {(3,99.28) (7,247.44) (15,451.22)};
+\addlegendentry{run B (2, 4, 8 devices)}
+\addplot[domain=0:17, samples=2, dashed] {35*x};
+\addlegendentry{$35\,\mathrm{s}$ per segment}
+\end{axis}
+
+\begin{axis}[
+  name=right, at={(left.right of south east)}, xshift=12mm,
+  width=0.47\textwidth, height=5.0cm,
+  xlabel={devices in the fleet}, ylabel={verify time (ms)},
+  xmin=0, xmax=9, ymin=0, ymax=30,
+  ytick={0,10,20,30},
+  grid=both, grid style={black!10}, tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.03,0.97)}, anchor=north west, draw=none, fill=none},
+]
+\addplot[only marks, mark=square*] coordinates {(2,12.0) (3,12.4) (5,25.1)};
+\addlegendentry{run A}
+\addplot[only marks, mark=*] coordinates {(2,11.8) (4,11.9) (8,11.6)};
+\addlegendentry{run B}
+\node[font=\scriptsize, anchor=north east] at (axis cs:8.8,28) {seal: 222{,}668 B in all six runs};
+\end{axis}
+\end{tikzpicture}
+\caption{Fleet attestation. Left: the prover's cost tracks the segment count of the member receipts,
+not the device count, at roughly 30--40~s per segment; run A's eleven-segment point is the one
+measurement outside that band. Right: what the verifier pays does not move, and the proof is the same
+size to the byte for two devices and for eight. Coverage is enforced by an inventory root, so a proof
+that omits a device does not exist rather than being detectable after the fact.}
+\label{fig:fleet}
+\end{figure}

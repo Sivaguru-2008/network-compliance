@@ -1,0 +1,5 @@
+rule pack: CIS vCIS Juniper OS Benchmark (control intent; clause numbers not asserted) (13 rules)
+
+class            configs    configs agree     verdicts agree       fields agree line diffs   errors =/≠
+mutant               133       133 (100.0%)      1729 (100.00%)      2128 (100.00%)          0      0/0
+TOTAL                133       133 (100.0%)      1729 (100.00%)      2128 (100.00%)          0      0/0
