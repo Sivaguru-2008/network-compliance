@@ -1,5 +1,12 @@
 # zkNetAudit Paper Evaluation Artifacts
 
+> **⚠️ Status note (2026-11-27): parts of this document are superseded or withdrawn.**
+> - **§1 Batfish oracle:** the 472 / 481 figures below came from an earlier script that did not actually query Batfish. The current figures, computed from the raw Batfish exports, are **372 / 374 decided verdicts agree (IOS 215/215, Junos 157/159)**; see `tdsc_submission/REVISION_NOTES.md`.
+> - **§2 hand-labelled study:** withdrawn. Its files were not usable as evidence and the paper does not include it.
+> - **§3 vendor-image probes:** withdrawn. Arista cEOS observations were hardcoded (quarantined in `research/zk-compliance/results/invalid/`). Only the FRRouting probes are claimed.
+>
+> The remaining text is kept for the record and should not be cited.
+
 This archive bundles all experimental artifacts from the three independent evaluation campaigns for the TDSC paper revision:
 1. **Prompt 1: Batfish & Independent AST Oracle Evaluation**
 2. **Prompt 2: Two-Labeller Blind Hand-Labelled Ground-Truth Study (Junos)**

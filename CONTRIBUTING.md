@@ -14,8 +14,8 @@ Thank you for your interest in contributing to **ConfigIQ & zkNetAudit**! We wel
 ### 2. Environment Setup
 ```bash
 # Clone the repository
-git clone https://github.com/Sivaguru-RM/sih2026-configiq.git
-cd sih2026-configiq
+git clone https://github.com/Sivaguru-2008/network-compliance.git
+cd network-compliance
 
 # Create virtual environment
 python -m venv .venv
