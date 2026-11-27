@@ -1,5 +1,16 @@
 # Junos Hand-Labelled Ground-Truth Evaluation Summary
 
+> **⚠️ SUPERSEDED DRAFT (marked 2026-11-27). Do not cite numbers from this file.**
+> It predates the revision-5 audit, which found that some of its figures are invalid:
+> - **Batfish 472/481 (98.1%)**: produced by a script that never queried Batfish. Current: 372/374 decided verdicts agree (IOS 215/215, Junos 157/159), from the raw Batfish exports.
+> - **Arista cEOS probes**: observations were hardcoded, not measured; withdrawn (`research/zk-compliance/results/invalid/`). Only FRRouting probes are claimed.
+> - **Junos hand-labelled study**: withdrawn; its files are not usable as evidence.
+> - **"+1.2% cycle overhead" (35-control pack)**: a hardcoded estimate; measured overhead is about +10%.
+> - **77.7 s proving / 23.0 ms verification (TPM attestation)**: from a superseded guest build; stale.
+>
+> Current figures: `tdsc_source/main.tex`, `tdsc_submission/REVISION_NOTES.md`, and the top-level `README.md`.
+
+
 **Date**: 2026-09-29 16:49:03 UTC  
 **Benchmark**: CIS Juniper OS Benchmark v2.1.0 (13 Controls)  
 **Corpus**: 28 Configurations (10 Internet2 Production Backbones, 18 Full Test Fixtures)  

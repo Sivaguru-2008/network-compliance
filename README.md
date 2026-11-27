@@ -16,7 +16,7 @@
 [**Web UI**](#-web-dashboard--interactive-ui) &nbsp;•&nbsp;
 [**Architecture**](#-system-architecture) &nbsp;•&nbsp;
 [**34-Platform Matrix**](#-supported-platforms-34) &nbsp;•&nbsp;
-[**Research Audits**](research/audits/) &nbsp;•&nbsp;
+[**Audit Drafts**](research/audits/) &nbsp;•&nbsp;
 [**Reproducibility**](REPRODUCIBILITY.md) &nbsp;•&nbsp;
 [**Quickstart**](#-quick-start)
 
@@ -280,7 +280,7 @@ python -m pytest
 │   └── web/                     # FastAPI backend & web dashboard
 ├── nlp_pipeline/                # NLP policy extraction & QA engine
 ├── research/
-│   ├── audits/                  # Claim/evidence audits, threat model, QIF notes
+│   ├── audits/                  # Superseded audit drafts (kept for the record)
 │   └── zk-compliance/           # RISC Zero guest, Rust no_std auditor, paper sources
 ├── tdsc_source/                 # TDSC paper LaTeX source
 ├── tdsc_submission/             # TDSC submission package (not yet submitted)
@@ -303,7 +303,7 @@ python -m pytest
 * **Paper:** *"Compliance Without Disclosure: Zero-Knowledge Attestation of Network Device Configuration"*
 * **Status:** being prepared for submission to IEEE TDSC; not yet submitted or peer reviewed.
 * **Reproducibility:** see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
-* **Audits:** see [`research/audits/`](research/audits/) for the claim/evidence matrix, threat model, and leakage analysis.
+* **Earlier audit drafts:** [`research/audits/`](research/audits/) holds pre-revision drafts kept for the record; they are marked superseded and some of their numbers are withdrawn.
 * **Citation:** see [`CITATION.cff`](CITATION.cff) and [`CITING.md`](CITING.md).
 
 ---

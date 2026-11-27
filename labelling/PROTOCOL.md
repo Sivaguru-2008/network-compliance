@@ -1,5 +1,16 @@
 # Ground-Truth Labelling Study Protocol: 13 Junos Controls
 
+> **⚠️ SUPERSEDED DRAFT (marked 2026-11-27). Do not cite numbers from this file.**
+> It predates the revision-5 audit, which found that some of its figures are invalid:
+> - **Batfish 472/481 (98.1%)**: produced by a script that never queried Batfish. Current: 372/374 decided verdicts agree (IOS 215/215, Junos 157/159), from the raw Batfish exports.
+> - **Arista cEOS probes**: observations were hardcoded, not measured; withdrawn (`research/zk-compliance/results/invalid/`). Only FRRouting probes are claimed.
+> - **Junos hand-labelled study**: withdrawn; its files are not usable as evidence.
+> - **"+1.2% cycle overhead" (35-control pack)**: a hardcoded estimate; measured overhead is about +10%.
+> - **77.7 s proving / 23.0 ms verification (TPM attestation)**: from a superseded guest build; stale.
+>
+> Current figures: `tdsc_source/main.tex`, `tdsc_submission/REVISION_NOTES.md`, and the top-level `README.md`.
+
+
 This protocol documents the methodology, blinding procedures, labeller qualifications, and adjudication rules for the hand-labelled ground-truth evaluation of the 13 Juniper Junos security controls in **zkNetAudit**. This text is structured for direct inclusion into the paper's methodology and experimental design section.
 
 ---

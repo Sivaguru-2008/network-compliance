@@ -1,5 +1,16 @@
 # Claim Language Final Audit: zkNetAudit Rigorous Framing
 
+> **⚠️ SUPERSEDED DRAFT (marked 2026-11-27). Do not cite numbers from this file.**
+> It predates the revision-5 audit, which found that some of its figures are invalid:
+> - **Batfish 472/481 (98.1%)**: produced by a script that never queried Batfish. Current: 372/374 decided verdicts agree (IOS 215/215, Junos 157/159), from the raw Batfish exports.
+> - **Arista cEOS probes**: observations were hardcoded, not measured; withdrawn (`research/zk-compliance/results/invalid/`). Only FRRouting probes are claimed.
+> - **Junos hand-labelled study**: withdrawn; its files are not usable as evidence.
+> - **"+1.2% cycle overhead" (35-control pack)**: a hardcoded estimate; measured overhead is about +10%.
+> - **77.7 s proving / 23.0 ms verification (TPM attestation)**: from a superseded guest build; stale.
+>
+> Current figures: `tdsc_source/main.tex`, `tdsc_submission/REVISION_NOTES.md`, and the top-level `README.md`.
+
+
 **Paper:** *“Compliance Without Disclosure: Zero-Knowledge Attestation of Network Device Configuration” (zkNetAudit)*  
 **Target Venues:** USENIX Security, ACM CCS, IEEE S&P, NDSS  
 **Audit Standard:** Hostile Peer-Review Hardening. Replacement of promotional, unprovable, or over-generalized statements with evidence-bounded, mathematically precise language.  

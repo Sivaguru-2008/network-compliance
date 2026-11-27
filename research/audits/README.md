@@ -1,6 +1,17 @@
 # Research & Formal Verification Audits (zkNetAudit)
 
-This directory contains the formal security proofs, empirical audit reports, hostile reviewer rebuttals, and experimental verification matrices for **zkNetAudit** (*"Compliance Without Disclosure: Zero-Knowledge Attestation of Network Device Configuration"*), submitted to **IEEE Transactions on Dependable and Secure Computing (TDSC)** / top-tier security venues.
+> **⚠️ SUPERSEDED DRAFT (marked 2026-11-27). Every document in this folder, and `zkNetAudit_TIER1_FINAL.pdf`, is a superseded draft. Do not cite numbers from them.**
+> It predates the revision-5 audit, which found that some of its figures are invalid:
+> - **Batfish 472/481 (98.1%)**: produced by a script that never queried Batfish. Current: 372/374 decided verdicts agree (IOS 215/215, Junos 157/159), from the raw Batfish exports.
+> - **Arista cEOS probes**: observations were hardcoded, not measured; withdrawn (`research/zk-compliance/results/invalid/`). Only FRRouting probes are claimed.
+> - **Junos hand-labelled study**: withdrawn; its files are not usable as evidence.
+> - **"+1.2% cycle overhead" (35-control pack)**: a hardcoded estimate; measured overhead is about +10%.
+> - **77.7 s proving / 23.0 ms verification (TPM attestation)**: from a superseded guest build; stale.
+>
+> Current figures: `tdsc_source/main.tex`, `tdsc_submission/REVISION_NOTES.md`, and the top-level `README.md`.
+
+
+This directory contains the formal security proofs, empirical audit reports, hostile reviewer rebuttals, and experimental verification matrices for **zkNetAudit** (*"Compliance Without Disclosure: Zero-Knowledge Attestation of Network Device Configuration"*), being prepared for **IEEE Transactions on Dependable and Secure Computing (TDSC)** (not yet submitted).
 
 ---
 

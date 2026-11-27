@@ -187,7 +187,7 @@ Every table, figure, and empirical claim in the manuscript maps directly to a de
 * **Harness & Artifact:**
   - `nos/tpm.sh`: Provisions `swtpm` with hardware-isolated P-256 key (`fixedtpm|fixedparent`).
   - `nos/attest_e2e.sh`: Runs on-box agent, produces `tpm2_sign` signature, proves in zkVM.
-  - Results (`results/rq10_device_attestation.tsv`): 524,288 cycles, 1 segment, 77.7 s proving, 23.0 ms verification.
+  - Results (`results/rq10_device_attestation.tsv`): 524,288 cycles, 1 segment, 77.7 s proving, 23.0 ms verification. *(Stale: from a superseded guest build; re-run `nos/attest_e2e.sh` for current numbers.)*
 
 
 ---

@@ -14,4 +14,4 @@ This directory contains the automated evaluation benchmarks, real-world producti
 * **`compliance_benchmark/`**: Detailed benchmark execution fixtures, test suites, and runners.
 * **`bundles/`**: Compressed standalone evaluation archives (`zkNetAudit_paper_evaluation_bundle.zip`, `paper_evaluation_results.zip`, `labelling.zip`).
 
-For independent oracle evaluation (Batfish), blind hand-labelling ground-truth studies, and multi-vendor behavioral probing, see [`README_EVALUATION.md`](../README_EVALUATION.md) and [`results/`](../results/).
+For independent oracle evaluation (Batfish), and multi-vendor behavioral probing, see [`README_EVALUATION.md`](../README_EVALUATION.md) and [`results/`](../results/).
